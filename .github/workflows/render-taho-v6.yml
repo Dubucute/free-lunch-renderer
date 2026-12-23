@@ -1,0 +1,79 @@
+name: Render Taho sa Umaga (Version 6, 30fps, 16x Parallel)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ 'taho_v6/**', '.github/workflows/render-taho-v6.yml' ]
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Chromium + websockets
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq chromium-browser ffmpeg libnss3 libgbm1 libasound2t64 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 || sudo apt-get install -y -qq chromium ffmpeg libnss3 libgbm1 libasound2t64 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2
+          pip install --quiet websockets
+
+      - name: Render chunk ${{ matrix.chunk }}
+        run: |
+          TOTAL_FRAMES=2480
+          NUM_CHUNKS=16
+          PER=$(( (TOTAL_FRAMES + NUM_CHUNKS - 1) / NUM_CHUNKS ))
+          START=$(( ${{ matrix.chunk }} * PER ))
+          END=$(( START + PER ))
+          if [ $END -gt $TOTAL_FRAMES ]; then END=$TOTAL_FRAMES; fi
+          echo "Rendering frames $START .. $END"
+          cd taho_v6 && python3 render_chunk.py ../chunk_frames 30 $START $END
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: chunk_frames/*.jpg
+          retention-days: 3
+
+  stitch:
+    needs: render
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: all_chunks
+          pattern: chunk-*
+          merge-multiple: true
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Encode 30fps MP4 with captions & mixed audio
+        run: |
+          ffmpeg -y -loglevel warning -stats \
+            -framerate 30 -start_number 0 -i all_chunks/f%05d.jpg \
+            -i taho_v6/mixed_audio.m4a \
+            -vf "ass=taho_v6/captions.ass" \
+            -c:v libx264 -profile:v main -level:v 3.1 -pix_fmt yuv420p -preset medium -crf 20 \
+            -c:a aac -b:a 160k -ar 44100 -ac 2 \
+            -movflags +faststart -shortest \
+            taho_sa_umaga_v6_30fps.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration -of default=noprint_wrappers=1 taho_sa_umaga_v6_30fps.mp4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: taho-sa-umaga-v6-30fps-mp4
+          path: taho_sa_umaga_v6_30fps.mp4
+          retention-days: 7
