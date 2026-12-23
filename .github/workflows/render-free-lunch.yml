@@ -29,8 +29,6 @@ jobs:
       - name: Calculate 8 parallel frame chunks
         id: calc
         run: |
-          TOTAL=544
-          CHUNKS=8
           python3 - << 'PY' >> "$GITHUB_OUTPUT"
           import json
           total = 544
@@ -47,7 +45,7 @@ jobs:
 
   render-chunk:
     needs: plan
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -64,7 +62,7 @@ jobs:
       - name: Install system libraries for headless Chromium & ffmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+          sudo apt-get install -y ffmpeg libnss3 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libasound2t64 libpango-1.0-0 libcairo2 libnspr4
 
       - name: Install Remotion & Three.js dependencies
         working-directory: code
@@ -96,7 +94,7 @@ jobs:
 
   stitch:
     needs: render-chunk
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Download all rendered chunks
         uses: actions/download-artifact@v4
