@@ -3307,55 +3307,61 @@
     const DURATION = 94.12;
 
     const CAPTIONS = [
-      // Shot 1: Panimula (0.00 - 3.62)
-      { start: 0.05, end: 1.54, text: 'Alam mo bang minsan nang', speaker: 'taongBayan', words: [0.05, 0.38, 0.71, 1.04, 1.32] },
-      { start: 1.54, end: 3.23, text: 'ipinatigil ang Simbang Gabi?', speaker: 'taongBayan', words: [1.54, 2.14, 2.47, 2.85] },
-
-      // Shot 2: Bakit "gabi" (4.01 - 9.65)
-      { start: 4.01, end: 6.09, text: 'At naisip mo na ba', speaker: 'taongBayan', words: [4.01, 4.39, 4.88, 5.26, 5.65] },
-      { start: 6.09, end: 7.73, text: 'kung bakit "gabi" ang tawag', speaker: 'taongBayan', words: [6.09, 6.47, 6.85, 7.18, 7.40] },
-      { start: 7.73, end: 9.16, text: 'kahit madaling-araw idinaraos?', speaker: 'taongBayan', words: [7.73, 8.17, 8.66] },
-
-      // Shot 3: Mexico 1587 (10.12 - 25.44)
-      { start: 10.12, end: 12.52, text: 'Nag-ugat ito sa siyam na', speaker: 'taongBayan', words: [10.12, 10.69, 11.13, 11.51, 12.01] },
-      { start: 12.95, end: 14.75, text: 'Misas de Aguinaldo sa Mexico.', speaker: 'taongBayan', words: [12.95, 13.32, 13.54, 14.04, 14.31] },
-      { start: 15.32, end: 16.78, text: 'Noong 1587,', speaker: 'taongBayan', words: [15.32, 15.74] },
-      { start: 17.03, end: 19.74, text: 'pinayagan ni Pope Sixtus V', speaker: 'taongBayan', words: [17.03, 17.66, 18.09, 18.64, 19.19] },
-      { start: 19.74, end: 22.48, text: 'si Fray Diego de Soria', speaker: 'taongBayan', words: [19.74, 20.07, 20.62, 21.22, 21.60] },
-      { start: 22.48, end: 24.98, text: 'dahil puno na ang simbahan.', speaker: 'taongBayan', words: [22.48, 22.97, 23.41, 23.80, 24.23] },
-
-      // Shot 4 & 5: Pilipinas / 1669 Bukid (25.91 - 40.35)
-      { start: 25.91, end: 28.73, text: 'Nang makarating sa Pilipinas,', speaker: 'taongBayan', words: [25.91, 26.43, 27.30, 27.74] },
-      { start: 28.73, end: 31.35, text: 'idinaos ito bago sumikat ang araw.', speaker: 'taongBayan', words: [28.73, 29.22, 29.61, 30.05, 30.54, 30.87] },
-      { start: 31.83, end: 34.65, text: 'Ayon sa mga tala, noong 1669,', speaker: 'taongBayan', words: [31.83, 32.24, 32.57, 33.01, 33.45, 33.94] },
-      { start: 34.65, end: 37.28, text: 'naging maagang Misa na ito', speaker: 'taongBayan', words: [34.65, 35.20, 35.91, 36.46, 36.79] },
-      { start: 37.28, end: 39.93, text: 'para sa mga magsasaka sa bukid.', speaker: 'taongBayan', words: [37.28, 37.61, 37.94, 38.33, 39.04, 39.42] },
-
-      // Shot 6: Linya ng Magsasaka (40.74 - 42.77)
-      { start: 40.74, end: 42.44, text: 'Magsimba muna bago magtrabaho!', speaker: 'farmer', words: [40.74, 41.29, 41.67, 42.00] },
-
-      // Shot 7: Pagpapatigil 1680 - 1689 (43.44 - 59.54)
-      { start: 43.44, end: 46.39, text: 'Ngunit noong Oktubre 12, 1680,', speaker: 'taongBayan', words: [43.44, 43.92, 44.41, 45.18, 45.62] },
-      { start: 46.39, end: 49.45, text: 'ipinatigil ito ni Arsobispo Pardo.', speaker: 'taongBayan', words: [46.39, 47.04, 47.48, 47.87, 48.63] },
-      { start: 49.87, end: 53.29, text: 'Sumunod siya sa utos ng Roma', speaker: 'taongBayan', words: [49.87, 50.55, 50.99, 51.43, 52.09, 52.53] },
-      { start: 53.29, end: 56.85, text: 'laban sa mga awit at pang-aabuso.', speaker: 'taongBayan', words: [53.29, 53.79, 54.17, 54.72, 55.32, 55.76] },
-      { start: 57.67, end: 59.07, text: 'Tumagal ito ng siyam na taon.', speaker: 'taongBayan', words: [57.67, 58.01, 58.28, 58.50, 58.72, 58.89] },
-
-      // Shot 8: Pagbabalik 1689 + Vatican (60.02 - 76.32)
-      { start: 60.02, end: 63.71, text: 'Nang pumanaw siya noong 1689,', speaker: 'taongBayan', words: [60.02, 60.48, 61.30, 61.85, 62.45] },
-      { start: 63.71, end: 66.76, text: 'muling bumalik ang Simbang Gabi.', speaker: 'taongBayan', words: [63.71, 64.37, 65.08, 65.52, 66.01] },
-      { start: 67.49, end: 70.43, text: 'Noong 1953 at 1961,', speaker: 'taongBayan', words: [67.49, 68.04, 69.14, 69.58] },
-      { start: 70.80, end: 75.74, text: 'pinagtibay ito ng Vatican.', speaker: 'taongBayan', words: [70.80, 71.83, 72.59, 73.47, 74.35] },
-
-      // Shot 9: Bibingka at Puto Bumbong (76.82 - 84.66)
-      { start: 76.82, end: 79.28, text: 'Paglabas ng simbahan,', speaker: 'taongBayan', words: [76.82, 77.69, 78.19] },
-      { start: 79.28, end: 82.02, text: 'nariyan na ang mainit na', speaker: 'taongBayan', words: [79.28, 79.94, 80.32, 80.71, 81.37] },
-      { start: 82.02, end: 84.59, text: 'bibingka at puto bumbong.', speaker: 'taongBayan', words: [82.02, 82.79, 83.18, 83.78] },
-
-      // Shot 10: Wakas (84.97 - 93.55)
-      { start: 84.97, end: 88.28, text: 'Siyam na madaling-araw', speaker: 'taongBayan', words: [84.97, 85.75, 86.36] },
-      { start: 88.28, end: 91.05, text: 'ng pag-asa bago ang Pasko.', speaker: 'taongBayan', words: [88.28, 88.77, 89.54, 89.97, 90.41] },
-      { start: 91.93, end: 93.43, text: 'Maligayang Pasko sa inyong lahat!', speaker: 'taongBayan', words: [91.93, 92.39, 92.72, 93.05] },
+      { start: 0.00, end: 1.26, text: "Alam mo bang minsan nang", speaker: 'taongBayan', words: [0.00, 0.33, 0.49, 0.69, 1.06] },
+      { start: 1.26, end: 2.96, text: "ipinatigil ang Simbang Gabi", speaker: 'taongBayan', words: [1.26, 2.07, 2.25, 2.64] },
+      { start: 2.96, end: 3.80, text: "sa Pilipinas?", speaker: 'taongBayan', words: [2.96, 3.13] },
+      { start: 4.76, end: 6.06, text: "At naisip mo na ba", speaker: 'taongBayan', words: [4.76, 4.95, 5.50, 5.69, 5.87] },
+      { start: 6.30, end: 7.58, text: "kung bakit \"gabi\" ang tawag dito", speaker: 'taongBayan', words: [6.30, 6.45, 6.70, 6.95, 7.08, 7.33] },
+      { start: 7.58, end: 9.40, text: "kahit madaling-araw ito idinadaraos?", speaker: 'taongBayan', words: [7.58, 7.83, 8.46, 8.69] },
+      { start: 10.18, end: 11.50, text: "Nag-ugat ito sa siyam na", speaker: 'taongBayan', words: [10.18, 10.63, 10.90, 11.05, 11.36] },
+      { start: 11.50, end: 12.66, text: "Misas de Aguinaldo", speaker: 'taongBayan', words: [11.50, 11.81, 11.95] },
+      { start: 13.06, end: 14.44, text: "na dinala ng mga Espanyol", speaker: 'taongBayan', words: [13.06, 13.21, 13.66, 13.78, 13.95] },
+      { start: 14.44, end: 15.04, text: "sa Mexico.", speaker: 'taongBayan', words: [14.44, 14.59] },
+      { start: 15.80, end: 17.02, text: "Noong 1587,", speaker: 'taongBayan', words: [15.80, 16.21] },
+      { start: 17.46, end: 19.16, text: "pinayagan ni Pope Sixtus V", speaker: 'taongBayan', words: [17.46, 18.10, 18.26, 18.57, 18.92] },
+      { start: 19.54, end: 21.14, text: "si Fray Diego de Soria", speaker: 'taongBayan', words: [19.54, 19.72, 19.94, 20.45, 20.63] },
+      { start: 21.48, end: 22.83, text: "na idaos ito sa labas", speaker: 'taongBayan', words: [21.48, 21.63, 22.07, 22.36, 22.51] },
+      { start: 22.83, end: 24.06, text: "ng kumbento sa Acolman,", speaker: 'taongBayan', words: [22.83, 22.95, 23.44, 23.59] },
+      { start: 24.46, end: 25.41, text: "dahil hindi na kasya", speaker: 'taongBayan', words: [24.46, 24.73, 25.01, 25.14] },
+      { start: 25.41, end: 26.34, text: "ang mga tao sa loob.", speaker: 'taongBayan', words: [25.41, 25.56, 25.70, 25.95, 26.08] },
+      { start: 27.28, end: 28.85, text: "Nang makarating ang kaugaliang ito", speaker: 'taongBayan', words: [27.28, 27.42, 27.92, 28.04, 28.63] },
+      { start: 28.85, end: 29.44, text: "sa Pilipinas,", speaker: 'taongBayan', words: [28.85, 28.96] },
+      { start: 29.84, end: 31.18, text: "sinimulan itong idaos", speaker: 'taongBayan', words: [29.84, 30.45, 30.76] },
+      { start: 31.18, end: 32.54, text: "bago pa sumikat ang araw.", speaker: 'taongBayan', words: [31.18, 31.48, 31.62, 32.08, 32.25] },
+      { start: 33.30, end: 34.14, text: "Ayon sa mga tala,", speaker: 'taongBayan', words: [33.30, 33.57, 33.71, 33.87] },
+      { start: 34.52, end: 35.92, text: "noong 1669", speaker: 'taongBayan', words: [34.52, 34.99] },
+      { start: 36.28, end: 37.90, text: "ay naging maagang Misa na ito", speaker: 'taongBayan', words: [36.28, 36.42, 36.75, 37.20, 37.48, 37.63] },
+      { start: 37.90, end: 39.70, text: "upang makadalo ang mga magsasaka", speaker: 'taongBayan', words: [37.90, 38.21, 38.78, 38.94, 39.11] },
+      { start: 40.12, end: 41.70, text: "bago sila magtrabaho sa bukid.", speaker: 'taongBayan', words: [40.12, 40.40, 40.68, 41.27, 41.41] },
+      { start: 42.62, end: 43.49, text: "Magsimba muna tayo", speaker: 'farmer', words: [42.62, 43.01, 43.25] },
+      { start: 43.49, end: 44.24, text: "bago magtrabaho!", speaker: 'farmer', words: [43.49, 43.73] },
+      { start: 45.02, end: 45.75, text: "Ngunit noong", speaker: 'taongBayan', words: [45.02, 45.39] },
+      { start: 45.75, end: 47.42, text: "Oktubre 12, 1680,", speaker: 'taongBayan', words: [45.75, 46.27, 46.72] },
+      { start: 47.98, end: 49.66, text: "ipinatigil ito ni Arsobispo", speaker: 'taongBayan', words: [47.98, 48.68, 48.94, 49.08] },
+      { start: 49.66, end: 50.92, text: "Felipe Pardo ng Maynila.", speaker: 'taongBayan', words: [49.66, 50.08, 50.38, 50.48] },
+      { start: 51.62, end: 53.11, text: "Sumunod siya sa utos ng Roma", speaker: 'taongBayan', words: [51.62, 52.05, 52.32, 52.46, 52.73, 52.84] },
+      { start: 53.11, end: 54.52, text: "laban sa ilang pang-aabuso", speaker: 'taongBayan', words: [53.11, 53.41, 53.54, 53.83] },
+      { start: 55.02, end: 56.58, text: "at sa pag-awit ng mga himno", speaker: 'taongBayan', words: [55.02, 55.19, 55.36, 55.89, 56.03, 56.22] },
+      { start: 56.58, end: 58.82, text: "sa katutubong wika sa gitna ng Misa.", speaker: 'taongBayan', words: [56.58, 56.75, 57.47, 57.81, 57.99, 58.35, 58.48] },
+      { start: 59.56, end: 60.84, text: "Tumagal ito ng siyam na taon.", speaker: 'taongBayan', words: [59.56, 59.93, 60.15, 60.24, 60.49, 60.60] },
+      { start: 61.64, end: 63.73, text: "Nang pumanaw si Arsobispo Pardo", speaker: 'taongBayan', words: [61.64, 61.86, 62.43, 62.61, 63.35] },
+      { start: 63.73, end: 65.96, text: "noong Disyembre 31, 1689,", speaker: 'taongBayan', words: [63.73, 64.12, 64.72, 65.21] },
+      { start: 66.56, end: 67.94, text: "muling bumalik ang Simbang Gabi.", speaker: 'taongBayan', words: [66.56, 66.84, 67.24, 67.39, 67.68] },
+      { start: 68.86, end: 69.38, text: "Kalaunan,", speaker: 'taongBayan', words: [68.86] },
+      { start: 69.70, end: 71.92, text: "noong 1953 at 1961,", speaker: 'taongBayan', words: [69.70, 70.11, 70.92, 71.11] },
+      { start: 72.46, end: 74.01, text: "muling pinagtibay ng Vatican", speaker: 'taongBayan', words: [72.46, 72.79, 73.43, 73.54] },
+      { start: 74.01, end: 75.44, text: "ang espesyal na pahintulot", speaker: 'taongBayan', words: [74.01, 74.17, 74.66, 74.81] },
+      { start: 75.44, end: 77.42, text: "na ipagpatuloy ito sa ating bansa.", speaker: 'taongBayan', words: [75.44, 75.59, 76.36, 76.64, 76.79, 77.10] },
+      { start: 78.40, end: 79.44, text: "Paglabas ng simbahan,", speaker: 'taongBayan', words: [78.40, 78.86, 78.98] },
+      { start: 79.82, end: 81.48, text: "nariyan na ang mainit na bibingka", speaker: 'taongBayan', words: [79.82, 80.23, 80.37, 80.52, 80.92, 81.05] },
+      { start: 81.62, end: 82.24, text: "at puto bumbong,", speaker: 'taongBayan', words: [81.62, 81.74, 81.97] },
+      { start: 82.78, end: 83.94, text: "pampainit ng sikmura", speaker: 'taongBayan', words: [82.78, 83.38, 83.49] },
+      { start: 83.94, end: 85.28, text: "bago magsimula ang araw.", speaker: 'taongBayan', words: [83.94, 84.23, 84.83, 84.99] },
+      { start: 86.12, end: 87.35, text: "Siyam na madaling-araw", speaker: 'taongBayan', words: [86.12, 86.43, 86.58] },
+      { start: 87.35, end: 88.08, text: "ng paghahanda,", speaker: 'taongBayan', words: [87.35, 87.46] },
+      { start: 88.66, end: 89.62, text: "pananampalataya,", speaker: 'taongBayan', words: [88.66] },
+      { start: 89.96, end: 91.74, text: "at pag-asa bago ang Pasko.", speaker: 'taongBayan', words: [89.96, 90.15, 90.73, 91.12, 91.33] },
+      { start: 92.48, end: 93.86, text: "Maligayang Pasko sa inyong lahat!", speaker: 'taongBayan', words: [92.48, 92.98, 93.23, 93.35, 93.61] },
     ];
 
     // ---- v14 Built-in 512px Procedural PBR Materials (rough vs. shiny) ----
@@ -3700,10 +3706,114 @@
     churchScene.add(pbrBox(4.2, 0.14, 1.35, matTrimStone, 0, 0.07, -1.65, 0.010));
     churchScene.add(pbrBox(3.4, 0.14, 0.95, matTrimStone, 0, 0.21, -1.78, 0.010));
 
-    churchScene.add(pbrBox(6.4, 3.85, 1.2, matAdobe, 0, 1.925, -2.5, 0.014));
-    const warmInterior = new THREE.Mesh(new THREE.PlaneGeometry(1.86, 2.48), new THREE.MeshBasicMaterial({ color: '#ffcf70' }));
-    warmInterior.position.set(0, 1.50, -1.96); warmInterior.visible = false; churchScene.add(warmInterior);
-    const doorBeam = makeLightBeam(2.7, 3.6, '#ffe2a4', 0.30);
+    // Hollow church facade with TRUE doorway opening (no solid wall behind open doors!)
+    churchScene.add(pbrBox(2.28, 3.85, 0.42, matAdobe, -2.06, 1.925, -2.11, 0.014)); // left facade
+    churchScene.add(pbrBox(2.28, 3.85, 0.42, matAdobe,  2.06, 1.925, -2.11, 0.014)); // right facade
+    churchScene.add(pbrBox(1.88, 1.13, 0.42, matAdobe,  0.00, 3.285, -2.11, 0.014)); // header above door
+    // Deep exterior nave side walls so angled shots see a real full-depth colonial church
+    churchScene.add(pbrBox(0.32, 3.85, 4.70, matAdobe, -3.04, 1.925, -4.55, 0.012));
+    churchScene.add(pbrBox(0.32, 3.85, 4.70, matAdobe,  3.04, 1.925, -4.55, 0.012));
+    churchScene.add(pbrBox(6.40, 3.85, 0.32, matAdobe,  0.00, 1.925, -6.82, 0.012));
+
+    // Real recessed 3D church interior (nave, pews, altar, crucifix, candles, stained glass, chandeliers)
+    const warmInterior = new THREE.Group();
+    warmInterior.visible = true;
+    churchScene.add(warmInterior);
+    const matIntWall = roughMat('#f3e4c8', { kind: 'plaster', seed: 301 });
+    const matIntTrim = roughMat('#c89c5a', { kind: 'wood', seed: 302 });
+    const matIntFloor = shinyMat('#e0cfb2', { kind: 'tile', seed: 303, roughness: 0.48 });
+    const matAisleCarpet = roughMat('#8c2620', { kind: 'fabric', seed: 304 });
+    const matPewWood = roughMat('#6b4125', { kind: 'wood', seed: 305 });
+    const matCandle = roughMat('#fff6dd', { kind: 'plaster', seed: 306 });
+    const matFlame = new THREE.MeshBasicMaterial({ color: '#ffd966' });
+    const matAltarCloth = roughMat('#faf4e8', { kind: 'fabric', seed: 307 });
+
+    // Interior floor (flush with top stone step at y = 0.28) & red center aisle runner
+    const intFloor = new THREE.Mesh(new THREE.BoxGeometry(5.80, 0.28, 4.65), matIntFloor);
+    intFloor.position.set(0, 0.14, -4.45); intFloor.receiveShadow = true; warmInterior.add(intFloor);
+    const carpet = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.02, 4.10), matAisleCarpet);
+    carpet.position.set(0, 0.29, -4.15); warmInterior.add(carpet);
+
+    // Interior plaster side walls & vaulted warm wooden ceiling
+    const intWallL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 3.45, 4.55), matIntWall);
+    intWallL.position.set(-2.82, 2.00, -4.48); warmInterior.add(intWallL);
+    const intWallR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 3.45, 4.55), matIntWall);
+    intWallR.position.set( 2.82, 2.00, -4.48); warmInterior.add(intWallR);
+    const intBackWall = new THREE.Mesh(new THREE.BoxGeometry(5.80, 3.45, 0.08), matIntWall);
+    intBackWall.position.set(0, 2.00, -6.62); warmInterior.add(intBackWall);
+    const intCeiling = new THREE.Mesh(new THREE.BoxGeometry(5.80, 0.16, 4.60), matPewWood);
+    intCeiling.position.set(0, 3.68, -4.48); warmInterior.add(intCeiling);
+    // Warm inner doorway jamb lining so the wall thickness looks finished
+    for (const jx of [-0.91, 0.91]) {
+      warmInterior.add(pbrBox(0.08, 2.48, 0.44, matTrimStone, jx, 1.50, -2.11, 0.004));
+    }
+
+    // Interior arches / pilasters along both nave walls for strong perspective depth
+    for (const az of [-3.30, -4.45, -5.60]) {
+      for (const sx of [-2.68, 2.68]) {
+        const col = new THREE.Mesh(new THREE.BoxGeometry(0.22, 3.42, 0.24), matIntTrim);
+        col.position.set(sx, 1.98, az); warmInterior.add(col);
+      }
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(5.60, 0.16, 0.20), matPewWood);
+      beam.position.set(0, 3.50, az); warmInterior.add(beam);
+    }
+
+    // Wooden church pews (left & right of center aisle)
+    for (const pz of [-3.05, -3.72, -4.39, -5.06]) {
+      for (const sx of [-1.42, 1.42]) {
+        const seat = pbrBox(1.52, 0.09, 0.36, matPewWood, sx, 0.66, pz, 0.005);
+        warmInterior.add(seat);
+        const back = pbrBox(1.52, 0.44, 0.08, matPewWood, sx, 0.92, pz - 0.14, 0.005);
+        warmInterior.add(back);
+        for (const lx of [-0.62, 0.62]) {
+          warmInterior.add(pbrBox(0.10, 0.40, 0.32, matPewWood, sx + lx, 0.46, pz, 0.004));
+        }
+      }
+    }
+
+    // Raised sanctuary dais + colonial altar + tabernacle + crucifix + candles
+    warmInterior.add(pbrBox(3.60, 0.18, 1.35, matIntFloor, 0, 0.37, -5.98, 0.006));
+    // Gold/wood retablo backdrop behind altar
+    warmInterior.add(pbrBox(1.90, 2.65, 0.18, matIntTrim, 0, 1.78, -6.50, 0.008));
+    warmInterior.add(pbrBox(1.56, 2.15, 0.08, matPewWood, 0, 1.68, -6.38, 0.005));
+    // Altar table with draped white cloth
+    warmInterior.add(pbrBox(1.52, 0.62, 0.62, matPewWood, 0, 0.77, -5.90, 0.006));
+    warmInterior.add(pbrBox(1.58, 0.16, 0.66, matAltarCloth, 0, 1.06, -5.90, 0.004));
+    // Tabernacle + brass crucifix centered on the altar
+    warmInterior.add(pbrBox(0.30, 0.32, 0.24, matShinyBrass, 0, 1.30, -5.96, 0.005));
+    warmInterior.add(pbrBox(0.08, 0.68, 0.06, matShinyBrass, 0, 1.80, -6.02, 0.004));
+    warmInterior.add(pbrBox(0.38, 0.07, 0.06, matShinyBrass, 0, 1.94, -6.02, 0.004));
+    // Glowing sanctuary altar candles
+    for (const cx of [-0.58, -0.40, 0.40, 0.58]) {
+      warmInterior.add(pbrCyl(0.032, 0.032, 0.28, 8, matCandle, cx, 1.28, -5.88, 0.002));
+      const fl = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), matFlame);
+      fl.position.set(cx, 1.46, -5.88); warmInterior.add(fl);
+      const cg = makeGlowSprite('#ffd66b', 0.55, 0.72);
+      cg.position.set(cx, 1.46, -5.84); warmInterior.add(cg);
+    }
+
+    // Glowing stained-glass arch window high on the back sanctuary wall
+    const sgGlass = new THREE.Mesh(new THREE.CircleGeometry(0.42, 20), new THREE.MeshBasicMaterial({ color: '#ffcf6b' }));
+    sgGlass.position.set(0, 2.95, -6.54); warmInterior.add(sgGlass);
+    const sgGlow = makeGlowSprite('#ffdd88', 2.2, 0.48);
+    sgGlow.position.set(0, 2.95, -6.46); warmInterior.add(sgGlow);
+
+    // Two warm brass hanging chandeliers along the central aisle
+    for (const hz of [-3.30, -4.65]) {
+      warmInterior.add(pbrCyl(0.025, 0.025, 0.75, 6, matShinyBrass, 0, 3.28, hz, 0.002));
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.032, 8, 18), matShinyBrass);
+      ring.rotation.x = Math.PI / 2; ring.position.set(0, 2.86, hz); warmInterior.add(ring);
+      const hg = makeGlowSprite('#ffd27a', 1.45, 0.55);
+      hg.position.set(0, 2.86, hz); warmInterior.add(hg);
+    }
+
+    // Soft interior fill lights so altar & pews stay richly lit when doors open
+    const naveLight = new THREE.PointLight('#ffca72', 3.4, 9.5);
+    naveLight.position.set(0, 2.60, -4.60); warmInterior.add(naveLight);
+    const altarLight = new THREE.PointLight('#ffd88a', 2.8, 7.0);
+    altarLight.position.set(0, 2.15, -5.65); warmInterior.add(altarLight);
+
+    const doorBeam = makeLightBeam(2.7, 3.6, '#ffe2a4', 0.24);
     doorBeam.position.set(0, 0.72, -1.05); doorBeam.rotation.x = -0.82; doorBeam.visible = false; churchScene.add(doorBeam);
     const interiorGlow = new THREE.PointLight('#ffbd55', 0, 8);
     interiorGlow.position.set(0, 1.7, -1.1); churchScene.add(interiorGlow);
