@@ -1,0 +1,77 @@
+[Script Info]
+Title: Taho sa Umaga (Version 6)
+ScriptType: v4.00+
+PlayResX: 540
+PlayResY: 960
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: V6,DejaVu Sans,34,&H00FFFFFF,&H0090E5FF,&H00261724,&H80000000,-1,0,0,0,100,100,0,0,1,4.5,1.5,2,36,36,248,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.66,V6,,0,0,0,,Naalala mo pa
+Dialogue: 0,0:00:00.66,0:00:01.79,V6,,0,0,0,,ba 'yong pinakamasarap
+Dialogue: 0,0:00:01.79,0:00:02.50,V6,,0,0,0,,na alarm clock
+Dialogue: 0,0:00:02.50,0:00:03.01,V6,,0,0,0,,noong bata
+Dialogue: 0,0:00:03.01,0:00:03.32,V6,,0,0,0,,ka pa?
+Dialogue: 0,0:00:04.25,0:00:05.08,V6,,0,0,0,,Hindi 'yong tunog
+Dialogue: 0,0:00:05.08,0:00:05.81,V6,,0,0,0,,ng cellphone...
+Dialogue: 0,0:00:06.48,0:00:07.58,V6,,0,0,0,,kundi 'yong pamilyar
+Dialogue: 0,0:00:07.58,0:00:08.29,V6,,0,0,0,,na sigaw mula
+Dialogue: 0,0:00:08.29,0:00:08.73,V6,,0,0,0,,sa kanto
+Dialogue: 0,0:00:08.73,0:00:09.44,V6,,0,0,0,,tuwing umaga.
+Dialogue: 0,0:00:10.42,0:00:11.69,V6,,0,0,0,,Tahoooo!
+Dialogue: 0,0:00:12.47,0:00:13.09,V6,,0,0,0,,Taho!
+Dialogue: 0,0:00:14.24,0:00:15.18,V6,,0,0,0,,Agad kang babangon
+Dialogue: 0,0:00:15.18,0:00:16.12,V6,,0,0,0,,kahit inaantok pa,
+Dialogue: 0,0:00:16.88,0:00:17.89,V6,,0,0,0,,kukunin ang paborito
+Dialogue: 0,0:00:17.89,0:00:18.34,V6,,0,0,0,,mong tasa
+Dialogue: 0,0:00:18.34,0:00:18.85,V6,,0,0,0,,sa kusina,
+Dialogue: 0,0:00:19.37,0:00:20.43,V6,,0,0,0,,at tatakbo palabas
+Dialogue: 0,0:00:20.43,0:00:21.25,V6,,0,0,0,,ng gate habang
+Dialogue: 0,0:00:21.25,0:00:21.95,V6,,0,0,0,,nagsusuot pa
+Dialogue: 0,0:00:21.95,0:00:22.66,V6,,0,0,0,,ng tsinelas.
+Dialogue: 0,0:00:23.71,0:00:24.60,V6,,0,0,0,,Manong! Sandali
+Dialogue: 0,0:00:24.60,0:00:25.07,V6,,0,0,0,,lang po!
+Dialogue: 0,0:00:27.77,0:00:29.01,V6,,0,0,0,,Ngumiti ang matandang
+Dialogue: 0,0:00:29.01,0:00:30.61,V6,,0,0,0,,magtataho habang binubuksan
+Dialogue: 0,0:00:30.61,0:00:31.38,V6,,0,0,0,,ang mainit at
+Dialogue: 0,0:00:31.38,0:00:32.33,V6,,0,0,0,,umuusok na lata.
+Dialogue: 0,0:00:33.46,0:00:34.61,V6,,0,0,0,,O, dagdagan natin
+Dialogue: 0,0:00:34.61,0:00:35.49,V6,,0,0,0,,ng arnibal at
+Dialogue: 0,0:00:35.49,0:00:36.37,V6,,0,0,0,,sago para mas
+Dialogue: 0,0:00:36.37,0:00:37.12,V6,,0,0,0,,masarap ang
+Dialogue: 0,0:00:37.12,0:00:37.73,V6,,0,0,0,,umaga mo!
+Dialogue: 0,0:00:38.79,0:00:39.56,V6,,0,0,0,,Salamat po, Manong!
+Dialogue: 0,0:00:40.44,0:00:41.34,V6,,0,0,0,,Sabay higop ng
+Dialogue: 0,0:00:41.34,0:00:42.42,V6,,0,0,0,,mainit at matamis
+Dialogue: 0,0:00:42.42,0:00:43.32,V6,,0,0,0,,na taho habang
+Dialogue: 0,0:00:43.32,0:00:44.79,V6,,0,0,0,,nakatingin sa malumanay
+Dialogue: 0,0:00:44.79,0:00:45.30,V6,,0,0,0,,na sikat
+Dialogue: 0,0:00:45.30,0:00:45.81,V6,,0,0,0,,ng araw.
+Dialogue: 0,0:00:47.90,0:00:48.37,V6,,0,0,0,,Ngayon,
+Dialogue: 0,0:00:49.47,0:00:50.20,V6,,0,0,0,,mabilis na ang
+Dialogue: 0,0:00:50.20,0:00:50.83,V6,,0,0,0,,bawat umaga.
+Dialogue: 0,0:00:51.69,0:00:52.69,V6,,0,0,0,,Tunog ng alarm,
+Dialogue: 0,0:00:52.69,0:00:53.76,V6,,0,0,0,,kape sa tumbler,
+Dialogue: 0,0:00:54.51,0:00:55.83,V6,,0,0,0,,at pagmamadaling pumasok
+Dialogue: 0,0:00:55.83,0:00:56.43,V6,,0,0,0,,sa trabaho.
+Dialogue: 0,0:00:58.49,0:00:59.68,V6,,0,0,0,,Pero paminsan-minsan, kapag
+Dialogue: 0,0:00:59.68,0:01:00.25,V6,,0,0,0,,may naririnig
+Dialogue: 0,0:01:00.25,0:01:00.82,V6,,0,0,0,,kang mahinang
+Dialogue: 0,0:01:01.61,0:01:03.16,V6,,0,0,0,,Tahoooo!
+Dialogue: 0,0:01:03.54,0:01:04.01,V6,,0,0,0,,mula sa labas
+Dialogue: 0,0:01:04.01,0:01:04.48,V6,,0,0,0,,ng bintana...
+Dialogue: 0,0:01:05.12,0:01:05.82,V6,,0,0,0,,Mapapahinto ka na
+Dialogue: 0,0:01:05.82,0:01:06.84,V6,,0,0,0,,lang saglit, mapapangiti,
+Dialogue: 0,0:01:06.84,0:01:07.42,V6,,0,0,0,,at mapapaisip.
+Dialogue: 0,0:01:08.20,0:01:09.59,V6,,0,0,0,,Hindi pala 'yong
+Dialogue: 0,0:01:09.59,0:01:10.98,V6,,0,0,0,,tamis ng arnibal
+Dialogue: 0,0:01:10.98,0:01:12.80,V6,,0,0,0,,ang namimiss natin...
+Dialogue: 0,0:01:13.80,0:01:15.01,V6,,0,0,0,,kundi 'yong mga
+Dialogue: 0,0:01:15.01,0:01:16.39,V6,,0,0,0,,umagang simple pa
+Dialogue: 0,0:01:16.39,0:01:17.60,V6,,0,0,0,,lang ang mundo,
+Dialogue: 0,0:01:18.20,0:01:19.55,V6,,0,0,0,,pero buo na
+Dialogue: 0,0:01:19.55,0:01:21.40,V6,,0,0,0,,ang araw natin.
