@@ -1,0 +1,22 @@
+{
+  "name": "free-lunch-cafe-kit",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.js",
+    "preview": "remotion render src/index.js Preview out/preview.mp4 --codec h264",
+    "render": "remotion render src/index.js Video out/full.mp4 --codec h264 --crf 18"
+  },
+  "dependencies": {
+    "@fontsource/archivo-black": "5.3.0",
+    "@react-three/fiber": "8.18.0",
+    "@react-three/postprocessing": "2.19.1",
+    "@remotion/cli": "4.0.545",
+    "@remotion/three": "4.0.545",
+    "postprocessing": "6.39.6",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545",
+    "three": "0.187.0"
+  }
+}

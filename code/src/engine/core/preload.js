@@ -1,0 +1,2 @@
+var PRELOADS = [];
+export { PRELOADS };

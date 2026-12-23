@@ -1,0 +1,92 @@
+import { SHOTS, END } from "./shots";
+const FPS = 30;
+const OLD_TOTAL = Math.round(END * 30);
+const WORDS = [
+  ["In", 0, 0.32],
+  ["1880,", 0.32, 1.06],
+  ["this", 1.28, 1.53],
+  ["saloon", 1.53, 1.88],
+  ["gave", 1.88, 2.13],
+  ["you", 2.13, 2.33],
+  ["lunch...", 2.33, 2.63],
+  ["for", 3.2, 3.48],
+  ["free.", 3.48, 3.83],
+  ["Buy", 4.36, 4.6],
+  ["one", 4.6, 4.85],
+  ["beer,", 4.85, 5.15],
+  ["eat", 5.34, 5.52],
+  ["all", 5.52, 5.7],
+  ["you", 5.7, 5.88],
+  ["want.", 5.88, 6.11],
+  ["Sounds", 6.55, 6.88],
+  ["like", 6.88, 7.12],
+  ["a", 7.12, 7.27],
+  ["terrible", 7.27, 7.69],
+  ["business,", 7.69, 8.12],
+  ["right?", 8.12, 8.41],
+  ["Except", 8.88, 9.32],
+  ["the", 9.32, 9.56],
+  ["food", 9.56, 9.88],
+  ["was", 9.88, 10.12],
+  ["extra", 10.12, 10.5],
+  ["salty.", 10.5, 10.87],
+  ["On", 11.42, 11.62],
+  ["purpose.", 11.62, 12.15],
+  ["So", 12.68, 12.87],
+  ["you", 12.87, 13.12],
+  ["got", 13.12, 13.37],
+  ["thirsty...", 13.37, 13.88],
+  ["and", 14.27, 14.5],
+  ["kept", 14.5, 14.78],
+  ["buying", 14.78, 15.18],
+  ["beer.", 15.18, 15.46],
+  ["And", 15.72, 15.97],
+  ["that's", 15.97, 16.35],
+  ["where", 16.35, 16.73],
+  [`"there's`, 16.73, 17.17],
+  ["no", 17.17, 17.36],
+  ["such", 17.36, 17.67],
+  ["thing", 17.67, 18.05],
+  ["as", 18.05, 18.24],
+  ["a", 18.24, 18.43],
+  ["free", 18.43, 18.74],
+  ['lunch"', 18.74, 19.12],
+  ["comes", 19.12, 19.5],
+  ["from.", 19.5, 19.81],
+];
+const CAPS = [
+  [0, 1],
+  [2, 4],
+  [5, 6],
+  [7, 8],
+  [9, 11],
+  [12, 14],
+  [15, 15],
+  [16, 18],
+  [19, 20],
+  [21, 21],
+  [22, 24],
+  [25, 27],
+  [28, 29],
+  [30, 32],
+  [33, 33],
+  [34, 36],
+  [37, 37],
+  [38, 40],
+  [41, 43],
+  [44, 46],
+  [47, 48],
+  [49, 50],
+];
+const SHOT_START = Object.fromEntries(SHOTS.map((s) => [s.name, Math.round(s.start * 30)]));
+const SPEED = 1.12;
+const SHOT_REAL = Object.fromEntries(SHOTS.map((s) => [s.name, s.start / SPEED]));
+const WORDS_REAL = WORDS.map(([w, a, b]) => [w, a / SPEED, b / SPEED]);
+const END_REAL = END / SPEED;
+const VOICE_END = END / SPEED;
+const WARP = [
+  [0, 0],
+  [END_REAL, END],
+];
+const warp = (t) => t * SPEED;
+export { CAPS, END_REAL, FPS, OLD_TOTAL, SHOT_REAL, SHOT_START, SPEED, VOICE_END, WARP, WORDS, WORDS_REAL, warp };
