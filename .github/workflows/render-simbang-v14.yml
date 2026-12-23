@@ -1,0 +1,67 @@
+name: Render Simbang Gabi v14 (16 Parallel Runners)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'simbang_v14/**'
+      - '.github/workflows/render-simbang-v14.yml'
+
+jobs:
+  render-chunk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq chromium ffmpeg || sudo apt-get install -y -qq chromium-browser ffmpeg
+          pip install -q websockets
+      - name: Render chunk ${{ matrix.chunk }}
+        run: |
+          TOTAL_FRAMES=2824
+          CHUNKS=16
+          PER=$(( (TOTAL_FRAMES + CHUNKS - 1) / CHUNKS ))
+          START=$(( ${{ matrix.chunk }} * PER ))
+          END=$(( START + PER ))
+          if [ "$END" -gt "$TOTAL_FRAMES" ]; then END=$TOTAL_FRAMES; fi
+          python3 simbang_v14/render_simbang_v14.py             --html simbang_v14/simbang_v14.html             --out out/chunk_${{ matrix.chunk }}.mp4             --start-frame $START --end-frame $END             --fps 30 --width 540 --height 960
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: out/chunk_${{ matrix.chunk }}.mp4
+
+  stitch:
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: chunks
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Stitch MP4 + Mixed Audio
+        run: |
+          mkdir -p final
+          > list.txt
+          for i in $(seq 0 15); do
+            echo "file 'chunks/chunk-$i/chunk_$i.mp4'" >> list.txt
+          done
+          if [ -f simbang_v14/audio/mixed_audio.m4a ]; then
+            ffmpeg -y -f concat -safe 0 -i list.txt -i simbang_v14/audio/mixed_audio.m4a -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart final/simbang_gabi_v14_30fps.mp4
+          else
+            ffmpeg -y -f concat -safe 0 -i list.txt -c:v copy -movflags +faststart final/simbang_gabi_v14_30fps.mp4
+          fi
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate final/simbang_gabi_v14_30fps.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simbang_gabi_v14_30fps
+          path: final/simbang_gabi_v14_30fps.mp4
