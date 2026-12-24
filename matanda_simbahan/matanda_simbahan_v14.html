@@ -4251,6 +4251,79 @@
       hg.position.set(0, 2.86, hz); warmInterior.add(hg);
     }
 
+    // =====================================================================
+    // LIVE MASS CONGREGATION (Acts 0-4): Father at altar + seated parishioners
+    // Hidden in Act 5 when Mass ends and Miguel closes the church doors!
+    // =====================================================================
+    const congregationGroup = new THREE.Group();
+    warmInterior.add(congregationGroup);
+
+    // Helper: clean stylized back-facing churchgoer (unbroken ink outline, varied Pinoy looks)
+    function makeChurchgoer(x, y, z, shirtHex, hairHex, isPriest) {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      const bodyW = isPriest ? 0.38 : 0.32;
+      const bodyH = isPriest ? 0.88 : 0.50;
+      const bodyM = new THREE.Mesh(new THREE.BoxGeometry(bodyW, bodyH, 0.20), roughMat(shirtHex, { kind: 'fabric', seed: Math.floor(Math.abs(x*100 + z*10)) }));
+      bodyM.position.y = bodyH * 0.5;
+      outlinePBR(bodyM, 0.010);
+      g.add(bodyM);
+      if (isPriest) {
+        // Gold/red liturgical stole draped down front of white alb
+        const stole = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.72, 0.22), roughMat('#b5332a', { kind: 'fabric', seed: 951 }));
+        stole.position.set(0, 0.48, 0.01);
+        g.add(stole);
+        const trim = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.72, 0.23), matShinyBrass);
+        trim.position.set(0, 0.48, 0.01);
+        g.add(trim);
+      }
+      // Head with unbroken dark outline
+      const head = new THREE.Mesh(new THREE.SphereGeometry(isPriest ? 0.165 : 0.15, 14, 14), roughMat(isPriest ? '#d9a882' : '#c99672', { kind: 'plaster', seed: 952 }));
+      head.position.y = bodyH + 0.16;
+      outlinePBR(head, 0.012);
+      g.add(head);
+      // Hair cap (back-facing for parishioners so they look toward altar, front-facing eyes for Father!)
+      if (!isPriest) {
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.156, 12, 10), roughMat(hairHex, { kind: 'fabric', seed: 953 }));
+        hair.position.set(0, bodyH + 0.19, 0.02);
+        hair.scale.set(1.0, 0.88, 0.96);
+        g.add(hair);
+      } else {
+        const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.168, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.52), roughMat('#6e6d73', { kind: 'fabric', seed: 954 }));
+        hairTop.position.set(0, bodyH + 0.175, 0);
+        g.add(hairTop);
+        // Gentle friendly eyes & smile facing the congregation (+z)
+        const eyeM = new THREE.MeshBasicMaterial({ color: '#1b1518' });
+        for (const ex of [-0.055, 0.055]) {
+          const e = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), eyeM);
+          e.position.set(ex, bodyH + 0.16, 0.15);
+          g.add(e);
+        }
+      }
+      return g;
+    }
+
+    // Father standing behind the altar table facing the congregation!
+    const fatherMesh = makeChurchgoer(0.46, 0.68, -6.20, '#f5efe2', '#6e6d73', true);
+    congregationGroup.add(fatherMesh);
+
+    // 10 seated churchgoers neatly spaced across the wooden pews facing the altar (-z)
+    const pewPeople = [
+      [-1.08, 0.74, -3.08, '#3d6385', '#1d1613'],
+      [-1.68, 0.74, -3.08, '#9e4742', '#261d18'],
+      [ 1.08, 0.74, -3.08, '#4e7a52', '#1b1614'],
+      [ 1.72, 0.74, -3.08, '#b5843a', '#4a4542'],
+      [-1.22, 0.74, -3.75, '#7c4c78', '#1d1613'],
+      [ 1.18, 0.74, -3.75, '#3b5875', '#2a221d'],
+      [-1.05, 0.74, -4.42, '#8c5a3c', '#5e5854'],
+      [-1.70, 0.74, -4.42, '#4a7a78', '#1c1512'],
+      [ 1.12, 0.74, -4.42, '#a34f5a', '#241b17'],
+      [ 1.68, 0.74, -5.08, '#546b47', '#1e1815'],
+    ];
+    for (const [px, py, pz, sh, hr] of pewPeople) {
+      congregationGroup.add(makeChurchgoer(px, py, pz, sh, hr, false));
+    }
+
     const naveLight = new THREE.PointLight('#ffca72', 3.8, 10.5);
     naveLight.position.set(0, 2.60, -4.45); warmInterior.add(naveLight);
     const altarLight = new THREE.PointLight('#ffd88a', 3.2, 7.5);
@@ -4440,6 +4513,7 @@
       doorPivotL.rotation.y = -1.36;
       doorPivotR.rotation.y =  1.36;
       warmInterior.visible = true;
+      congregationGroup.visible = (t < SEGS.act5_narr.start);
       doorBeam.visible = true;
       interiorGlow.intensity = 4.4;
       coffeeSet.visible = false;
