@@ -1,0 +1,63 @@
+name: Render Matanda sa Labas ng Simbahan v14 (20 Parallel Runners)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render-chunk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq chromium ffmpeg || sudo apt-get install -y -qq chromium-browser ffmpeg
+          pip install -q websockets
+      - name: Render chunk ${{ matrix.chunk }}
+        run: |
+          TOTAL_FRAMES=10692
+          CHUNKS=20
+          PER=$(( (TOTAL_FRAMES + CHUNKS - 1) / CHUNKS ))
+          START=$(( ${{ matrix.chunk }} * PER ))
+          END=$(( START + PER ))
+          if [ "$END" -gt "$TOTAL_FRAMES" ]; then END=$TOTAL_FRAMES; fi
+          python3 simbang_v14/render_simbang_v14.py \
+            --html matanda_simbahan/matanda_simbahan_v14.html \
+            --out out/chunk_${{ matrix.chunk }}.mp4 \
+            --start-frame $START --end-frame $END \
+            --fps 30 --width 540 --height 960
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matanda-chunk-${{ matrix.chunk }}
+          path: out/chunk_${{ matrix.chunk }}.mp4
+
+  stitch:
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: chunks
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Stitch silent MP4
+        run: |
+          mkdir -p final
+          > list.txt
+          for i in $(seq 0 19); do
+            echo "file 'chunks/matanda-chunk-$i/chunk_$i.mp4'" >> list.txt
+          done
+          ffmpeg -y -f concat -safe 0 -i list.txt -c:v copy -movflags +faststart final/matanda_simbahan_v14_30fps.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate final/matanda_simbahan_v14_30fps.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matanda_simbahan_v14_30fps
+          path: final/matanda_simbahan_v14_30fps.mp4
