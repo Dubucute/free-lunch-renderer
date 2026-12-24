@@ -77,16 +77,16 @@
       position: absolute;
       left: 8%;
       right: 15%;
-      top: 69%;
+      top: 73%;
       transform: translateY(-50%);
       text-align: center;
       color: #ffffff;
       font-family: "Archivo Black", Anton, Impact, system-ui, sans-serif;
       font-weight: 900;
-      font-size: clamp(18px, 3.9vw, 31px);
+      font-size: clamp(15px, 3.0vw, 24px);
       line-height: 1.08;
       letter-spacing: 0.01em;
-      -webkit-text-stroke: 4.5px #18101a;
+      -webkit-text-stroke: 3.4px #18101a;
       paint-order: stroke fill;
       text-shadow: 0 4px 0 #18101a, 0 8px 18px rgba(0, 0, 0, 0.55);
       pointer-events: none;
@@ -3337,9 +3337,9 @@
       { start: 69.41, end: 70.91, text: "Walang bayad po iyan,", speaker: 'miguel', words: [69.41, 69.85, 70.26, 70.45] },
       { start: 70.91, end: 71.89, text: "share ko lang.", speaker: 'miguel', words: [70.91, 71.32, 71.52] },
       { start: 71.89, end: 73.62, text: "Aba, nag-abala ka pa.", speaker: 'tatay', words: [71.89, 72.33, 73.10, 73.29] },
-      { start: 73.62, end: 75.42, text: "Kamusta ka naman, hijo?", speaker: 'tatay', words: [73.62, 74.22, 74.42, 74.90] },
+      { start: 73.62, end: 75.42, text: "Kumusta ka naman, hijo?", speaker: 'tatay', words: [73.62, 74.22, 74.42, 74.90] },
       { start: 75.42, end: 77.53, text: "Kumakain ka ba nang maayos?", speaker: 'tatay', words: [75.42, 76.19, 76.39, 76.58, 76.82] },
-      { start: 77.53, end: 79.45, text: "Kamusta ang pag-aaral mo?", speaker: 'tatay', words: [77.53, 78.14, 78.35, 79.13] },
+      { start: 77.53, end: 79.45, text: "Kumusta ang pag-aaral mo?", speaker: 'tatay', words: [77.53, 78.14, 78.35, 79.13] },
       { start: 79.45, end: 80.24, text: "Opo, Tay.", speaker: 'miguel', words: [79.45, 79.89] },
       { start: 80.24, end: 81.88, text: "Honor student nga po ako", speaker: 'miguel', words: [80.24, 80.65, 81.11, 81.33, 81.52] },
       { start: 81.88, end: 83.05, text: "noong isang sem.", speaker: 'miguel', words: [81.88, 82.29, 82.70] },
@@ -4156,7 +4156,7 @@
     // HOLLOW church facade with TRUE doorway opening (left + right + header lintel)
     churchScene.add(pbrBox(2.28, 3.85, 0.42, matAdobe, -2.06, 1.925, -2.11, 0.014));
     churchScene.add(pbrBox(2.28, 3.85, 0.42, matAdobe,  2.06, 1.925, -2.11, 0.014));
-    churchScene.add(pbrBox(1.88, 1.13, 0.42, matAdobe,  0.00, 3.285, -2.11, 0.014));
+    churchScene.add(pbrBox(1.88, 1.25, 0.42, matAdobe,  0.00, 3.225, -2.11, 0.014));
     // Deep exterior nave side & rear walls
     churchScene.add(pbrBox(0.32, 3.85, 4.70, matAdobe, -3.04, 1.925, -4.55, 0.012));
     churchScene.add(pbrBox(0.32, 3.85, 4.70, matAdobe,  3.04, 1.925, -4.55, 0.012));
@@ -4312,17 +4312,17 @@
     churchScene.add(pbrCyl(0.14, 0.28, 0.38, 16, matShinyBrass, -3.62, 3.92, -1.78, 0.009));
 
     // Swinging carved wooden church doors
-    const doorPivotL = new THREE.Group(); doorPivotL.position.set(-0.92, 1.50, -1.88); churchScene.add(doorPivotL);
-    const doorPivotR = new THREE.Group(); doorPivotR.position.set( 0.92, 1.50, -1.88); churchScene.add(doorPivotR);
-    doorPivotL.add(pbrBox(0.92, 2.48, 0.16, matWood, 0.46, 0, 0, 0.010));
-    doorPivotR.add(pbrBox(0.92, 2.48, 0.16, matWood, -0.46, 0, 0, 0.010));
-    for (const [piv, off] of [[doorPivotL, 0.46], [doorPivotR, -0.46]]) {
-      for (const py of [-0.55, 0.65]) piv.add(pbrBox(0.60, 0.60, 0.06, matWood, off, py, 0.09, 0.006));
-      const kn = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.018, 8, 16), matShinyBrass);
-      kn.position.set(off > 0 ? 0.72 : -0.72, -0.32, 0.12); outlinePBR(kn, 0.004); piv.add(kn);
+    const doorPivotL = new THREE.Group(); doorPivotL.position.set(-0.92, 1.44, -1.94); churchScene.add(doorPivotL);
+    const doorPivotR = new THREE.Group(); doorPivotR.position.set( 0.92, 1.44, -1.94); churchScene.add(doorPivotR);
+    doorPivotL.add(pbrBox(0.90, 2.30, 0.14, matWood, 0.45, 0, 0, 0.010));
+    doorPivotR.add(pbrBox(0.90, 2.30, 0.14, matWood, -0.45, 0, 0, 0.010));
+    for (const [piv, off] of [[doorPivotL, 0.45], [doorPivotR, -0.45]]) {
+      for (const py of [-0.50, 0.56]) piv.add(pbrBox(0.58, 0.54, 0.06, matWood, off, py, 0.08, 0.006));
+      const kn = new THREE.Mesh(new THREE.TorusGeometry(0.070, 0.016, 8, 16), matShinyBrass);
+      kn.position.set(off > 0 ? 0.70 : -0.70, -0.28, 0.11); outlinePBR(kn, 0.004); piv.add(kn);
     }
-    churchScene.add(pbrBox(2.26, 0.30, 0.38, matTrimStone, 0, 2.78, -1.86, 0.012));
-    for (const sx of [-1.08, 1.08]) churchScene.add(pbrBox(0.34, 2.66, 0.38, matTrimStone, sx, 1.46, -1.86, 0.012));
+    churchScene.add(pbrBox(2.34, 0.32, 0.42, matTrimStone, 0, 2.74, -1.88, 0.012));
+    for (const sx of [-1.08, 1.08]) churchScene.add(pbrBox(0.34, 2.66, 0.42, matTrimStone, sx, 1.46, -1.88, 0.012));
 
     for (const sx of [-2.08, 2.08]) {
       churchScene.add(pbrBox(0.88, 1.44, 0.14, matWood, sx, 2.08, -1.89, 0.010));
@@ -4437,8 +4437,8 @@
       }
 
       // Default open church doors & visible actors
-      doorPivotL.rotation.y = -1.18;
-      doorPivotR.rotation.y =  1.18;
+      doorPivotL.rotation.y = -1.36;
+      doorPivotR.rotation.y =  1.36;
       warmInterior.visible = true;
       doorBeam.visible = true;
       interiorGlow.intensity = 4.4;
