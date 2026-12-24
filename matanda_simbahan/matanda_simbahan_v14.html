@@ -3920,19 +3920,232 @@
     }
     churchScene.add(starGroup);
 
-    // Distant warm town rooftop silhouettes around the plaza (visible during high drone sky shots!)
-    const matTown = roughMat('#262838', { kind: 'concrete', seed: 801 });
-    const matWinWarm = new THREE.MeshBasicMaterial({ color: '#ffcf6b' });
-    const townPositions = [
-      [-10.5, -5.0, 4.2, 3.0], [-14.0, -1.0, 3.6, 2.5], [10.5, -5.5, 4.6, 3.2],
-      [13.8, -1.5, 3.8, 2.6], [-8.8, -10.5, 5.2, 3.6], [8.5, -10.8, 4.8, 3.4],
-      [-4.2, -13.5, 4.0, 2.8], [4.5, -13.2, 4.2, 2.9],
-    ];
-    for (const [tx, tz, tw, th] of townPositions) {
-      churchScene.add(pbrBox(tw, th, 3.2, matTown, tx, th * 0.5, tz, 0.01));
-      const win = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.52), matWinWarm);
-      win.position.set(tx, th * 0.58, tz + 1.63); churchScene.add(win);
+    // =====================================================================
+    // RICH PHILIPPINE COLONIAL TOWN & PLAZA (Bahay na Bato, Trees, Palms,
+    // Lampposts, Benches, Hedges & Festive String Lights for Drone Intro!)
+    // =====================================================================
+    const matWinWarm = new THREE.MeshBasicMaterial({ color: '#ffd172' });
+    const matBark = roughMat('#5a402f', { kind: 'wood', seed: 811 });
+    const matLeafDark = roughMat('#20482a', { kind: 'fabric', seed: 812 });
+    const matLeafMid = roughMat('#2f6636', { kind: 'fabric', seed: 813 });
+    const matLeafHi = roughMat('#478042', { kind: 'fabric', seed: 814 });
+    const matStoneBase = roughMat('#8e8579', { kind: 'stone', seed: 815 });
+    const matDarkWoodWall = roughMat('#593b28', { kind: 'wood', seed: 816 });
+    const matHouseRoof = roughMat('#7c3424', { kind: 'brick', seed: 817 });
+    const matIron = shinyMat('#22242c', { kind: 'metal', seed: 818, roughness: 0.32 });
+
+    // Helper: detailed 2-story Philippine Bahay na Bato colonial house
+    function makeBahayNaBato(x, z, w, d, rotY, seed, hasAwning) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      g.rotation.y = rotY;
+      // Ground floor stone base
+      const h1 = 1.95;
+      g.add(pbrBox(w, h1, d, matStoneBase, 0, h1 * 0.5, 0, 0.012));
+      // Ground floor wooden double door + warm side window
+      g.add(pbrBox(0.95, 1.45, 0.12, matWood, 0, 0.72, d * 0.5 + 0.02, 0.008));
+      const gw = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.68), matWinWarm);
+      gw.position.set(w * 0.28, 1.05, d * 0.5 + 0.04); g.add(gw);
+      const glg = makeGlowSprite('#ffcf75', 1.25, 0.36); glg.position.set(w * 0.28, 1.05, d * 0.5 + 0.18); g.add(glg);
+      // Optional colorful sari-sari awning
+      if (hasAwning) {
+        const aw = pbrBox(w * 0.88, 0.12, 0.95, roughMat('#a83c32', { kind: 'fabric', seed: seed + 1 }), 0, 1.72, d * 0.5 + 0.44, 0.008);
+        aw.rotation.x = 0.24; g.add(aw);
+      }
+      // Overhanging 2nd floor dark timber story
+      const h2 = 1.90, w2 = w + 0.36, d2 = d + 0.36;
+      g.add(pbrBox(w2, h2, d2, matDarkWoodWall, 0, h1 + h2 * 0.5, 0, 0.012));
+      // Trim cornice between floors
+      g.add(pbrBox(w2 + 0.12, 0.14, d2 + 0.12, matTrimStone, 0, h1, 0, 0.008));
+      // Warm glowing capiz windows across upper floor
+      const nWin = w > 4.2 ? 3 : 2;
+      for (let i = 0; i < nWin; i++) {
+        const wx = -w2 * 0.30 + (nWin === 1 ? 0 : i * (w2 * 0.60 / (nWin - 1)));
+        const win = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.88), matWinWarm);
+        win.position.set(wx, h1 + 1.02, d2 * 0.5 + 0.04); g.add(win);
+        // Wooden mullion bars
+        g.add(pbrBox(0.72, 0.08, 0.08, matTrimStone, wx, h1 + 1.48, d2 * 0.5 + 0.05, 0.004));
+        g.add(pbrBox(0.72, 0.08, 0.08, matTrimStone, wx, h1 + 0.56, d2 * 0.5 + 0.05, 0.004));
+        g.add(pbrBox(0.05, 0.90, 0.06, matBark, wx, h1 + 1.02, d2 * 0.5 + 0.06, 0.002));
+        const wg = makeGlowSprite('#ffd27a', 1.4, 0.34); wg.position.set(wx, h1 + 1.02, d2 * 0.5 + 0.22); g.add(wg);
+      }
+      // Pitched terracotta hip/gable roof
+      const rCone = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w2, d2) * 0.78, 1.85, 4), matHouseRoof);
+      rCone.rotation.y = Math.PI / 4;
+      rCone.scale.set(w2 / Math.max(w2, d2) * 1.12, 1.0, d2 / Math.max(w2, d2) * 1.12);
+      rCone.position.set(0, h1 + h2 + 0.90, 0);
+      outlinePBR(rCone, 0.012);
+      g.add(rCone);
+      // Small hanging Christmas parol on the front balcony
+      const hp = makeParol3D(0, h1 + 0.98, d2 * 0.5 + 0.28, 0.42, seed % 2 === 0 ? '#e64b3c' : '#3ab5a8', '#ffe066');
+      g.add(hp);
+      churchScene.add(g);
     }
+
+    // Helper: lush layered Acacia / Narra plaza tree (NO Math.random!)
+    function makePlazaTree(x, z, sc, seed) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      const r = _rng(seed);
+      // Slightly tapered trunk with buttress roots
+      const th = 2.45 * sc;
+      g.add(pbrCyl(0.18 * sc, 0.30 * sc, th, 9, matBark, 0, th * 0.5, 0, 0.010));
+      // Angled secondary branches
+      for (const [bx, bz, rx, rz] of [[-0.45, 0.22, 0.32, 0.52], [0.42, -0.18, -0.26, -0.48], [0.05, 0.38, 0.44, -0.10]]) {
+        const br = pbrCyl(0.08 * sc, 0.13 * sc, 1.25 * sc, 7, matBark, bx * sc, th * 0.92, bz * sc, 0.006);
+        br.rotation.set(rx, 0, rz);
+        g.add(br);
+      }
+      // Multi-cluster rounded lush foliage canopy
+      const puffs = [
+        [0, th + 0.85 * sc, 0, 1.15, matLeafMid],
+        [-0.85 * sc, th + 0.55 * sc, 0.30 * sc, 0.85, matLeafDark],
+        [0.88 * sc, th + 0.50 * sc, -0.25 * sc, 0.88, matLeafDark],
+        [-0.35 * sc, th + 1.18 * sc, -0.45 * sc, 0.78, matLeafHi],
+        [0.42 * sc, th + 1.12 * sc, 0.42 * sc, 0.75, matLeafHi],
+        [0.05 * sc, th + 0.62 * sc, -0.78 * sc, 0.72, matLeafDark],
+        [0.0, th + 0.60 * sc, 0.78 * sc, 0.74, matLeafMid],
+      ];
+      for (const [px, py, pz, pr, pm] of puffs) {
+        const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(pr * sc * (0.94 + r() * 0.12), 1), pm);
+        puff.position.set(px, py, pz);
+        puff.scale.set(1.12, 0.78, 1.08);
+        outlinePBR(puff, 0.012);
+        g.add(puff);
+      }
+      churchScene.add(g);
+    }
+
+    // Helper: curved tropical coconut palm peeking around the churchyard
+    function makePalmTree(x, z, h, leanX, seed) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      const segs = 7;
+      for (let i = 0; i < segs; i++) {
+        const k = i / segs;
+        const px = leanX * k * k;
+        const py = (i + 0.5) * (h / segs);
+        const seg = pbrCyl((0.14 - k * 0.05), (0.16 - k * 0.05), h / segs + 0.08, 7, matBark, px, py, 0, 0.006);
+        seg.rotation.z = -leanX * k * 0.25;
+        g.add(seg);
+      }
+      const topX = leanX, topY = h;
+      // Arched palm fronds
+      const r = _rng(seed);
+      for (let f = 0; f < 7; f++) {
+        const ang = (f / 7) * Math.PI * 2 + r() * 0.25;
+        const frond = new THREE.Group();
+        frond.position.set(topX, topY, 0);
+        frond.rotation.y = ang;
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 2.05), f % 2 === 0 ? matLeafMid : matLeafHi);
+        blade.position.set(0, -0.18, 0.98);
+        blade.rotation.x = 0.38 + r() * 0.12;
+        outlinePBR(blade, 0.008);
+        frond.add(blade);
+        g.add(frond);
+      }
+      churchScene.add(g);
+    }
+
+    // Helper: vintage colonial wrought-iron plaza lamppost
+    function makePlazaLamp(x, z) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      g.add(pbrCyl(0.11, 0.19, 0.42, 8, matIron, 0, 0.21, 0, 0.008));
+      g.add(pbrCyl(0.055, 0.075, 2.65, 8, matIron, 0, 1.72, 0, 0.006));
+      // Warm lantern cage & cap
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 10), new THREE.MeshBasicMaterial({ color: '#ffe18f' }));
+      bulb.position.set(0, 3.16, 0); g.add(bulb);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.20, 6), matIron);
+      cap.position.set(0, 3.38, 0); outlinePBR(cap, 0.006); g.add(cap);
+      const gl = makeGlowSprite('#ffd275', 2.4, 0.56);
+      gl.position.set(0, 3.16, 0); g.add(gl);
+      const pl = new THREE.PointLight('#ffca6e', 2.2, 6.8);
+      pl.position.set(0, 3.05, 0); g.add(pl);
+      churchScene.add(g);
+    }
+
+    // Helper: wooden plaza bench + stone-rimmed hedge box
+    function makePlazaBench(x, z, rotY) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      g.rotation.y = rotY;
+      g.add(pbrBox(1.45, 0.08, 0.42, matDarkWoodWall, 0, 0.44, 0, 0.006));
+      g.add(pbrBox(1.45, 0.36, 0.07, matDarkWoodWall, 0, 0.68, -0.18, 0.006));
+      for (const lx of [-0.58, 0.58]) {
+        g.add(pbrBox(0.09, 0.44, 0.36, matIron, lx, 0.22, 0, 0.005));
+      }
+      churchScene.add(g);
+    }
+
+    function makeHedgeBed(x, z, w, d) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      g.add(pbrBox(w, 0.26, d, matTrimStone, 0, 0.13, 0, 0.008));
+      const r = _rng(Math.floor(Math.abs(x * 100 + z * 10)));
+      const count = Math.max(2, Math.floor(w / 0.85));
+      for (let i = 0; i < count; i++) {
+        const hx = -w * 0.38 + (count === 1 ? 0 : i * (w * 0.76 / (count - 1)));
+        const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42 + r() * 0.12, 1), i % 2 === 0 ? matLeafMid : matLeafDark);
+        bush.position.set(hx, 0.50, 0);
+        bush.scale.set(1.18, 0.78, 0.92);
+        outlinePBR(bush, 0.009);
+        g.add(bush);
+      }
+      churchScene.add(g);
+    }
+
+    // Place surrounding Philippine Bahay na Bato houses (left, right, rear-flanks!)
+    makeBahayNaBato(-8.6,  1.2, 4.4, 3.4,  Math.PI * 0.38, 901, true);
+    makeBahayNaBato(-9.2, -4.8, 4.8, 3.8,  Math.PI * 0.18, 902, false);
+    makeBahayNaBato( 8.6,  1.4, 4.6, 3.6, -Math.PI * 0.38, 903, true);
+    makeBahayNaBato( 9.4, -4.6, 4.6, 3.6, -Math.PI * 0.18, 904, false);
+    makeBahayNaBato(-7.2, -10.8, 5.2, 3.6, 0.08, 905, false);
+    makeBahayNaBato( 7.6, -10.6, 5.0, 3.6, -0.08, 906, false);
+
+    // Lush acacia trees & coconut palms framing the church & plaza!
+    makePlazaTree(-5.6,  2.6, 1.15, 701);
+    makePlazaTree( 5.8,  2.4, 1.18, 702);
+    makePlazaTree(-6.4, -2.6, 1.02, 703);
+    makePlazaTree( 6.2, -2.4, 1.05, 704);
+    makePalmTree(-4.8, -6.2, 5.8, -0.7, 711);
+    makePalmTree( 4.9, -5.8, 6.2,  0.8, 712);
+    makePalmTree( 5.6,  0.4, 5.2,  0.5, 713);
+
+    // Plaza lampposts, hedges & wooden benches framing the walkway to the church steps
+    makePlazaLamp(-3.4,  2.4);
+    makePlazaLamp( 3.4,  2.4);
+    makePlazaLamp(-3.6, -0.2);
+    makePlazaLamp( 3.6, -0.2);
+    makeHedgeBed(-3.6, -1.65, 1.8, 0.9);
+    makeHedgeBed( 3.6, -1.65, 1.8, 0.9);
+    makePlazaBench(-4.3,  1.2,  0.48);
+    makePlazaBench( 4.3,  1.2, -0.48);
+
+    // Festive overhead warm string lights draping from bell tower & plaza lampposts!
+    function makeStringLights(pA, pB, count, sag) {
+      const matWire = new THREE.LineBasicMaterial({ color: '#2b242c' });
+      const pts = [];
+      for (let i = 0; i <= 14; i++) {
+        const k = i / 14;
+        const y = pA[1] + (pB[1] - pA[1]) * k - Math.sin(k * Math.PI) * sag;
+        pts.push(new THREE.Vector3(pA[0] + (pB[0] - pA[0]) * k, y, pA[2] + (pB[2] - pA[2]) * k));
+      }
+      churchScene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), matWire));
+      const bulbColors = ['#ffe07d', '#ff8b78', '#87e5d6', '#fff2b2'];
+      for (let i = 1; i < count; i++) {
+        const k = i / count;
+        const bx = pA[0] + (pB[0] - pA[0]) * k;
+        const by = pA[1] + (pB[1] - pA[1]) * k - Math.sin(k * Math.PI) * sag;
+        const bz = pA[2] + (pB[2] - pA[2]) * k;
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.065, 6, 6), new THREE.MeshBasicMaterial({ color: bulbColors[i % bulbColors.length] }));
+        b.position.set(bx, by, bz); churchScene.add(b);
+      }
+    }
+    makeStringLights([-3.6, 3.85,  0.5], [3.6, 3.85,  0.5], 12, 0.38);
+    makeStringLights([-3.4, 3.45,  2.6], [3.4, 3.45,  2.6], 12, 0.48);
+    makeStringLights([-3.6, 3.85,  0.5], [-3.4, 3.45, 2.6], 7, 0.30);
+    makeStringLights([ 3.6, 3.85,  0.5], [ 3.4, 3.45, 2.6], 7, 0.30);
 
     // Wet stone plaza pavers + colonial church steps
     const plazaMesh = new THREE.Mesh(new THREE.PlaneGeometry(36, 30), matCobble);
@@ -4001,7 +4214,7 @@
     for (const pz of [-3.05, -3.72, -4.39, -5.06]) {
       for (const sx of [-1.42, 1.42]) {
         warmInterior.add(pbrBox(1.52, 0.09, 0.36, matPewWood, sx, 0.66, pz, 0.005));
-        warmInterior.add(pbrBox(1.52, 0.44, 0.08, matPewWood, sx, 0.92, pz - 0.14, 0.005));
+        warmInterior.add(pbrBox(1.52, 0.44, 0.08, matPewWood, sx, 0.92, pz + 0.14, 0.005)); // backrest on door side (+z) so seated churchgoers face the altar (-z)!
         for (const lx of [-0.62, 0.62]) {
           warmInterior.add(pbrBox(0.10, 0.40, 0.32, matPewWood, sx + lx, 0.46, pz, 0.004));
         }
