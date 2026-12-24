@@ -825,6 +825,32 @@
           g.quadraticCurveTo(rx * 0.84, -ry * 0.05, rx * 0.55, -ry * 0.42); g.quadraticCurveTo(rx * 0.25, -ry * 0.28, -rx * 0.05, -ry * 0.52);
           g.quadraticCurveTo(-rx * 0.4, -ry * 0.3, -rx * 0.62, -ry * 0.38); g.quadraticCurveTo(-rx * 0.86, -ry * 0.05, -rx * 0.8, ry * 0.5);
           g.quadraticCurveTo(-rx * 0.98, ry * 0.68, -rx * 1.14, ry * 0.5);
+        } else if (st === 'youth_messy') {
+          // Miguel: fuller youthful hairstyle with soft swept bangs across the forehead
+          g.moveTo(-rx * 1.04, -ry * 0.02);
+          g.ellipse(0, -ry * 0.14, rx * 1.08, ry * 1.06, 0, Math.PI * 1.0, Math.PI * 2.0);
+          g.lineTo(rx * 1.02, -ry * 0.04);
+          g.quadraticCurveTo(rx * 0.78, -ry * 0.42, rx * 0.48, -ry * 0.28);
+          g.quadraticCurveTo(rx * 0.20, -ry * 0.50, -rx * 0.05, -ry * 0.24);
+          g.quadraticCurveTo(-rx * 0.35, -ry * 0.46, -rx * 0.65, -ry * 0.28);
+          g.quadraticCurveTo(-rx * 0.90, -ry * 0.42, -rx * 1.04, -ry * 0.02);
+        } else if (st === 'elder_receding') {
+          // Tatay: slightly receding older hairline with softer side temples
+          g.moveTo(-rx * 1.02, -ry * 0.02);
+          g.quadraticCurveTo(-rx * 1.04, -ry * 0.72, -rx * 0.58, -ry * 0.92);
+          g.quadraticCurveTo(0, -ry * 1.06, rx * 0.58, -ry * 0.92);
+          g.quadraticCurveTo(rx * 1.04, -ry * 0.72, rx * 1.02, -ry * 0.02);
+          g.quadraticCurveTo(rx * 0.92, -ry * 0.28, rx * 0.76, -ry * 0.52);
+          g.quadraticCurveTo(rx * 0.42, -ry * 0.84, 0, -ry * 0.76);
+          g.quadraticCurveTo(-rx * 0.42, -ry * 0.84, -rx * 0.76, -ry * 0.52);
+          g.quadraticCurveTo(-rx * 0.92, -ry * 0.28, -rx * 1.02, -ry * 0.02);
+        } else if (st === 'priest_comb') {
+          // Father: clean, neat side-parted priest comb-over
+          g.moveTo(-rx * 1.01, -ry * 0.06);
+          g.ellipse(0, -ry * 0.10, rx * 1.03, ry * 1.02, 0, Math.PI * 1.0, Math.PI * 2.0);
+          g.quadraticCurveTo(rx * 0.92, -ry * 0.48, rx * 0.35, -ry * 0.56);
+          g.quadraticCurveTo(-rx * 0.22, -ry * 0.62, -rx * 0.42, -ry * 0.78);
+          g.quadraticCurveTo(-rx * 0.68, -ry * 0.54, -rx * 1.01, -ry * 0.06);
         } else if (st === 'bun') {
           g.moveTo(-rx * 1.0, -ry * 0.02); g.ellipse(0, -ry * 0.06, rx * 1.04, ry * 1.0, 0, Math.PI * 1.0, Math.PI * 2.0);
           g.quadraticCurveTo(rx * 0.95, -ry * 0.5, rx * 0.45, -ry * 0.55); g.quadraticCurveTo(rx * 0.12, -ry * 0.6, 0, -ry * 0.78);
@@ -3162,7 +3188,7 @@
         }
         if (pose === 'lie') { body.rotation.z = dir * Math.PI / 2; body.position.set(dir * 0.62, 0.27 + (o.surface ?? 0), 0); }
 
-        const hy = Parts.SK.NECK + Parts.SK.HC, mx = side ? 0.13 : 0, my = hy - 0.072, fb = side ? 1 : -1;
+        const hy = Parts.SK.NECK + Parts.SK.HC, mx = side ? 0.13 : 0, my = hy - 0.072, fb = 1;
         const sw = Math.sin(t * 7), lift = smooth(clamp01((Math.sin(t * 2.6 - 0.6) + 1) * 0.9));
         const prop = (name, arm = F, rot = 0) => {
           let m = rig.props[name];
@@ -3175,15 +3201,15 @@
           case 'drink': toMouth(0.05, -0.05); prop(o.prop ?? 'cup', F, 0.75 * lift); if (lift > 0.8) { expr = 'closed'; mouth = 'O'; } break;
           case 'eat': toMouth(0.04, -0.02); prop('bread'); if (lift > 0.75) mouth = Math.floor(t * 8) % 2 ? 'O' : 'M'; break;
           case 'phone': _reach(F, side ? -0.02 : 0.24, hy - 0.08, fb); prop('phone', F, 0.25); break;
-          case 'read': _reach(F, side ? 0.28 : 0.1, 0.34, fb); _reach(B, side ? 0.24 : -0.1, 0.34, 1); prop('book'); rig.head.rotation.z = side ? -0.12 : 0; break;
+          case 'read': _reach(F, side ? 0.28 : 0.1, 0.34, fb); _reach(B, side ? 0.24 : -0.1, 0.34, side ? 1 : -1); prop('book'); rig.head.rotation.z = side ? -0.12 : 0; break;
           case 'write': _reach(F, (side ? 0.27 : 0.06) + sw * 0.02, 0.24, fb); prop('pen', F, -0.5); rig.head.rotation.z = -0.1; break;
-          case 'wave': _reach(F, (side ? 0.16 : 0.37) + Math.sin(t * 10) * 0.05, 0.64, fb); _setHand(rig, F, 'open'); break;
-          case 'point': _reach(F, side ? 0.5 : 0.6, 0.45, fb); F.wr.rotation.z = 0; _setHand(rig, F, 'point'); break;
-          case 'think': _reach(F, mx + 0.03, my - 0.09, fb); _setHand(rig, F, 'thumb'); rig.head.rotation.z = 0.1; break;
-          case 'cry': _reach(F, mx + 0.09, my + 0.07, fb); if (!side) _reach(B, -0.09, my + 0.07, 1); expr = 'cry'; break;
-          case 'clap': { const g = 0.015 + Math.abs(Math.sin(t * 9)) * 0.08; _reach(F, side ? 0.28 + g : g, 0.36, fb); _reach(B, side ? 0.28 - g : -g, 0.36, 1); _setHand(rig, F, 'open'); _setHand(rig, B, 'open'); break; }
+          case 'wave': _reach(F, (side ? 0.22 : 0.35) + Math.sin(t * 5) * 0.03, 0.58, fb); _setHand(rig, F, 'open'); break;
+          case 'point': _reach(F, side ? 0.44 : 0.46, 0.41, fb); F.wr.rotation.z = 0; _setHand(rig, F, 'point'); break;
+          case 'think': _reach(F, mx + 0.14, my - 0.15, fb); _setHand(rig, F, 'open'); rig.head.rotation.z = 0.07; break;
+          case 'cry': _reach(F, mx + 0.09, my + 0.07, fb); if (!side) _reach(B, -0.09, my + 0.07, -1); expr = 'cry'; break;
+          case 'clap': { const g = 0.015 + Math.abs(Math.sin(t * 6)) * 0.05; _reach(F, side ? 0.28 + g : g, 0.36, fb); _reach(B, side ? 0.28 - g : -g, 0.36, side ? 1 : -1); _setHand(rig, F, 'open'); _setHand(rig, B, 'open'); break; }
           case 'carry': _reach(F, side ? 0.12 : 0.24, 0.02, fb); prop('bag'); break;
-          case 'cheer': _reach(F, side ? 0.2 : 0.3, 0.8 + sw * 0.03, fb); _reach(B, side ? 0.05 : -0.3, 0.8 + sw * 0.03, 1); break;
+          case 'cheer': _reach(F, side ? 0.2 : 0.3, 0.8 + sw * 0.03, fb); _reach(B, side ? 0.05 : -0.3, 0.8 + sw * 0.03, side ? 1 : -1); break;
           case 'sleep': expr = 'sleepy'; break;
         }
         const face = rig.head.children.length >= 4 && view !== 'back';
@@ -3290,14 +3316,19 @@
     function makeLook(name, base, changes) { Parts.LOOKS[name] = { ...Parts.LOOKS[base], ...changes }; }
 
     makeLook('miguel', 'youngman', {
-      skin: '#d9a47c', hair: '#1d1512', hairStyle: 'part',
+      skin: '#d9a47c', hair: '#1d1512', hairStyle: 'youth_messy',
       hat: null, outfit: 'barong', main: '#f6f0e2', second: '#2b3246',
       bigArms: false, scale: 0.94,
     });
     makeLook('tatay', 'man', {
-      skin: '#b88360', hair: '#7a7d84', hairStyle: 'short',
+      skin: '#b88360', hair: '#8f929a', hairStyle: 'elder_receding',
       hat: null, outfit: 'jacket', main: '#695140', second: '#342c28',
       bigArms: false, scale: 0.91,
+    });
+    makeLook('father', 'man', {
+      skin: '#d9a882', hair: '#4a464f', hairStyle: 'priest_comb', mustache: false,
+      hat: null, outfit: 'barong', main: '#f6f1e6', second: '#f6f1e6',
+      bigArms: false, scale: 0.95,
     });
 
     const DURATION = 356.390;
@@ -3735,9 +3766,9 @@
     const roofMaps   = makeTerracottaMaps(4, 2, 33);
     const cobbleMaps = makeCobbleMaps(5, 4, 41);
 
-    const matAdobe      = new THREE.MeshStandardMaterial({ map: adobeMaps.map, bumpMap: adobeMaps.bumpMap, bumpScale: 0.14, roughness: 0.90, metalness: 0.04 });
+    const matAdobe      = new THREE.MeshStandardMaterial({ map: adobeMaps.map, bumpMap: adobeMaps.bumpMap, bumpScale: 0.24, roughness: 0.95, metalness: 0.02, color: '#d8c3a5' });
     const matTower      = new THREE.MeshStandardMaterial({ map: towerMaps.map, bumpMap: towerMaps.bumpMap, bumpScale: 0.14, roughness: 0.90, metalness: 0.04 });
-    const matTrimStone  = roughMat('#e3ceb0', { kind: 'stone', seed: 25, repeat: [2, 1], roughness: 0.84, bumpScale: 0.08 });
+    const matTrimStone  = roughMat('#b59c7c', { kind: 'stone', seed: 25, repeat: [3, 3], roughness: 0.93, bumpScale: 0.18 });
     const matRoof       = new THREE.MeshStandardMaterial({ map: roofMaps.map, bumpMap: roofMaps.bumpMap, bumpScale: 0.16, roughness: 0.82, metalness: 0.06 });
     const matCobble     = new THREE.MeshStandardMaterial({ map: cobbleMaps.map, bumpMap: cobbleMaps.bumpMap, bumpScale: 0.12, roughness: 0.92, metalness: 0.05 });
     const matWood       = roughMat('#6f3e22', { kind: 'wood', seed: 55, repeat: [1, 1], roughness: 0.62, bumpScale: 0.05 });
@@ -4058,9 +4089,9 @@
       bulb.position.set(0, 3.16, 0); g.add(bulb);
       const cap = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.20, 6), matIron);
       cap.position.set(0, 3.38, 0); outlinePBR(cap, 0.006); g.add(cap);
-      const gl = makeGlowSprite('#ffd275', 2.4, 0.56);
+      const gl = makeGlowSprite('#ffd275', 1.45, 0.34);
       gl.position.set(0, 3.16, 0); g.add(gl);
-      const pl = new THREE.PointLight('#ffca6e', 2.2, 6.8);
+      const pl = new THREE.PointLight('#ffca6e', 1.20, 6.2);
       pl.position.set(0, 3.05, 0); g.add(pl);
       churchScene.add(g);
     }
@@ -4132,25 +4163,32 @@
         pts.push(new THREE.Vector3(pA[0] + (pB[0] - pA[0]) * k, y, pA[2] + (pB[2] - pA[2]) * k));
       }
       churchScene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), matWire));
-      const bulbColors = ['#ffe07d', '#ff8b78', '#87e5d6', '#fff2b2'];
+      const bulbColors = ['#ffe394', '#ffd078', '#fff0be', '#ffb973'];
+      const matSocket = new THREE.MeshStandardMaterial({ color: '#262028', roughness: 0.65, metalness: 0.5 });
       for (let i = 1; i < count; i++) {
         const k = i / count;
         const bx = pA[0] + (pB[0] - pA[0]) * k;
         const by = pA[1] + (pB[1] - pA[1]) * k - Math.sin(k * Math.PI) * sag;
         const bz = pA[2] + (pB[2] - pA[2]) * k;
-        const b = new THREE.Mesh(new THREE.SphereGeometry(0.065, 6, 6), new THREE.MeshBasicMaterial({ color: bulbColors[i % bulbColors.length] }));
-        b.position.set(bx, by, bz); churchScene.add(b);
+        const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.018, 0.032, 8), matSocket);
+        sock.position.set(bx, by - 0.018, bz); churchScene.add(sock);
+        const col = bulbColors[i % bulbColors.length];
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.025, 10, 8), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.5, roughness: 0.18 }));
+        b.scale.set(1.0, 1.22, 1.0);
+        b.position.set(bx, by - 0.052, bz); churchScene.add(b);
+        const g = makeGlowSprite('#ffd478', 0.16, 0.46);
+        g.position.set(bx, by - 0.052, bz); churchScene.add(g);
       }
     }
-    makeStringLights([-3.6, 3.85,  0.5], [3.6, 3.85,  0.5], 12, 0.38);
-    makeStringLights([-3.4, 3.45,  2.6], [3.4, 3.45,  2.6], 12, 0.48);
-    makeStringLights([-3.6, 3.85,  0.5], [-3.4, 3.45, 2.6], 7, 0.30);
-    makeStringLights([ 3.6, 3.85,  0.5], [ 3.4, 3.45, 2.6], 7, 0.30);
+    makeStringLights([-3.6, 4.25,  0.5], [3.6, 4.25,  0.5], 13, 0.34);
+    makeStringLights([-3.4, 3.92,  2.6], [3.4, 3.92,  2.6], 13, 0.40);
+    makeStringLights([-3.6, 4.25,  0.5], [-3.4, 3.92,  2.6], 7, 0.24);
+    makeStringLights([ 3.6, 4.25,  0.5], [ 3.4, 3.92,  2.6], 7, 0.24);
 
     // Wet stone plaza pavers + colonial church steps
     const plazaMesh = new THREE.Mesh(new THREE.PlaneGeometry(36, 30), matCobble);
     plazaMesh.rotation.x = -Math.PI / 2; plazaMesh.receiveShadow = true; churchScene.add(plazaMesh);
-    churchScene.add(pbrBox(4.4, 0.14, 1.40, matTrimStone, 0, 0.07, -1.62, 0.010));
+    churchScene.add(pbrBox(5.6, 0.14, 1.80, matTrimStone, 0, 0.07, -1.42, 0.010));
     churchScene.add(pbrBox(3.6, 0.14, 0.98, matTrimStone, 0, 0.21, -1.78, 0.010));
 
     // HOLLOW church facade with TRUE doorway opening (left + right + header lintel)
@@ -4227,9 +4265,14 @@
     warmInterior.add(pbrBox(1.56, 2.15, 0.08, matPewWood, 0, 1.68, -6.38, 0.005));
     warmInterior.add(pbrBox(1.52, 0.62, 0.62, matPewWood, 0, 0.77, -5.90, 0.006));
     warmInterior.add(pbrBox(1.58, 0.16, 0.66, matAltarCloth, 0, 1.06, -5.90, 0.004));
-    warmInterior.add(pbrBox(0.30, 0.32, 0.24, matShinyBrass, 0, 1.30, -5.96, 0.005));
-    warmInterior.add(pbrBox(0.08, 0.68, 0.06, matShinyBrass, 0, 1.80, -6.02, 0.004));
-    warmInterior.add(pbrBox(0.38, 0.07, 0.06, matShinyBrass, 0, 1.94, -6.02, 0.004));
+    // Small gold tabernacle placed neatly low on the altar (clear of Father!)
+    warmInterior.add(pbrBox(0.28, 0.24, 0.20, matShinyBrass, -0.52, 1.24, -5.96, 0.005));
+    // LARGE hanging golden sanctuary cross mounted high on the wooden retablo wall BEHIND Father!
+    warmInterior.add(pbrBox(0.14, 1.35, 0.08, matShinyBrass, 0.0, 2.28, -6.30, 0.006));
+    warmInterior.add(pbrBox(0.84, 0.14, 0.08, matShinyBrass, 0.0, 2.52, -6.30, 0.006));
+    const retabloCrossGlow = makeGlowSprite('#ffd97a', 1.85, 0.38);
+    retabloCrossGlow.position.set(0.0, 2.38, -6.22);
+    warmInterior.add(retabloCrossGlow);
     for (const cx of [-0.58, -0.40, 0.40, 0.58]) {
       warmInterior.add(pbrCyl(0.032, 0.032, 0.28, 8, matCandle, cx, 1.28, -5.88, 0.002));
       const fl = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), matFlame);
@@ -4303,9 +4346,16 @@
       return g;
     }
 
-    // Father standing behind the altar table facing the congregation!
-    const fatherMesh = makeChurchgoer(0.46, 0.68, -6.20, '#f5efe2', '#6e6d73', true);
-    congregationGroup.add(fatherMesh);
+    // REAL 2D cartoon Father character using addActor (matching Miguel & Tatay style!)
+    const fatherActor = addActor(congregationGroup, 'father', 0.0, -6.26);
+    fatherActor.root.position.set(0.0, 0.44, -6.26);
+    // Subtle red & gold liturgical stole resting flush on Father's white alb chest (behind altar!)
+    const fStole = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.34, 0.018), roughMat('#a82e26', { kind: 'fabric', seed: 960 }));
+    fStole.position.set(0.0, 0.80, 0.012);
+    fatherActor.root.add(fStole);
+    const fStoleTrim = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.34, 0.022), matShinyBrass);
+    fStoleTrim.position.set(0.0, 0.80, 0.014);
+    fatherActor.root.add(fStoleTrim);
 
     // 10 seated churchgoers neatly spaced across the wooden pews facing the altar (-z)
     const pewPeople = [
@@ -4324,14 +4374,14 @@
       congregationGroup.add(makeChurchgoer(px, py, pz, sh, hr, false));
     }
 
-    const naveLight = new THREE.PointLight('#ffca72', 3.8, 10.5);
+    const naveLight = new THREE.PointLight('#ffca72', 2.15, 9.5);
     naveLight.position.set(0, 2.60, -4.45); warmInterior.add(naveLight);
-    const altarLight = new THREE.PointLight('#ffd88a', 3.2, 7.5);
+    const altarLight = new THREE.PointLight('#ffd88a', 1.95, 7.0);
     altarLight.position.set(0, 2.15, -5.65); warmInterior.add(altarLight);
 
-    const doorBeam = makeLightBeam(2.7, 3.8, '#ffe2a4', 0.22);
+    const doorBeam = makeLightBeam(2.6, 3.6, '#ffe2a4', 0.085);
     doorBeam.position.set(0, 0.72, -1.00); doorBeam.rotation.x = -0.82; churchScene.add(doorBeam);
-    const interiorGlow = new THREE.PointLight('#ffbd55', 4.4, 8.5);
+    const interiorGlow = new THREE.PointLight('#ffbd55', 1.55, 7.5);
     interiorGlow.position.set(0, 1.7, -1.1); churchScene.add(interiorGlow);
 
     // Exterior architectural pilasters, cornice, gable pediment & pitched terracotta roof
@@ -4394,7 +4444,7 @@
       const kn = new THREE.Mesh(new THREE.TorusGeometry(0.070, 0.016, 8, 16), matShinyBrass);
       kn.position.set(off > 0 ? 0.70 : -0.70, -0.28, 0.11); outlinePBR(kn, 0.004); piv.add(kn);
     }
-    churchScene.add(pbrBox(2.34, 0.32, 0.42, matTrimStone, 0, 2.74, -1.88, 0.012));
+    churchScene.add(pbrBox(2.34, 0.32, 0.42, roughMat('#9e8466', { kind: 'stone', seed: 31, repeat: [2, 1], roughness: 0.94, bumpScale: 0.16 }), 0, 2.74, -1.88, 0.012));
     for (const sx of [-1.08, 1.08]) churchScene.add(pbrBox(0.34, 2.66, 0.42, matTrimStone, sx, 1.46, -1.88, 0.012));
 
     for (const sx of [-2.08, 2.08]) {
@@ -4414,8 +4464,8 @@
     for (const sx of [-1.52, 1.52]) {
       const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.30, 0.18), matShinyBrass);
       lamp.position.set(sx, 2.48, -1.58); outlinePBR(lamp, 0.006); churchScene.add(lamp);
-      const gl = makeGlowSprite('#ffcf75', 1.55, 0.55); gl.position.set(sx, 2.48, -1.48); churchScene.add(gl);
-      const pl = new THREE.PointLight('#ffca70', 2.4, 5.2); pl.position.set(sx, 2.48, -1.25); churchScene.add(pl);
+      const gl = makeGlowSprite('#ffcf75', 0.92, 0.32); gl.position.set(sx, 2.48, -1.48); churchScene.add(gl);
+      const pl = new THREE.PointLight('#ffca70', 0.85, 4.6); pl.position.set(sx, 2.48, -1.25); churchScene.add(pl);
     }
 
     const moon = new THREE.Mesh(new THREE.CircleGeometry(0.72, 28), new THREE.MeshBasicMaterial({ color: '#fff3d1' }));
@@ -4441,7 +4491,7 @@
 
     // Story props on church steps
     const coffeeSet = makeCoffeeAndBibingka();
-    coffeeSet.position.set(0.02, 0.28, -1.42);
+    coffeeSet.position.set(1.25, 0.14, -0.68);
     coffeeSet.visible = false;
     churchScene.add(coffeeSet);
 
@@ -4459,10 +4509,24 @@
     const miguel = addActor(churchScene, 'miguel', -0.78, -0.78);
     const tatay = addActor(churchScene, 'tatay', 0.96, -1.05);
 
-    // Brass cross charm mounted gently near Miguel's chest
+    // Brass cross necklace pendant + delicate dark woven cord (lase) around Miguel's neck!
     const miguelCross = makeCrossCharm();
     miguelCross.scale.set(0.72, 0.72, 0.72);
     miguelCross.position.set(0.0, 0.76, 0.20);
+    const matCord = new THREE.MeshBasicMaterial({ color: '#2b2019' });
+    // Tiny brass bail ring attaching cross to necklace cord
+    const bail = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.006, 6, 12), matShinyBrass);
+    bail.position.set(0.0, 0.11, 0.0);
+    miguelCross.add(bail);
+    // Left & right necklace cords looping naturally up to Miguel's neck/collar
+    const cordL = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.34, 6), matCord);
+    cordL.position.set(-0.088, 0.245, -0.01);
+    cordL.rotation.z = 0.56;
+    miguelCross.add(cordL);
+    const cordR = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.34, 6), matCord);
+    cordR.position.set( 0.088, 0.245, -0.01);
+    cordR.rotation.z = -0.56;
+    miguelCross.add(cordR);
     miguel.root.add(miguelCross);
 
     // Tatay's worn envelope tucked low near lap/chest during Acts 1-4 (face 100% visible!)
@@ -4514,8 +4578,13 @@
       doorPivotR.rotation.y =  1.36;
       warmInterior.visible = true;
       congregationGroup.visible = (t < SEGS.act5_narr.start);
+      if (congregationGroup.visible) {
+        fatherActor.root.visible = true;
+        const fAction = (Math.floor(t / 4.0) % 2 === 0) ? 'wave' : 'stand';
+        fatherActor.play({ view: 'front', pose: 'stand', action: fAction, expr: 'neutral', t, dir: 1, talking: true });
+      }
       doorBeam.visible = true;
-      interiorGlow.intensity = 4.4;
+      interiorGlow.intensity = 1.55;
       coffeeSet.visible = false;
       envProp.visible = false;
       envProp.userData.photo.visible = false;
@@ -4537,18 +4606,18 @@
       }
 
       // Default positions
-      miguel.root.position.set(-0.78, 0.0, -0.78);
-      tatay.root.position.set(1.18, 0.0, -0.58);
+      miguel.root.position.set(-0.56, 0.14, -0.86);
+      tatay.root.position.set(1.58, 0.14, -0.84);
       let mCfg = { view: 'front', pose: 'stand', action: 'wave', expr: 'neutral', t, dir: 1, talking: spk === 'miguel' };
-      let tCfg = { view: 'front', pose: 'sit', action: 'think', expr: 'sad', t, dir: -1, talking: spk === 'tatay' };
+      let tCfg = { view: 'front', pose: 'sit', action: null, expr: 'sad', t, dir: -1, talking: spk === 'tatay' };
 
       // =====================================================================
       // 0.00 - 8.50s: CINEMATIC DRONE INTRO (Sky -> Into Church -> Out to Tatay!)
       // =====================================================================
       if (t < 8.50) {
         miguel.root.visible = false;
-        tatay.root.position.set(1.18, 0.0, -0.58);
-        tCfg = { view: 'front', pose: 'sit', action: 'think', expr: 'sad', t, dir: -1, talking: false };
+        tatay.root.position.set(1.58, 0.14, -0.84);
+        tCfg = { view: 'front', pose: 'sit', action: null, expr: 'sad', t, dir: -1, talking: false };
         if (t < 2.60) {
           const k = _easeM(t / 2.60);
           setCineCam([0.0, 12.8, 12.5], [0.0, 3.0, 5.2], [0.0, 2.2, -3.5], [0.0, 1.55, -2.5], k, { fov0: 54, fov1: 48, t, sway: 0.04 });
@@ -4568,14 +4637,14 @@
       else if (t < SEGS.act1_dlg.start) {
         const k = _easeM((t - 8.50) / (SEGS.act1_dlg.start - 8.50));
         miguel.root.visible = false;
-        tCfg = { view: 'front', pose: 'sit', action: 'think', expr: 'sad', t, dir: -1, talking: false };
-        setCineCam([0.90, 1.60, 3.60], [0.95, 1.25, 1.65], [1.18, 0.94, -0.58], [1.18, 0.98, -0.58], k, { fov0: 42, fov1: 36, t, sway: 0.02 });
+        tCfg = { view: 'front', pose: 'sit', action: null, expr: 'sad', t, dir: -1, talking: false };
+        setCineCam([1.15, 1.60, 3.60], [1.32, 1.28, 1.75], [1.52, 0.94, -0.84], [1.58, 0.98, -0.84], k, { fov0: 42, fov1: 36, t, sway: 0.02 });
       }
       else if (t < SEGS.act2_narr.start) {
         const u = (t - SEGS.act1_dlg.start) / (SEGS.act2_narr.start - SEGS.act1_dlg.start);
-        miguel.root.position.set(-0.62, 0.0, -0.78);
+        miguel.root.position.set(-0.56, 0.14, -0.86);
         mCfg = { view: 'front', pose: 'stand', action: spk === 'miguel' ? 'point' : 'stand', expr: spk === 'miguel' ? 'happy' : 'neutral', t, dir: 1, talking: spk === 'miguel' };
-        tCfg = { view: 'front', pose: 'sit', action: spk === 'tatay' ? 'wave' : 'think', expr: spk === 'tatay' ? 'hopeful' : 'sad', t, dir: -1, talking: spk === 'tatay' };
+        tCfg = { view: 'front', pose: 'sit', action: spk === 'tatay' ? 'wave' : null, expr: spk === 'tatay' ? 'neutral' : 'sad', t, dir: -1, talking: spk === 'tatay' };
         if (u < 0.45) {
           setCineCam([-1.15, 1.72, 4.65], [-0.30, 1.58, 4.10], [0.10, 1.15, -1.05], [0.15, 1.12, -1.05], _easeM(u / 0.45), { fov0: 46, fov1: 42, t });
         } else {
@@ -4587,17 +4656,17 @@
       // =====================================================================
       else if (t < SEGS.act3_narr1.start) {
         coffeeSet.visible = true;
-        miguel.root.position.set(-0.62, 0.0, -0.58);
-        tatay.root.position.set(1.02, 0.0, -0.60);
-        mCfg = { view: 'front', pose: 'sit', action: (t >= 73.0 && t <= 79.0) ? 'eat' : (spk === 'miguel' ? 'drink' : 'stand'), expr: spk === 'miguel' ? 'happy' : 'hopeful', t, dir: 1, talking: spk === 'miguel' };
-        tCfg = { view: 'front', pose: 'sit', action: spk === 'tatay' ? 'drink' : 'think', expr: spk === 'tatay' ? 'happy' : 'neutral', t, dir: -1, talking: spk === 'tatay' };
+        miguel.root.position.set(0.92, 0.14, -0.84);
+        tatay.root.position.set(1.58, 0.14, -0.84);
+        mCfg = { view: 'front', pose: 'sit', action: (t >= 73.0 && t <= 79.0) ? 'eat' : (spk === 'miguel' ? 'drink' : 'stand'), expr: spk === 'miguel' ? 'happy' : 'neutral', t, dir: 1, talking: spk === 'miguel' };
+        tCfg = { view: 'front', pose: 'sit', action: spk === 'tatay' ? 'drink' : null, expr: spk === 'tatay' ? 'happy' : 'neutral', t, dir: -1, talking: spk === 'tatay' };
         const u = (t - SEGS.act2_narr.start) / (SEGS.act3_narr1.start - SEGS.act2_narr.start);
         if (u < 0.30) {
-          setCineCam([0.0, 2.10, 5.20], [0.15, 1.58, 4.10], [0.15, 1.15, -1.10], [0.15, 1.05, -1.10], _easeM(u / 0.30), { fov0: 48, fov1: 42, t });
+          setCineCam([0.85, 1.95, 4.75], [1.15, 1.48, 3.65], [1.20, 1.05, -0.90], [1.25, 1.02, -0.84], _easeM(u / 0.30), { fov0: 46, fov1: 40, t });
         } else if (u < 0.65) {
-          setCineCam([-1.40, 1.50, 3.20], [-0.45, 1.38, 2.40], [0.15, 1.02, -1.06], [0.55, 1.02, -1.06], _easeM((u - 0.30) / 0.35), { fov0: 40, fov1: 35, t });
+          setCineCam([0.80, 1.42, 2.95], [1.22, 1.32, 2.35], [1.22, 0.96, -0.84], [1.25, 0.98, -0.84], _easeM((u - 0.30) / 0.35), { fov0: 40, fov1: 36, t });
         } else {
-          setCineCam([1.45, 1.48, 2.95], [0.88, 1.30, 1.85], [0.66, 1.04, -1.06], [0.66, 1.08, -1.06], _easeM((u - 0.65) / 0.35), { fov0: 38, fov1: 32, t });
+          setCineCam([1.65, 1.40, 2.75], [1.32, 1.30, 2.05], [1.32, 1.00, -0.84], [1.28, 1.02, -0.84], _easeM((u - 0.65) / 0.35), { fov0: 38, fov1: 34, t });
         }
       }
       // =====================================================================
@@ -4608,20 +4677,20 @@
         coffeeSet.visible = true;
         const u = (t - SEGS.act3_narr1.start) / (SEGS.act4_narr.start - SEGS.act3_narr1.start);
         if (t < SEGS.act3_narr2.start) {
-          miguel.root.position.set(-0.55, 0.0, -0.75);
-          tatay.root.position.set(1.05, 0.0, -0.58);
+          miguel.root.position.set(0.92, 0.14, -0.84);
+          tatay.root.position.set(1.58, 0.14, -0.84);
           mCfg = { view: 'front', pose: 'stand', action: 'point', expr: 'worried', t, dir: 1, talking: spk === 'miguel' };
-          tCfg = { view: 'front', pose: 'sit', action: 'think', expr: 'sad', t, dir: -1, talking: spk === 'tatay' };
-          setCineCam([1.75, 1.95, 4.35], [0.35, 1.45, 3.30], [0.25, 1.08, -1.02], [0.25, 1.05, -1.02], _easeM(Math.min(1, u * 3.0)), { fov0: 48, fov1: 42, roll0: -0.035, roll1: -0.01, t });
+          tCfg = { view: 'front', pose: 'sit', action: null, expr: 'sad', t, dir: -1, talking: spk === 'tatay' };
+          setCineCam([1.85, 1.85, 4.15], [1.10, 1.42, 3.15], [1.22, 1.05, -0.84], [1.25, 1.02, -0.84], _easeM(Math.min(1, u * 3.0)), { fov0: 46, fov1: 40, roll0: -0.03, roll1: -0.01, t });
         } else {
-          miguel.root.position.set(-0.62, 0.0, -0.58);
-          tatay.root.position.set(1.02, 0.0, -0.60);
-          mCfg = { view: 'front', pose: 'sit', action: (t >= 186.0 && t <= 192.0) ? 'cry' : (spk === 'miguel' ? 'think' : 'stand'), expr: (t >= 186.0 && t <= 192.0) ? 'cry' : (t > 180 ? 'hopeful' : 'sad'), t, dir: 1, talking: spk === 'miguel' };
-          tCfg = { view: 'front', pose: 'sit', action: t > 195 ? 'cry' : 'think', expr: t > 195 ? 'cry' : 'worried', t, dir: -1, talking: spk === 'tatay' };
+          miguel.root.position.set(0.92, 0.14, -0.84);
+          tatay.root.position.set(1.58, 0.14, -0.84);
+          mCfg = { view: 'front', pose: 'sit', action: (t >= 186.0 && t <= 192.0) ? 'cry' : null, expr: (t >= 186.0 && t <= 192.0) ? 'cry' : (t > 180 ? 'neutral' : 'sad'), t, dir: 1, talking: spk === 'miguel' };
+          tCfg = { view: 'front', pose: 'sit', action: t > 195 ? 'cry' : null, expr: t > 195 ? 'cry' : 'worried', t, dir: -1, talking: spk === 'tatay' };
           if (t < 180) {
-            setCineCam([-1.25, 1.42, 3.20], [-0.30, 1.28, 2.05], [-0.34, 1.06, -1.06], [-0.34, 1.08, -1.06], _easeM((t - SEGS.act3_narr2.start) / 37.0), { fov0: 40, fov1: 31, roll0: 0.0, roll1: 0.025, t });
+            setCineCam([0.82, 1.40, 2.85], [1.10, 1.30, 2.15], [1.15, 0.98, -0.84], [1.18, 1.00, -0.84], _easeM((t - SEGS.act3_narr2.start) / 37.0), { fov0: 40, fov1: 35, roll0: 0.0, roll1: 0.015, t });
           } else {
-            setCineCam([1.28, 1.38, 2.55], [0.72, 1.26, 1.55], [0.66, 1.06, -1.06], [0.66, 1.10, -1.06], _easeM((t - 180) / 37.5), { fov0: 36, fov1: 28, roll0: -0.02, roll1: -0.035, t });
+            setCineCam([1.65, 1.36, 2.50], [1.32, 1.28, 1.95], [1.32, 1.00, -0.84], [1.28, 1.02, -0.84], _easeM((t - 180) / 37.5), { fov0: 36, fov1: 32, roll0: -0.015, roll1: -0.025, t });
           }
         }
       }
@@ -4630,16 +4699,16 @@
       // =====================================================================
       else if (t < SEGS.act5_narr.start) {
         const u = (t - SEGS.act4_narr.start) / (SEGS.act5_narr.start - SEGS.act4_narr.start);
-        miguel.root.position.set(-0.62, 0.0, -0.58);
-        tatay.root.position.set(1.02, 0.0, -0.60);
-        mCfg = { view: 'front', pose: 'sit', action: spk === 'miguel' ? 'wave' : 'think', expr: 'worried', t, dir: 1, talking: spk === 'miguel' };
+        miguel.root.position.set(0.92, 0.14, -0.84);
+        tatay.root.position.set(1.58, 0.14, -0.84);
+        mCfg = { view: 'front', pose: 'sit', action: spk === 'miguel' ? 'wave' : null, expr: 'worried', t, dir: 1, talking: spk === 'miguel' };
         if (u < 0.78) {
-          tCfg = (t >= 225.0 && t <= 231.0) ? { view: 'side', pose: 'walk', action: 'stand', expr: 'tired', t, dir: -1, talking: false } : { view: 'front', pose: 'sit', action: 'think', expr: 'tired', t, dir: -1, talking: spk === 'tatay' };
-          setCineCam([0.15, 1.52, 3.65], [0.22, 1.34, 2.40], [0.16, 1.08, -1.04], [0.28, 1.08, -1.04], _easeM(u / 0.78), { fov0: 42, fov1: 34, t });
+          tCfg = (t >= 225.0 && t <= 231.0) ? { view: 'side', pose: 'walk', action: 'stand', expr: 'tired', t, dir: -1, talking: false } : { view: 'front', pose: 'sit', action: null, expr: 'tired', t, dir: -1, talking: spk === 'tatay' };
+          setCineCam([1.10, 1.50, 3.25], [1.22, 1.34, 2.30], [1.22, 1.02, -0.84], [1.25, 1.02, -0.84], _easeM(u / 0.78), { fov0: 42, fov1: 36, t });
         } else {
           // Tatay slowly walks away into the cold night
           const wk = _easeM((u - 0.78) / 0.22);
-          tatay.root.position.set(_lerpM(0.66, 3.85, wk), 0.0, _lerpM(-1.06, 1.55, wk));
+          tatay.root.position.set(_lerpM(1.58, 3.85, wk), _lerpM(0.14, 0.0, Math.min(1, wk * 2.5)), _lerpM(-0.84, 1.55, wk));
           tCfg = { view: 'side', pose: 'walk', action: 'stand', expr: 'sad', t, dir: 1, talking: false };
           mCfg = { view: 'front', pose: 'stand', action: 'wave', expr: 'sad', t, dir: 1, talking: false };
           setCineCam([-0.45, 1.55, 3.80], [0.85, 1.85, 5.20], [0.66, 1.05, -1.06], [2.65, 1.02, 0.85], wk, { fov0: 42, fov1: 48, t });
@@ -4658,7 +4727,7 @@
         if (t < SEGS.act5_letter.start) {
           // Miguel alone searching, finds envelope under stone
           const k = _easeM((t - SEGS.act5_narr.start) / (SEGS.act5_letter.start - SEGS.act5_narr.start));
-          miguel.root.position.set(_lerpM(-0.52, 0.25, k), 0.0, _lerpM(-0.82, -1.02, k));
+          miguel.root.position.set(_lerpM(-0.50, 0.25, k), 0.14, _lerpM(-0.84, -1.02, k));
           mCfg = { view: 'front', pose: k > 0.6 ? 'sit' : 'stand', action: 'think', expr: 'sad', t, dir: 1, talking: false };
           setCineCam([0.0, 2.35, 5.25], [0.42, 1.25, 1.95], [0.05, 1.10, -1.15], [0.48, 0.65, -1.25], k, { fov0: 48, fov1: 36, t });
         } else {
@@ -4667,7 +4736,7 @@
           envProp.rotation.set(0.0, 0.0, 0.0);
           envProp.userData.photo.visible = true;
           stepRock.visible = false;
-          miguel.root.position.set(-0.55, 0.0, -0.58);
+          miguel.root.position.set(-0.50, 0.14, -0.84);
           mCfg = { view: 'front', pose: 'sit', action: 'cry', expr: 'cry', t, dir: 1, talking: false };
           const k = _easeM((t - SEGS.act5_letter.start) / (348.89 - SEGS.act5_letter.start));
           if (k < 0.35) {
@@ -4688,7 +4757,7 @@
         envProp.visible = true;
         envProp.userData.photo.visible = true;
         envProp.position.set(0.32, 0.92, -0.58);
-        miguel.root.position.set(-0.55, 0.0, -0.58);
+        miguel.root.position.set(-0.50, 0.14, -0.84);
         mCfg = { view: 'front', pose: 'sit', action: 'cry', expr: 'cry', t, dir: 1, talking: false };
         const k = _easeM((t - 348.89) / (DURATION - 348.89));
         setCineCam([-0.10, 1.65, 3.85], [0.0, 12.6, 13.0], [0.0, 1.15, -1.25], [0.0, 2.20, -3.50], k, { fov0: 42, fov1: 56, t, sway: 0.03 });
