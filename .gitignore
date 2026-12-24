@@ -1,0 +1,33 @@
+# Copyrighted BGM, voice mixes, and local TTS audio — NEVER commit to public repo
+*.m4a
+mixed_audio*.m4a
+*.mp3
+*.wav
+*.ogg
+*.flac
+shorts/*/audio/
+shorts/*/local_audio/
+
+# Rendered videos & chunk frame outputs (download via Actions artifacts)
+*.mp4
+out/
+final/
+chunks/
+downloaded/
+all_chunks/
+_frames_*/
+*.tmp.mp4
+
+# Local render artifacts & reports
+pre_tts_report.json
+*.log
+.tmp/
+
+# Python / Node / Editor caches
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.vscode/
+.DS_Store

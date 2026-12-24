@@ -1,0 +1,10 @@
+{
+  "html_file": "next_short.html",
+  "total_frames": 300,
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "chunks": 4,
+  "output_name": "next_short_30fps.mp4",
+  "captions": ""
+}

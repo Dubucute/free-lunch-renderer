@@ -1,0 +1,250 @@
+name: Render Short (Universal Chunk Renderer)
+
+# One workflow for EVERY short in shorts/<short_dir>/.
+# - Dynamic workflow_dispatch inputs + per-short defaults from short.json
+# - Concurrency keyed to short_dir (auto-cancels superseded runs)
+# - Pre-TTS gate verifies verbatim caption locks before any rendering
+# - Dynamic parallel matrix with fail-fast: false
+# - Per-chunk timeout-minutes: 15 + 3 internal retries with per-attempt shell timeout
+# - Clean video stitch via ffmpeg (copyrighted BGM / mixed_audio_*.m4a are NEVER used in CI)
+
+on:
+  workflow_dispatch:
+    inputs:
+      short_dir:
+        description: "Folder under shorts/ (e.g. simbang_gabi, matanda_simbahan, taho_v6, next_short)"
+        required: true
+        type: string
+        default: "simbang_gabi"
+      html_file:
+        description: "HTML file inside short_dir (blank = short.json html_file)"
+        required: false
+        type: string
+        default: ""
+      total_frames:
+        description: "Total frames to render (0 = short.json total_frames)"
+        required: false
+        type: number
+        default: 0
+      chunks:
+        description: "Parallel chunk runners (0 = short.json chunks; 1-64 allowed)"
+        required: false
+        type: number
+        default: 16
+      output_name:
+        description: "Final MP4 filename (blank = short.json output_name)"
+        required: false
+        type: string
+        default: ""
+      version:
+        description: "Character style preference (Rick Version / Ton Version)"
+        required: true
+        type: choice
+        options:
+          - Rick Version
+          - Ton Version
+        default: Rick Version
+
+concurrency:
+  group: render-short-${{ inputs.short_dir }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.cfg.outputs.matrix }}
+      short_path: ${{ steps.cfg.outputs.short_path }}
+      html_path: ${{ steps.cfg.outputs.html_path }}
+      total_frames: ${{ steps.cfg.outputs.total_frames }}
+      chunks: ${{ steps.cfg.outputs.chunks }}
+      fps: ${{ steps.cfg.outputs.fps }}
+      width: ${{ steps.cfg.outputs.width }}
+      height: ${{ steps.cfg.outputs.height }}
+      output_name: ${{ steps.cfg.outputs.output_name }}
+      artifact_name: ${{ steps.cfg.outputs.artifact_name }}
+      captions_rel: ${{ steps.cfg.outputs.captions_rel }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Pre-TTS gate (check grammar pass lock before TTS/render)
+        env:
+          SHORT_DIR_INPUT: ${{ inputs.short_dir }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, sys
+          sys.path.insert(0, 'shared')
+          from resolve_short import normalize_short_dir
+          sd = 'shorts/' + normalize_short_dir(os.environ['SHORT_DIR_INPUT'])
+          r = subprocess.run([sys.executable, 'shared/pre_tts_check.py', '--short-dir', sd, '--verify-lock'])
+          sys.exit(r.returncode)
+          PY
+
+      - name: Resolve short.json defaults and dynamic chunk matrix
+        id: cfg
+        env:
+          IN_SHORT_DIR: ${{ inputs.short_dir }}
+          IN_HTML_FILE: ${{ inputs.html_file }}
+          IN_TOTAL_FRAMES: ${{ inputs.total_frames }}
+          IN_CHUNKS: ${{ inputs.chunks }}
+          IN_OUTPUT_NAME: ${{ inputs.output_name }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os, sys
+          sys.path.insert(0, 'shared')
+          from resolve_short import resolve
+          c = resolve(
+              os.environ['IN_SHORT_DIR'],
+              html_file=os.environ.get('IN_HTML_FILE', ''),
+              total_frames=int(os.environ.get('IN_TOTAL_FRAMES') or 0),
+              chunks=int(os.environ.get('IN_CHUNKS') or 0),
+              output_name=os.environ.get('IN_OUTPUT_NAME', ''),
+          )
+          for k in ('short_path', 'html_path', 'total_frames', 'chunks', 'fps', 'width', 'height', 'output_name', 'artifact_name', 'captions_rel'):
+              print(f"{k}={c[k]}")
+          print("matrix=" + json.dumps(c['matrix'], separators=(',', ':')))
+          print("SUMMARY=" + json.dumps({k: c[k] for k in ('short_path', 'total_frames', 'effective_chunks')}))
+          PY
+
+  render:
+    needs: setup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJson(needs.setup.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Chromium (Playwright build, no snap) + ffmpeg + websockets
+        run: |
+          python3 -m pip install --quiet --upgrade pip
+          python3 -m pip install --quiet websockets playwright
+          python3 -m playwright install --with-deps chromium
+          which ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python3 - >> "$GITHUB_ENV" <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print("CHROME_BIN=" + p.chromium.executable_path)
+          PY
+
+      - name: Render chunk ${{ matrix.index }} (watchdog + automatic retry)
+        env:
+          CHUNK_IDX: ${{ matrix.index }}
+          START_F: ${{ matrix.start }}
+          END_F: ${{ matrix.end }}
+          HTML_PATH: ${{ needs.setup.outputs.html_path }}
+          FPS: ${{ needs.setup.outputs.fps }}
+          WIDTH: ${{ needs.setup.outputs.width }}
+          HEIGHT: ${{ needs.setup.outputs.height }}
+          CHAR_VERSION: ${{ inputs.version }}
+        run: |
+          mkdir -p out
+          OUT="out/chunk_${CHUNK_IDX}.mp4"
+          ok=0
+          for attempt in 1 2 3; do
+            echo "=== Chunk ${CHUNK_IDX} frames [${START_F},${END_F}) attempt ${attempt}/3 (version: ${CHAR_VERSION}) ==="
+            rm -f "$OUT"
+            # Per-attempt watchdog: max 270s per attempt (3 attempts + overhead < 15-min job limit).
+            if timeout --kill-after=15s 270s python3 shared/render_chunk.py \
+                --html "$HTML_PATH" --out "$OUT" \
+                --start-frame "$START_F" --end-frame "$END_F" \
+                --fps "$FPS" --width "$WIDTH" --height "$HEIGHT" \
+                --version "$CHAR_VERSION"; then
+              if [ -s "$OUT" ]; then
+                ok=1
+                break
+              fi
+            fi
+            echo "::warning::Chunk ${CHUNK_IDX} attempt ${attempt} stalled or failed; killing browser and retrying…"
+            pkill -f "[r]emote-debugging-port" 2>/dev/null || true
+            sleep 3
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::Chunk ${CHUNK_IDX} failed after 3 attempts (other chunks are NOT cancelled: fail-fast=false)."
+            exit 1
+          fi
+
+      - name: Upload completed chunk MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.index }}
+          path: out/chunk_${{ matrix.index }}.mp4
+          if-no-files-found: error
+          retention-days: 3
+
+  stitch:
+    needs: [setup, render]
+    if: ${{ !cancelled() && needs.render.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: |
+          which ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Download all chunk MP4s
+        uses: actions/download-artifact@v4
+        with:
+          path: downloaded
+          pattern: chunk-*
+
+      - name: Concatenate chunks (no BGM / mixed_audio_*.m4a in public CI)
+        env:
+          MATRIX_JSON: ${{ toJson(needs.setup.outputs.matrix) }}
+          OUT_NAME: ${{ needs.setup.outputs.output_name }}
+          CAPTIONS_REL: ${{ needs.setup.outputs.captions_rel }}
+        run: |
+          mkdir -p final
+          python3 - <<'PY'
+          import json, os, subprocess
+          items = sorted(json.loads(os.environ['MATRIX_JSON'])['include'], key=lambda x: x['index'])
+          missing = []
+          lines = []
+          for it in items:
+              i = it['index']
+              p = os.path.join('downloaded', f'chunk-{i}', f'chunk_{i}.mp4')
+              if not (os.path.isfile(p) and os.path.getsize(p) > 0):
+                  missing.append(i)
+              else:
+                  lines.append("file '" + p.replace("'", "'\\''") + "'")
+          if missing:
+              raise SystemExit(f"Missing completed chunk MP4s: {missing}. Download individual chunk artifacts from the run page.")
+          with open('concat_list.txt', 'w', encoding='utf-8') as f:
+              f.write('\n'.join(lines) + '\n')
+          out_name = os.environ['OUT_NAME']
+          out_path = os.path.join('final', out_name)
+          caps = os.environ.get('CAPTIONS_REL', '').strip()
+          cmd = ['ffmpeg', '-y', '-loglevel', 'warning', '-f', 'concat', '-safe', '0', '-i', 'concat_list.txt']
+          if caps and os.path.isfile(caps):
+              # ASS caption text is safe to burn in CI; audio/BGM stays local only.
+              cmd += ['-vf', f"ass={caps}", '-c:v', 'libx264', '-profile:v', 'main', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p']
+          else:
+              cmd += ['-c', 'copy']
+          cmd += ['-movflags', '+faststart', out_path]
+          print('Stitching', len(lines), 'chunks ->', out_path)
+          subprocess.check_call(cmd)
+          subprocess.check_call(['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_name,width,height,r_frame_rate,nb_frames', '-of', 'default=noprint_wrappers=1', out_path])
+          PY
+
+      - name: Upload stitched silent/captioned MP4 (stitch BGM locally)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.setup.outputs.artifact_name }}
+          path: final/${{ needs.setup.outputs.output_name }}
+          retention-days: 7

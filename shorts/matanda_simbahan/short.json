@@ -1,0 +1,10 @@
+{
+  "html_file": "matanda_simbahan.html",
+  "total_frames": 10692,
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "chunks": 16,
+  "output_name": "matanda_simbahan_30fps.mp4",
+  "captions": ""
+}

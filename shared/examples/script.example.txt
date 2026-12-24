@@ -1,0 +1,6 @@
+# Example pre-TTS script: one spoken caption cue per line (aim for 4-18 words).
+# Blank lines and lines starting with # are ignored.
+Kumusta! Naalala mo pa ba yung mga umaga sa amin noong bata pa ako?
+Gumising ako nang maaga kasi may naririnig akong tindero sa kanto.
+Hindi pa ako handang lumabas subalit gutom na talaga ang tiyan ko.
+Sabi ng lola ko, magpasalamat daw tayo bago kumain.
