@@ -1,0 +1,9 @@
+NEW YEAR 12 PRUTAS SHORT - AUDIO & FADE-OUT INFO
+Duration: 35.50s (33.26s Puck TTS + 2.24s smooth fireworks tail & fade-out)
+Fade-out: Visual (#endFade) 33.50s -> 35.40s | Audio quadratic fade 33.20s -> 35.45s
+Music included in audio/bgm.mp3 is 100% original & copyright-free (safe for public repo).
+
+To merge the rendered video-only MP4 with both narrator.mp3 and bgm.mp3 locally:
+ffmpeg -i newyear_12prutas_short.mp4 -i audio/narrator.mp3 -i audio/bgm.mp3 ^
+  -filter_complex "[1:a]volume=1.0[v];[2:a]volume=0.38[b];[v][b]amix=inputs=2:duration=first:dropout_transition=2,afade=t=out:st=33.4:d=2.05[a]" ^
+  -map 0:v:0 -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest newyear_12prutas_final.mp4
