@@ -1,0 +1,5 @@
+After flr.py downloads the rendered MP4, stitch the local OPM BGM mix:
+
+ffmpeg -i out/babalik_ako_sayo_ep1.mp4 -i rew_ep1_full_with_bgm.mp3 \
+  -c:v copy -map 0:v:0 -map 1:a:0 -shortest \
+  out/babalik_ako_sayo_ep1_final.mp4
