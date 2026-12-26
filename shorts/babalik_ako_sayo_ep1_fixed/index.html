@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Babalik Ako Sa'yo - Ep 1 (@kwentonijeng)</title>
+  <title>Version 8 — Gemini Animation Kit (9:16 · Synced Audio, Lip-Sync & Export)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -195,27 +195,21 @@
 
     #caption .w { display: inline-block; margin: 0 .26em; transform-origin: 50% 70%; }
     #caption .w.on { color: #ffd400; transform: scale(1.14); }
-
-    body.capture-clean #ui, body.capture-clean #controls, body.capture-clean #charVerWrap, body.capture-clean .hud-bar, body.capture-clean #bar { display: none !important; }
-    #caption { top: 73% !important; left: 8% !important; right: 15% !important; font-size: clamp(16px, 3.2vw, 24px) !important; -webkit-text-stroke: 3.4px #18100a !important; }
-    #endCard { position: fixed; inset: 0; background: #08070d; color: #fff6dc; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10%; font-family: Georgia, serif; z-index: 50; }
-    #endCard h1 { font-size: 26px; letter-spacing: 0.06em; margin: 0 0 14px; color: #ffd97d; }
-    #endCard p { font-size: 16px; margin: 0; opacity: 0.9; font-family: system-ui, sans-serif; }
   </style>
   <script type="importmap">
     {
       "imports": {
-        "three": "../../shared/vendor/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
       }
     }
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<style>div:has(> #char-version){display:none!important}</style>
 </head>
 <body>
   <div id="stage-wrap">
     <canvas id="c"></canvas>
     <div id="vignette"></div>
-    <canvas id="crashFx" width="720" height="1280" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7"></canvas>
     <div id="caption"></div>
     <div id="export-status">RECORDING...</div>
     <div id="audio-panel">
@@ -16617,473 +16611,296 @@ function applyCharacterStyle(actor, o = {}) {
 
 
     // =========================================================================
-    // 9. BABALIK AKO SA'YO - EPISODE 1: "Ang Huling Umaga" (v17 Kit, Mashaket Version, 5:15)
-    const DURATION = 315.37;
-    const CAPTIONS = [{"start": 0.4, "end": 1.796, "text": "Nang mamatay ang asawa niya", "speaker": null, "ws": [0.4, 0.533, 0.998, 1.198, 1.53]}, {"start": 1.796, "end": 3.21, "text": "sa isang aksidente,", "speaker": null, "ws": [1.796, 1.929, 2.262]}, {"start": 3.92, "end": 5.362, "text": "hindi siya umiyak dahil sa", "speaker": null, "ws": [3.92, 4.263, 4.538, 4.881, 5.225]}, {"start": 5.362, "end": 6.33, "text": "pangungulila.", "speaker": null, "ws": [5.362]}, {"start": 7.2, "end": 8.85, "text": "Umiyak siya dahil", "speaker": null, "ws": [7.2, 7.72, 8.067]}, {"start": 9.44, "end": 10.98, "text": "ang huli niyang sinabi rito", "speaker": null, "ws": [9.44, 9.65, 9.93, 10.28, 10.7]}, {"start": 10.98, "end": 13.6, "text": "ay: Huwag mo akong guluhin,", "speaker": null, "ws": [10.98, 11.193, 11.906, 12.192, 12.757]}, {"start": 13.6, "end": 16.211, "text": "pagod ako. Sampung taon silang", "speaker": null, "ws": [13.6, 14.52, 15.18, 15.605, 15.847]}, {"start": 16.211, "end": 17.41, "text": "nagsama ni Clara.", "speaker": null, "ws": [16.211, 16.635, 16.757]}, {"start": 17.94, "end": 19.296, "text": "Sampung taon na si Clara", "speaker": null, "ws": [17.94, 18.439, 18.725, 18.868, 19.01]}, {"start": 19.296, "end": 20.93, "text": "ang unang gumigising,", "speaker": null, "ws": [19.296, 19.51, 19.866]}, {"start": 21.48, "end": 23.11, "text": "ang nagtitimpla ng kape,", "speaker": null, "ws": [21.48, 21.672, 22.376, 22.504]}, {"start": 23.72, "end": 25.82, "text": "ang nag-aayos ng kwelyo niya,", "speaker": null, "ws": [23.72, 23.923, 24.464, 24.599, 25.005]}, {"start": 25.82, "end": 27.462, "text": "at ang tahimik na naghihintay", "speaker": null, "ws": [25.82, 25.957, 26.162, 26.641, 26.778]}, {"start": 27.462, "end": 28.795, "text": "sa sala kahit anong oras", "speaker": null, "ws": [27.462, 27.598, 27.872, 28.214, 28.556]}, {"start": 28.795, "end": 30.954, "text": "siya umuwi. Pero para kay", "speaker": null, "ws": [28.795, 29.035, 30.28, 30.525, 30.77]}, {"start": 30.954, "end": 31.61, "text": "Marco,", "speaker": null, "ws": [30.954]}, {"start": 32.28, "end": 33.352, "text": "naging normal na lang ang", "speaker": null, "ws": [32.28, 32.586, 32.892, 32.994, 33.199]}, {"start": 33.352, "end": 34.9, "text": "lahat ng iyon.", "speaker": null, "ws": [33.352, 33.607, 33.906]}, {"start": 34.9, "end": 36.457, "text": "Parang ilaw sa kusina na", "speaker": null, "ws": [34.9, 35.367, 35.678, 35.834, 36.301]}, {"start": 36.457, "end": 38.13, "text": "palaging nakabukas,", "speaker": null, "ws": [36.457, 37.079]}, {"start": 38.32, "end": 40.122, "text": "kaya hindi niya kailanman inisip", "speaker": null, "ws": [38.32, 38.568, 38.879, 39.128, 39.687]}, {"start": 40.122, "end": 41.302, "text": "na darating ang araw na", "speaker": null, "ws": [40.122, 40.246, 40.743, 40.929, 41.178]}, {"start": 41.302, "end": 43.958, "text": "bigla itong mamamatay.", "speaker": null, "ws": [41.302, 41.675, 41.985]}, {"start": 43.958, "end": 46.046, "text": "At ngayong gabi, sa malamig", "speaker": null, "ws": [43.958, 44.033, 44.43, 45.5, 45.621]}, {"start": 46.046, "end": 47.55, "text": "na pasilyo ng ospital,", "speaker": null, "ws": [46.046, 46.168, 46.593, 46.775]}, {"start": 48.22, "end": 49.515, "text": "hawak niya lang ang isang", "speaker": null, "ws": [48.22, 48.544, 48.738, 48.997, 49.191]}, {"start": 49.515, "end": 50.939, "text": "basag na telepono at isang", "speaker": null, "ws": [49.515, 49.838, 49.968, 50.486, 50.615]}, {"start": 50.939, "end": 52.298, "text": "maliit na singsing na may", "speaker": null, "ws": [50.939, 51.327, 51.457, 51.975, 52.104]}, {"start": 52.298, "end": 55.9, "text": "konting alikabok. Labindalawang oras bago", "speaker": null, "ws": [52.298, 52.752, 54.14, 55.26, 55.58]}, {"start": 55.9, "end": 57.21, "text": "ang aksidente,", "speaker": null, "ws": [55.9, 56.14]}, {"start": 57.96, "end": 59.733, "text": "alas-sais pa lang ng umaga", "speaker": null, "ws": [57.96, 58.636, 58.804, 59.142, 59.311]}, {"start": 59.733, "end": 61.084, "text": "ay abala na si Clara", "speaker": null, "ws": [59.733, 59.902, 60.324, 60.493, 60.662]}, {"start": 61.084, "end": 62.11, "text": "sa kusina.", "speaker": null, "ws": [61.084, 61.253]}, {"start": 63.18, "end": 64.921, "text": "Nagluto siya ng paborito ni", "speaker": null, "ws": [63.18, 63.71, 64.013, 64.164, 64.77]}, {"start": 64.921, "end": 65.65, "text": "Marco", "speaker": null, "ws": [64.921]}, {"start": 66.02, "end": 67.549, "text": "at naglagay pa ng maliit", "speaker": null, "ws": [66.02, 66.173, 66.784, 66.937, 67.09]}, {"start": 67.549, "end": 68.696, "text": "na sulat sa tabi ng", "speaker": null, "ws": [67.549, 67.702, 68.084, 68.237, 68.543]}, {"start": 68.696, "end": 69.81, "text": "tasa ng kape.", "speaker": null, "ws": [68.696, 69.001, 69.154]}, {"start": 70.62, "end": 71.41, "text": "Pero", "speaker": null, "ws": [70.62]}, {"start": 71.64, "end": 72.962, "text": "paglabas ni Marco mula sa", "speaker": null, "ws": [71.64, 72.144, 72.27, 72.584, 72.836]}, {"start": 72.962, "end": 73.69, "text": "kuwarto,", "speaker": null, "ws": [72.962]}, {"start": 74.38, "end": 75.828, "text": "nakatingin na agad siya sa", "speaker": null, "ws": [74.38, 75.001, 75.139, 75.414, 75.69]}, {"start": 75.828, "end": 78.179, "text": "telepono niya. Hindi niya man", "speaker": null, "ws": [75.828, 76.529, 77.4, 77.79, 77.946]}, {"start": 78.179, "end": 80.01, "text": "lang napansin ang mesa.", "speaker": null, "ws": [78.179, 78.491, 79.114, 79.348]}, {"start": 80.28, "end": 82.41, "text": "Marco, kape ka muna.", "speaker": "clara", "ws": [80.28, 80.873, 81.348, 81.585]}, {"start": 82.84, "end": 84.67, "text": "Maaga akong nagluto para sabay", "speaker": "clara", "ws": [82.84, 83.133, 83.499, 84.011, 84.304]}, {"start": 84.67, "end": 86.85, "text": "naman tayong mag-almusal ngayon.", "speaker": "clara", "ws": [84.67, 85.036, 85.329, 86.061]}, {"start": 87.4, "end": 88.862, "text": "Alam mo naman kung anong", "speaker": "clara", "ws": [87.4, 87.693, 87.839, 88.204, 88.497]}, {"start": 88.862, "end": 90.38, "text": "araw ngayon, di ba?", "speaker": "clara", "ws": [88.862, 89.155, 89.594, 89.905]}, {"start": 90.38, "end": 91.445, "text": "Clara, late na ako.", "speaker": "marco", "ws": [90.38, 90.76, 91.065, 91.217]}, {"start": 91.445, "end": 93.27, "text": "May presentation ako kay Sir", "speaker": "marco", "ws": [91.445, 91.673, 92.586, 92.814, 93.042]}, {"start": 93.27, "end": 95.75, "text": "at hindi puwedeng pumalpak ngayon.", "speaker": "marco", "ws": [93.27, 93.422, 93.803, 94.335, 94.944]}, {"start": 96.12, "end": 97.905, "text": "Mamaya na lang natin pag-usapan", "speaker": "marco", "ws": [96.12, 96.52, 96.634, 96.863, 97.149]}, {"start": 97.905, "end": 98.18, "text": "'yan.", "speaker": "marco", "ws": [97.905]}, {"start": 98.18, "end": 100.026, "text": "Hindi ko naman kailangan ng", "speaker": "clara", "ws": [98.18, 98.581, 98.742, 99.143, 99.866]}, {"start": 100.026, "end": 101.792, "text": "regalo o magandang dinner.", "speaker": "clara", "ws": [100.026, 100.508, 100.588, 101.31]}, {"start": 101.792, "end": 103.156, "text": "Kahit umuwi ka lang nang", "speaker": "clara", "ws": [101.792, 102.193, 102.514, 102.675, 102.996]}, {"start": 103.156, "end": 105.093, "text": "alas-siyete mamaya, sapat na sa", "speaker": "clara", "ws": [103.156, 103.798, 104.52, 104.878, 105.022]}, {"start": 105.093, "end": 105.73, "text": "akin.", "speaker": "clara", "ws": [105.093]}, {"start": 106.34, "end": 107.81, "text": "Susubukan ko.", "speaker": "marco", "ws": [106.34, 107.256]}, {"start": 108.16, "end": 109.786, "text": "Huwag mo akong pilitin kapag", "speaker": "marco", "ws": [108.16, 108.53, 108.653, 108.899, 109.417]}, {"start": 109.786, "end": 110.63, "text": "hindi kaya, okay?", "speaker": "marco", "ws": [109.786, 110.53, 110.58]}, {"start": 110.63, "end": 112.872, "text": "Ibinaba ni Clara ang hawak", "speaker": null, "ws": [110.63, 111.241, 111.538, 112.081, 112.378]}, {"start": 112.872, "end": 114.21, "text": "niyang kape.", "speaker": null, "ws": [112.872, 113.465]}, {"start": 115.24, "end": 117.013, "text": "Hindi siya sumigaw.", "speaker": null, "ws": [115.24, 115.546, 115.791]}, {"start": 117.099, "end": 119.53, "text": "Ngumiti lang siya nang mahina,", "speaker": null, "ws": [117.099, 118.031, 118.318, 118.605, 118.749]}, {"start": 120.36, "end": 123.09, "text": "isang ngiting matagal nang sanay", "speaker": null, "ws": [120.36, 120.788, 121.407, 122.01, 122.264]}, {"start": 123.2, "end": 124.77, "text": "na hindi inuuna.", "speaker": null, "ws": [123.2, 123.388, 123.857]}, {"start": 125.22, "end": 127.243, "text": "Buong araw sa opisina, tatlong", "speaker": null, "ws": [125.22, 125.625, 125.948, 126.11, 126.676]}, {"start": 127.243, "end": 129.13, "text": "beses tumawag si Clara.", "speaker": null, "ws": [127.243, 127.647, 128.214, 128.375]}, {"start": 129.7, "end": 131.842, "text": "Tatlong beses ding pinindot ni", "speaker": null, "ws": [129.7, 130.277, 130.688, 131.018, 131.677]}, {"start": 131.842, "end": 133.489, "text": "Marco ang silent button.", "speaker": null, "ws": [131.842, 132.253, 132.501, 132.995]}, {"start": 133.489, "end": 135.383, "text": "Marco, kanina pa umiilaw 'yung", "speaker": "mia", "ws": [133.489, 133.901, 134.395, 134.56, 135.054]}, {"start": 135.383, "end": 137.616, "text": "phone mo. Baka importante na", "speaker": "mia", "ws": [135.383, 135.795, 136.3, 136.666, 137.47]}, {"start": 137.616, "end": 138.99, "text": "'yan, asawa mo yata.", "speaker": "mia", "ws": [137.616, 137.836, 138.201, 138.348]}, {"start": 139.42, "end": 140.839, "text": "Okay lang 'yan, sanay naman", "speaker": "marco", "ws": [139.42, 139.69, 139.961, 140.163, 140.501]}, {"start": 140.839, "end": 142.27, "text": "si Clara maghintay.", "speaker": "marco", "ws": [140.839, 140.974, 141.312]}, {"start": 142.74, "end": 144.6, "text": "Tapusin muna natin 'tong slides.", "speaker": "marco", "ws": [142.74, 143.181, 143.433, 143.768, 144.101]}, {"start": 144.6, "end": 146.544, "text": "Alas-nuwebe na nang matapos ang", "speaker": null, "ws": [144.6, 145.066, 145.116, 145.521, 146.237]}, {"start": 146.544, "end": 147.61, "text": "meeting.", "speaker": null, "ws": [146.544]}, {"start": 148.34, "end": 150.41, "text": "Paglabas ni Marco sa opisina,", "speaker": null, "ws": [148.34, 148.913, 149.057, 149.415, 149.558]}, {"start": 150.78, "end": 152.707, "text": "bumubuhos na ang malakas na", "speaker": null, "ws": [150.78, 151.422, 151.606, 151.881, 152.524]}, {"start": 152.707, "end": 154.25, "text": "ulan sa kalsada.", "speaker": null, "ws": [152.707, 153.074, 153.258]}, {"start": 154.98, "end": 156.656, "text": "Doon lang niya napansin ang", "speaker": null, "ws": [154.98, 155.209, 155.513, 155.818, 156.428]}, {"start": 156.656, "end": 158.53, "text": "huling message ni Clara.", "speaker": null, "ws": [156.656, 157.113, 157.647, 157.799]}, {"start": 158.7, "end": 159.71, "text": "Marco,", "speaker": "clara", "ws": [158.7]}, {"start": 160.48, "end": 162.037, "text": "nandito na ako sa labas", "speaker": "clara", "ws": [160.48, 161.054, 161.217, 161.463, 161.627]}, {"start": 162.037, "end": 163.37, "text": "ng restaurant.", "speaker": "clara", "ws": [162.037, 162.201]}, {"start": 163.78, "end": 166.55, "text": "Naghintay ako nang dalawang oras.", "speaker": "clara", "ws": [163.78, 164.618, 164.897, 165.083, 165.828]}, {"start": 167.1, "end": 168.35, "text": "Sabi ko sa'yo,", "speaker": "clara", "ws": [167.1, 167.46, 167.64]}, {"start": 168.56, "end": 170.4, "text": "ngayon lang ako hihingi ng", "speaker": "clara", "ws": [168.56, 169.02, 169.327, 169.557, 170.093]}, {"start": 170.4, "end": 171.21, "text": "oras mo...", "speaker": "clara", "ws": [170.4, 170.707]}, {"start": 171.76, "end": 173.05, "text": "pero siguro,", "speaker": "clara", "ws": [171.76, 172.136]}, {"start": 173.66, "end": 175.176, "text": "wala talagang lugar para sa", "speaker": "clara", "ws": [173.66, 173.929, 174.468, 174.805, 175.075]}, {"start": 175.176, "end": 176.57, "text": "akin sa schedule mo.", "speaker": "clara", "ws": [175.176, 175.412, 175.546, 176.085]}, {"start": 176.78, "end": 178.208, "text": "Nang subukan ni Marco na", "speaker": null, "ws": [176.78, 176.948, 177.452, 177.62, 178.04]}, {"start": 178.208, "end": 180.07, "text": "tawagan siya pabalik,", "speaker": null, "ws": [178.208, 178.796, 179.132]}, {"start": 180.36, "end": 182.116, "text": "isang malakas na ingay ng", "speaker": null, "ws": [180.36, 180.778, 181.364, 181.531, 181.949]}, {"start": 182.116, "end": 183.789, "text": "busina at sigaw lang ang", "speaker": null, "ws": [182.116, 182.618, 182.785, 183.204, 183.538]}, {"start": 183.789, "end": 186.23, "text": "narinig niya sa kabilang linya,", "speaker": null, "ws": [183.789, 184.375, 184.625, 184.793, 185.462]}, {"start": 186.94, "end": 190.09, "text": "bago tuluyang naputol ang tawag.", "speaker": null, "ws": [186.94, 187.355, 188.184, 188.91, 189.221]}, {"start": 190.8, "end": 192.449, "text": "Hindi alam ni Marco kung", "speaker": null, "ws": [190.8, 191.212, 191.542, 191.707, 192.119]}, {"start": 192.449, "end": 195.19, "text": "paano siya nakarating sa ospital.", "speaker": null, "ws": [192.449, 192.861, 193.191, 194.016, 194.263]}, {"start": 196.3, "end": 198.097, "text": "Tanging tunog lang ng sarili", "speaker": null, "ws": [196.3, 196.824, 197.198, 197.498, 197.647]}, {"start": 198.097, "end": 199.27, "text": "niyang hinga", "speaker": null, "ws": [198.097, 198.546]}, {"start": 199.4, "end": 202.02, "text": "ang naririnig niya nang lumabas", "speaker": null, "ws": [199.4, 199.612, 200.248, 200.361, 201.429]}, {"start": 202.02, "end": 203.13, "text": "ang doktor", "speaker": null, "ws": [202.02, 202.273]}, {"start": 203.52, "end": 204.67, "text": "at umiling", "speaker": null, "ws": [203.52, 203.698]}, {"start": 204.78, "end": 205.91, "text": "nang tahimik.", "speaker": null, "ws": [204.78, 204.953]}, {"start": 206.069, "end": 208.504, "text": "Nang mag-isa na lang siya", "speaker": null, "ws": [206.069, 207.398, 207.813, 207.951, 208.227]}, {"start": 208.504, "end": 209.89, "text": "sa labas ng kuwarto,", "speaker": null, "ws": [208.504, 208.642, 208.987, 209.125]}, {"start": 210.62, "end": 213.697, "text": "isang matandang lalaking naka-salamin at", "speaker": null, "ws": [210.62, 211.06, 211.851, 212.554, 213.521]}, {"start": 213.697, "end": 215.19, "text": "maayos ang suot", "speaker": null, "ws": [213.697, 214.225, 214.488]}, {"start": 215.64, "end": 217.99, "text": "ang dahan-dahang lumapit", "speaker": null, "ws": [215.64, 215.926, 216.973]}, {"start": 218.14, "end": 220.25, "text": "at tumabi sa upuan niya.", "speaker": null, "ws": [218.14, 218.295, 218.865, 219.072, 219.589]}, {"start": 221.36, "end": 223.614, "text": "Napakabilis mawala ng isang taong", "speaker": "gino", "ws": [221.36, 222.215, 222.682, 222.837, 223.226]}, {"start": 223.614, "end": 225.325, "text": "akala mo ay laging nandiyan,", "speaker": "gino", "ws": [223.614, 224.003, 224.158, 224.314, 224.78]}, {"start": 225.325, "end": 225.83, "text": "no?", "speaker": "gino", "ws": [225.325]}, {"start": 226.32, "end": 227.278, "text": "Sino po kayo?", "speaker": "marco", "ws": [226.32, 226.568, 226.692]}, {"start": 227.278, "end": 229.72, "text": "Huwag po muna ngayon, pakiusap.", "speaker": "marco", "ws": [227.278, 228.022, 228.209, 228.585, 229.099]}, {"start": 229.72, "end": 231.644, "text": "Kung bibigyan kita ng isang", "speaker": "gino", "ws": [229.72, 230.055, 230.724, 231.059, 231.226]}, {"start": 231.644, "end": 234.17, "text": "araw para ulitin ang kahapon...", "speaker": "gino", "ws": [231.644, 231.979, 232.314, 232.983, 233.234]}, {"start": 234.6, "end": 235.73, "text": "isang araw lang", "speaker": "gino", "ws": [234.6, 234.9, 235.14]}, {"start": 236.06, "end": 237.755, "text": "para bawiin ang bawat maling", "speaker": "gino", "ws": [236.06, 236.343, 236.766, 236.978, 237.331]}, {"start": 237.755, "end": 238.67, "text": "salita mo...", "speaker": "gino", "ws": [237.755, 238.179]}, {"start": 239.26, "end": 240.82, "text": "tatanggapin mo ba?", "speaker": "gino", "ws": [239.26, 240.11, 240.465]}, {"start": 240.82, "end": 242.397, "text": "Hindi ko kailangan ng joke", "speaker": "marco", "ws": [240.82, 241.124, 241.246, 241.794, 241.963]}, {"start": 242.397, "end": 244.388, "text": "ngayon. Gagawin ko ang lahat,", "speaker": "marco", "ws": [242.397, 243.048, 243.618, 243.772, 244.003]}, {"start": 244.388, "end": 245.7, "text": "ibalik n'yo lang si Clara.", "speaker": "marco", "ws": [244.388, 244.849, 245.061, 245.293, 245.41]}, {"start": 245.7, "end": 248.13, "text": "Makinig ka nang mabuti, Marco.", "speaker": "gino", "ws": [245.7, 246.362, 246.551, 246.74, 247.307]}, {"start": 248.7, "end": 250.55, "text": "Isang pagkakataon lang ito.", "speaker": "gino", "ws": [248.7, 249.026, 249.743, 250.004]}, {"start": 251.24, "end": 252.658, "text": "Kapag natapos ang araw na", "speaker": "gino", "ws": [251.24, 251.582, 252.06, 252.265, 252.538]}, {"start": 252.658, "end": 253.23, "text": "iyon,", "speaker": "gino", "ws": [252.658]}, {"start": 253.52, "end": 255.257, "text": "may isang taong hindi na", "speaker": "gino", "ws": [253.52, 253.781, 254.215, 254.649, 255.083]}, {"start": 255.257, "end": 257.17, "text": "puwedeng magising bukas.", "speaker": "gino", "ws": [255.257, 255.691, 256.386]}, {"start": 257.4, "end": 258.53, "text": "Sigurado ka ba?", "speaker": "gino", "ws": [257.4, 257.92, 258.05]}, {"start": 258.92, "end": 260.89, "text": "Oo. Kahit ako na lang.", "speaker": "marco", "ws": [258.92, 259.9, 260.129, 260.266, 260.357]}, {"start": 261.64, "end": 264.33, "text": "Nagdilim ang buong pasilyo.", "speaker": null, "ws": [261.64, 262.454, 262.759, 263.268]}, {"start": 264.8, "end": 266.31, "text": "At sa isang iglap,", "speaker": null, "ws": [264.8, 264.966, 265.131, 265.546]}, {"start": 266.52, "end": 268.486, "text": "narinig ni Marco ang pamilyar", "speaker": null, "ws": [266.52, 267.071, 267.228, 267.621, 267.857]}, {"start": 268.486, "end": 269.98, "text": "na tunog ng alarm clock", "speaker": null, "ws": [268.486, 268.643, 269.037, 269.194, 269.587]}, {"start": 269.98, "end": 271.51, "text": "sa tabi ng kama niya.", "speaker": null, "ws": [269.98, 270.138, 270.452, 270.609, 270.924]}, {"start": 272.46, "end": 274.05, "text": "Pagmulat niya ng mata,", "speaker": null, "ws": [272.46, 273.011, 273.287, 273.424]}, {"start": 274.24, "end": 275.715, "text": "nakita niya ang petsa sa", "speaker": null, "ws": [274.24, 274.683, 274.978, 275.199, 275.567]}, {"start": 275.715, "end": 276.95, "text": "telepono niya.", "speaker": null, "ws": [275.715, 276.305]}, {"start": 277.5, "end": 279.09, "text": "Parehong araw.", "speaker": null, "ws": [277.5, 278.327]}, {"start": 279.34, "end": 281.13, "text": "Parehong oras.", "speaker": null, "ws": [279.34, 280.3]}, {"start": 281.34, "end": 284.15, "text": "Alas-sais ng umaga bago mangyari", "speaker": null, "ws": [281.34, 282.11, 282.33, 283.16, 283.49]}, {"start": 284.15, "end": 285.49, "text": "ang aksidente.", "speaker": null, "ws": [284.15, 284.397]}, {"start": 286.34, "end": 289.208, "text": "Dahan-dahan siyang tumayo, nanginginig ang", "speaker": null, "ws": [286.34, 287.031, 287.445, 288.2, 288.992]}, {"start": 289.208, "end": 291.39, "text": "mga kamay, at naglakad papunta", "speaker": null, "ws": [289.208, 289.424, 290.189, 290.287, 290.875]}, {"start": 291.39, "end": 292.951, "text": "sa pintuan ng kuwarto.", "speaker": null, "ws": [291.39, 291.537, 292.052, 292.199]}, {"start": 292.951, "end": 295.03, "text": "Nang buksan niya ito,", "speaker": null, "ws": [292.951, 293.868, 294.262, 294.458]}, {"start": 295.42, "end": 297.34, "text": "naamoy niya agad ang bagong", "speaker": null, "ws": [295.42, 295.98, 296.3, 296.62, 296.86]}, {"start": 297.34, "end": 299.61, "text": "timplang kape mula sa kusina.", "speaker": null, "ws": [297.34, 297.98, 298.3, 298.62, 298.78]}, {"start": 300.02, "end": 302.17, "text": "Marco, gising ka na pala.", "speaker": "clara", "ws": [300.02, 300.734, 301.306, 301.434, 301.563]}, {"start": 302.6, "end": 304.11, "text": "Maaga akong nagluto,", "speaker": "clara", "ws": [302.6, 302.88, 303.18]}, {"start": 304.58, "end": 305.55, "text": "kape ka muna.", "speaker": "clara", "ws": [304.58, 304.828, 304.952]}, {"start": 306.74, "end": 307.59, "text": "Clara...", "speaker": "marco", "ws": [306.74]}, {"start": 309.36, "end": 310.33, "text": "totoo ka?", "speaker": "marco", "ws": [309.36, 309.72]}, {"start": 311.52, "end": 312.45, "text": "Buhay ka?", "speaker": "marco", "ws": [311.52, 311.85]}];
-    const SPEECH_WINS = {"marco": [[90.38, 90.79], [91.04, 91.14], [91.24, 91.59], [91.75, 91.84], [92.13, 93.35], [93.65, 94.14], [94.25, 94.99], [95.08, 95.33], [96.12, 97.29], [98.18, 98.2], [106.41, 107.45], [108.17, 109.85], [110.53, 110.72], [139.42, 140.32], [140.68, 141.9], [142.74, 143.84], [144.61, 144.65], [226.34, 226.94], [227.76, 227.82], [227.93, 228.93], [229.73, 229.76], [240.83, 242.21], [243.08, 244.27], [244.39, 245.07], [245.71, 245.77], [258.92, 259.17], [259.9, 260.49], [306.75, 307.21], [309.36, 309.96], [311.54, 312.08]], "clara": [[80.3, 80.45], [80.54, 80.91], [81.29, 82.05], [82.84, 86.48], [87.4, 89.72], [98.21, 101.34], [101.48, 101.7], [101.93, 102.12], [102.37, 104.26], [104.52, 104.79], [104.89, 105.35], [158.71, 159.36], [160.48, 162.28], [162.38, 162.77], [162.88, 163.02], [163.78, 164.82], [164.98, 165.8], [166.01, 166.2], [167.1, 167.99], [168.57, 170.85], [171.77, 172.69], [173.66, 176.21], [300.02, 300.62], [300.93, 301.82], [302.61, 303.51], [303.6, 303.74], [304.57, 305.19]], "gino": [[221.38, 221.54], [221.65, 222.02], [222.12, 222.78], [222.88, 222.97], [223.08, 223.55], [223.67, 223.67], [223.76, 223.76], [223.86, 225.45], [229.77, 231.03], [231.12, 231.25], [231.34, 231.83], [232.15, 232.39], [232.49, 232.93], [233.03, 233.61], [233.72, 233.81], [234.61, 235.34], [236.06, 236.89], [236.98, 237.29], [237.43, 237.69], [237.8, 237.93], [238.02, 238.31], [239.26, 239.34], [239.43, 240.0], [245.78, 246.13], [246.27, 246.89], [246.98, 247.16], [247.34, 247.77], [248.71, 248.96], [249.06, 249.43], [249.52, 249.95], [250.04, 250.19], [251.25, 252.84], [253.53, 254.06], [254.18, 254.62], [254.87, 255.0], [255.13, 255.41], [255.5, 256.64], [257.48, 258.18]], "mia": [[133.45, 133.9], [134.26, 134.52], [134.61, 135.95], [136.3, 137.54], [137.74, 138.63]]};
-    const lastSpk=(t)=>{let r=null;for(const c of CAPTIONS){if(c.start>t+0.15)break;if(c.speaker)r=c.speaker;}return r;};
-
-    function isSpeaking(who, t) {
-      const list = SPEECH_WINS[who];
-      if (!list) return false;
-      for (let i = 0; i < list.length; i++) {
-        if (t >= list[i][0] && t <= list[i][1]) return true;
-      }
-      return false;
-    }
-
-    // Exact segment anchors
-    const T_S2_NAR1 = 54.15;
-    const T_S2_DLG  = 80.22;
-    const T_S2_NAR2 = 110.5;
-    const T_S3_NAR1 = 125.22;
-    const T_S3_DLG  = 133.33;
-    const T_S3_NAR2 = 144.61;
-    const T_S3_MSG  = 158.67;
-    const T_S3_NAR3 = 176.77;
-    const T_S4_NAR1 = 190.78;
-    const T_S4_DLG  = 221.35;
-    const T_S5_NAR1 = 261.64;
-    const T_S5_DLG  = 299.8;
-    const T_END_CARD = 312.520;
-
-    const endCardEl = document.createElement('div');
-    endCardEl.id = 'endCard';
-    endCardEl.innerHTML = "<h1>ITUTULOY SA EPISODE 2...</h1><p>Babalik Ako Sa'yo | @kwentonijeng</p>";
-    document.body.appendChild(endCardEl);
-
-    function makeWallWatermark(text, w, h, color, opacity, bgHex) {
-      const c = document.createElement('canvas'); c.width = 512; c.height = 128;
-      const g = c.getContext('2d');
-      if (bgHex) { g.fillStyle = bgHex; g.fillRect(0, 0, 512, 128); }
-      g.font = 'bold 52px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillStyle = color; g.globalAlpha = opacity; g.fillText(text, 256, 64);
-      const tex = new THREE.CanvasTexture(c); tex.needsUpdate = true;
-      return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
-    }
-
-    function makeClockTex(label, bg='#181414', fg='#ff5a4a') {
-      const c = document.createElement('canvas'); c.width = 256; c.height = 128;
-      const g = c.getContext('2d');
-      g.fillStyle = bg; g.fillRect(0, 0, 256, 128);
-      g.strokeStyle = '#3a3434'; g.lineWidth = 8; g.strokeRect(4, 4, 248, 120);
-      g.font = 'bold 68px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillStyle = fg; g.fillText(label, 128, 66);
-      const t = new THREE.CanvasTexture(c); t.needsUpdate = true; return t;
-    }
-
-    function makeRoundClock(timeLabel) {
-      const g = new THREE.Group();
-      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.05, 32), shinyMat('#3b281c', { kind: 'wood', roughness: 0.35 }));
-      rim.rotation.x = Math.PI / 2; g.add(rim); outlinePBR(rim, 0.012, INK_COL);
-      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#faf5ea'; ctx.beginPath(); ctx.arc(128, 128, 120, 0, Math.PI*2); ctx.fill();
-      ctx.strokeStyle = '#2b1e16'; ctx.lineWidth = 8; ctx.stroke();
-      for (let i = 0; i < 12; i++) {
-        const a = i * Math.PI / 6;
-        ctx.beginPath(); ctx.moveTo(128 + Math.cos(a)*92, 128 + Math.sin(a)*92);
-        ctx.lineTo(128 + Math.cos(a)*108, 128 + Math.sin(a)*108); ctx.stroke();
-      }
-      // 6:00 AM hands
-      ctx.strokeStyle = '#1d1410'; ctx.lineWidth = 8;
-      ctx.beginPath(); ctx.moveTo(128, 128); ctx.lineTo(128, 192); ctx.stroke(); // hour 6
-      ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.moveTo(128, 128); ctx.lineTo(128, 46); ctx.stroke();  // min 12
-      ctx.fillStyle = '#b9382c'; ctx.beginPath(); ctx.arc(128, 128, 7, 0, Math.PI*2); ctx.fill();
-      const face = new THREE.Mesh(new THREE.CircleGeometry(0.24, 32), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) }));
-      face.position.z = 0.028; g.add(face);
-      return g;
-    }
-
-    // FORCE MASHAKET VERSION ONLY (NOT Kaya Pala!)
-    if (window.setCharacterVersion) window.setCharacterVersion('Mashaket Version', false);
-
-        function edisonString(scene, opts = {}) {
-      const from = new THREE.Vector3(...(opts.from || [-2.4, 2.85, -0.4]));
-      const to   = new THREE.Vector3(...(opts.to   || [ 2.4, 2.85, -0.4]));
-      const sag = opts.sag ?? 0.22, count = opts.count ?? 7;
-      const pts = [];
-      for (let i = 0; i <= 16; i++) {
-        const u = i / 16;
-        const p = new THREE.Vector3().lerpVectors(from, to, u);
-        p.y -= Math.sin(u * Math.PI) * sag;
-        pts.push(p);
-      }
-      const wire = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.008, 6, false),
-        new THREE.MeshBasicMaterial({ color: '#22201e' }));
-      scene.add(wire);
-      const bulbMat = new THREE.MeshBasicMaterial({ color: '#ffd985' });
-      for (let i = 0; i < count; i++) {
-        const u = (i + 0.5) / count;
-        const p = new THREE.Vector3().lerpVectors(from, to, u);
-        p.y -= Math.sin(u * Math.PI) * sag;
-        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 10), bulbMat);
-        bulb.position.set(p.x, p.y - 0.045, p.z);
-        scene.add(bulb);
-        const gs = makeGlowSprite('#ffc95e', 0.42, 0.45);
-        gs.position.set(p.x, p.y - 0.045, p.z);
-        scene.add(gs);
-      }
-    }
+    // 9. YOUR FILM — Gemini writes ONLY this section (from this line to the end of the file).
+    // =========================================================================
+// =========================================================================
+// AI GUIDE — CHARACTER MOTION, BODY & SETS (v16). Read ALL of this before writing Section 9.
+// Versions available: Rick Version (stick base) | Kaya Pala Version | Mashaket Version.
+// Only these 3 version names are valid in setCharacterVersion().
+// =========================================================================
+// 1. CHARACTERS (always create NEW characters for your story with makeLook — do NOT reuse base casts as leads):
+//    makeLook(name, base, changes) → Parts.LOOKS[name] = { ...LOOKS[base], ...changes }. Name = actor id ("who").
+//    REQUIRED per character: gender ("boy"|"girl"|"man"|"woman") and optional bodyType ("slim"|"fat"|"muscular"|"child"|"tall")
+//      OR exact bodyBuild: "lee"|"tyson"|"tony"|"naomi"|"gloria"|"millie".
+//      Bodies: boy slim→LEE · boy avg/muscle→TYSON · boy fat→TONY · girl/woman→NAOMI · fat woman→GLORIA ·
+//              girl child→MILLIE · boy child→MILLIE-BOY (auto, no bust). A boy NEVER gets a female body.
+//    Base looks for `base` arg: man | woman | youngman | youngwoman | kid | grandma | shopper | shopper2 | goldman.
+//      Use MALE bases for boys (man, youngman, kid) and FEMALE bases for girls (woman, youngwoman, shopper).
+//    Other makeLook change fields: skin, hair, hairStyle, hat (null or "cap"/"fedora"/...), hatCol, outfit, main,
+//      second, accent, pants, glasses, mustache, wide (>=1.25 = fat), scale (0.6-0.8 = child).
+//    SKIN TONES — every character gets their own skin tone (face, ears, neck, arms, hands, legs):
+//      skin: "#hex". Preset hexes: light #f6d7b8 | tan #eab577 | brown #c98a5e | darkBrown #9a6642 | deep #6f4428.
+//      Story characters without an explicit skin get a deterministic tone automatically; set skin to control it.
+//    Base look fields: outfit: suit|vest|overalls|dress|kid|tshirt|hoodie|uniform|barong|sando|gown|jacket|pajama|doctor.
+//    hairStyle (legacy/base looks): part|slick|kid|bob|wave|bun|long|ponytail|pigtails|braid|curly|afro|spiky|bald.
+//    Modern hair (set via setCharacterHair(who, type) — works on Kaya/Mash): quiffModern sidePartModern curtainModern
+//      cropModern fadeModern wavyCurtain pompadourModern curlyFadeModern flowModern softBob pixieModern longBangs
+//      spiralWaves doublePuffs lobCurtain ponyModern halfUpModern wavesModern lowBunModern. Color: setCharacterHairColor(who, "#hex").
+//    Shared outfits (Kaya/Mash): setCharacterOutfit(who, id): greenHoodie | pinkCardigan | yellowGraphic (GIRL ONLY)
+//      | blackHoodie | creamButtonPants | officeBlouse. Remove override with setCharacterOutfit(who, "base").
+//    Body override: setCharacterBodyBuild(who, buildId). Choker: setCharacterChoker(who, true/false).
+//    Switch version for the whole film (before creating actors): window.setCharacterVersion("Kaya Pala Version" | "Mashaket Version" | "Rick Version").
+// =========================================================================
+// 2. HOW CHARACTERS MOVE — actor.play(opts) EVERY FRAME for every visible actor (pass t = current renderAt time!):
+//    actor.play({ view, pose, action, expr, t, dir, talking, surface });
+//      view   : "front" | "side" | "back". Default is "side" for walk/run and "front" otherwise — set it explicitly.
+//      dir    : 1 (facing right) or -1 (facing left) — direction for SIDE-view walk/run/stand. Only affects side view.
+//      pose   : "stand" | "walk" | "run" | "sit" | "lie".
+//               - walk/run animate legs; to move ACROSS ground you ALSO move actor.root.position over t (speed ~0.63 m/s walk, ~1.6 m/s run).
+//               - sit  : auto-spawns stool on stand/run/sit; for sitting on furniture set surface or position manually.
+//               - lie  : needs view "side", dir 1 or -1 (head direction), and surface = bed/top height
+//                        (hospital bed: root.position.set(-1.5, 0, -1.35) + {pose:"lie", view:"side", dir:1, surface:0.42}).
+//      action : null | drink | eat | phone | read | write | wave | point | think | cry | clap | carry | cheer | sleep.
+//               Props are BUILT-IN & automatic: drink→cup, eat→bread, phone→phone, read→book, write→pen+notepad, carry→bag.
+//               Hands & fingers are drawn/holding correctly for Kaya/Mash — do NOT set arm rotations manually on action shots
+//               (overriding sh/el rotations fights the IK solver). Just pass action + view + t.
+//      expr   : neutral happy fake sad smirk worried surprised closed wink angry smug tired proud laugh cry scared
+//               shocked sleepy disgusted shy confused excited determined pain hopeful. (action "cry"/"sleep" set expr automatically).
+//      talking: boolean (see lip-sync below). surface: bed/surface height for lie.
+//    Changing facing & moving the whole character:
+//      Character is a 2D-plane rig — DO NOT set actor.root.rotation.y = ±Math.PI/2 (it turns paper-thin).
+//      Use view ("front"|"side"|"back") and dir (1|-1) to choose which way the character faces.
+//      actor.root.position.set(x, y, z)  — world position; keep y = 0 on ground (except lie/jump).
+//      walkTo(actor, route, t, opts)     — deterministic walk along a route with real footstep orientation:
+//        route: array of [x,z] or [x,y,z] points (or route object with .points & .speed), opts: { speed (m/s, default 1.25),
+//        t0 (start sec), loop, pingpong, end: {pose,view,dir,expr} }. Automatically animates walk + faces travel direction.
+//      makeSet routes: every makeSet scene exposes set.userData.routes (e.g. houses: routes.approach / routes.enter
+//        on exterior, routes.toSala / toKitchen / toBed / toLoft / toCR / toMezzanine / toGallery on interior).
+//        Use walkTo(actor, sc.userData.routes.enter, tLocal, { speed: 1.4 }) and facilityCam(sc, id) for close-ups of outdoor facilities.
+//    Transitions between poses/actions: keep each beat >= 1.5 s so motion reads clearly; avoid changing pose mid-stride abruptly.
+// =========================================================================
+// 3. LIP-SYNC & CAPTIONS:
+//    CAPTIONS = [{ start, end, text, speaker, words? }] — 1–3 words per beat, in sync with narrator audio.
+//      speaker: null  → narration: mouth CLOSED (set actor.play({ ..., talking: false })).
+//      speaker: "id"  → quoted dialogue: that character talks. id MUST equal the makeLook name / character key.
+//      In renderAt use: actor.play({ ..., t, talking: _activeSpeakerKey === "id" })
+//      or for raw rigs (createRig): setRigTalk(rig, t, _activeSpeakerKey === "id", "happy").
+//      words: optional array of word start seconds for exact karaoke highlight.
+//      Every action word in a caption (kain/inom/lakad/takbo/kaway/upo/higa/tulog/kaway/phone/basa/sulat/iyak/isip/palakpak/buhat) MUST
+//      be visibly performed by a visible actor at that time — auditActions() checks this and must return [].
+// =========================================================================
+// 4. SETS & WORLD (v15):
+//    makeSet(kind, opts) (cached, build ONCE outside renderAt):
+//      simbahan | simbahanLabas | hospital | palengke | kitchen | bedroom | classroom | street ({mood:"rainyNight"}) | park |
+//      bahayKubo | bahayNaBato | modernBahay | bungalow | townhouse | resthouse ({layer:"exterior" default | "interior"}) | barangay.
+//      opts: { mood: "golden"|"church"|"rainyNight"|"hospital"|"morning", layer, fg, facilities: "all" | [ids] | {id:[x,z]} }.
+//      House/interior changes MUST cut to a SEPARATE cached scene (addActor per scene; never reuse one actor in two scenes).
+//    Custom new scene: new THREE.Scene() + HemisphereLight + DirectionalLight + toonMat()/shinyMat()/roughMat() + outlinePBR()/addOutline().
+//    Materials: shinyMat(hex, {kind:"metal"|"ceramic"|"tile"|"plastic", roughness}) (makintab) | roughMat(hex, {kind:"concrete"|"brick"|"stone"|"wood"|"plaster"|"fabric"})
+//      ALWAYS add outlinePBR(mesh, width, INK_COL) or addOutline(mesh) on props/buildings to match the 2D characters.
+//      makeGlossFloor(), applyMood(scene, preset), makeGlowSprite(), makeLightBeam() (NO floating dust).
+//    Extra props: buildShoppingCart(), makeAisleShelf(seed), makeFoldingChair(), makeBulb(), makeCoin(), addSweat(rig), makeSign(["TEXT"]).
+// =========================================================================
+// 5. CAMERA & RULES:
+//    setCineCam(p0, p1, l0, l1, k, { fov0, fov1, roll0, roll1, t, sway, shake }) — p0..p1 camera pos, l0..l1 lookAt, k 0..1 progress.
+//    setShotCam(p0, p1, l0, l1, k, fov, linear) — simple camera move (k 0..1).
+//    In renderAt(t): ALWAYS start with hideCast(); then set actor.root.visible = true ONLY for actors in this shot;
+//      call actor.play(...) for each visible actor; set camera; LAST LINE: renderer.render(scene, camera).
+//    Rules: 9:16 portrait. Every shot >= 1.5 s. NO Math.random() anywhere (deterministic frames for every render runner).
+//    Define DURATION (seconds) and CAPTIONS. Render check: run window.auditActions() — must be [].
+//    Actor version check: ensure window.getCharacterVersion() is one of Rick Version | Kaya Pala Version | Mashaket Version.
+// =========================================================================
+// 0. CREATING & SHOWING ACTORS (choose ONE pattern per film):
+//    Pattern A (RECOMMENDED with makeSet scenes): addActor(scene, name, x, z) → tracked actor with .play() and .root.
+//      const sc = makeSet("park"); const a1 = addActor(sc, "bida", -0.4, 0.2);   // created ONCE outside renderAt.
+//      In renderAt: hideCast() hides every cast member (including addActor ones); then set a1.root.visible = true and a1.play({...}).
+//    Pattern B (custom THREE.Scene with createRig): createRig(who, view, opts) creates ONE rig (view fixed at creation);
+//      wrap with cast(createRig("bida", "front")) so hideCast() manages it. Drive with rig.setWalk(phase, dir), setRigExpr(...),
+//      setRigTalk(rig, t, isTalking, expr) and bone rotations (rig.armFront.sh.rotation.z = ...). For Kaya/Mash versions prefer
+//      Pattern A (actor.play drives all style versions + props + IK).
+//    Add a badge label for debugging: document.getElementById("caption") shows CAPTIONS automatically during preview & export.
+// =========================================================================
     function makeLook(name, base, changes) { Parts.LOOKS[name] = { ...Parts.LOOKS[base], ...(changes || {}), _base: base }; }
-    // v17 REQUIRED gender + bodyBuild + explicit skin tones!
-    makeLook('marco', 'youngman', { gender: 'man', bodyBuild: 'lee', skin: '#eab577', hair: '#1d1817', hairStyle: 'part', outfit: 'jacket', main: '#252a34', pants: '#3b3e46' });
-    makeLook('clara', 'youngwoman', { gender: 'woman', bodyBuild: 'naomi', skin: '#f6d7b8', hair: '#2a1c17', hairStyle: 'long', outfit: 'dress', main: '#d69ea6', pants: '#4a4e5a' });
-    makeLook('gino', 'man', { gender: 'man', bodyBuild: 'lee', skin: '#c98a5e', hair: '#8d8f94', hairStyle: 'elder_receding', glasses: true, mustache: false, outfit: 'vest', main: '#dfd3be', pants: '#463d35' });
-    makeLook('mia', 'youngwoman', { gender: 'woman', bodyBuild: 'naomi', skin: '#eab577', hair: '#261a16', hairStyle: 'wave', outfit: 'tshirt', main: '#e2c567', pants: '#586c84' });
+    // ===== Episode 1 — Ang Bisita sa Paanan ng Mayon (Gate 6: unang 5s) =====
+    window.setCharacterVersion('Kaya Pala Version');
+    makeLook('miguel', 'youngman', { gender:'boy', bodyType:'slim', hairStyle:'part', hat:null, mustache:false, outfit:'tshirt', main:'#5b7f95', pants:'#3a4256', skin:'#c98a5e' });
+    const DURATION = 313.3;
+    makeLook('talia','woman',{ gender:'girl', bodyType:'slim', hairStyle:'long', hat:null, outfit:'dress', hatCol:null, main:'#d9735f', skin:'#eab577' });
+    makeLook('bea','youngwoman',{ gender:'girl', bodyType:'slim', hairStyle:'bob', hat:null, outfit:'tshirt', main:'#7a5fb0', pants:'#33405a', skin:'#c98a5e' });
+    makeLook('tomas','man',{ gender:'man', bodyType:'slim', hairStyle:'part', hair:'#b9b5ae', hat:null, mustache:true, outfit:'barong', main:'#efe6cf', pants:'#3b3b42', skin:'#9a6642' });
+    const LINES = [
+ [0,28.9,null,"Sabi nila, may mga taong dumarating sa buhay natin hindi para manatili, kundi para ipaalala kung ano ang pakiramdam ng maging buhay. Sa paanan ng bulkang Mayon, isang seminaristang nakabakasyon ang makakakilala sa babaeng yayanig sa panata niya sa Diyos. Ito ang simula ng kwento nina Miguel at Talia."],
+ [28.9,51.4,null,"Hapon nang dumating si Miguel sa Legazpi. Tahimik siya, bitbit ang isang lumang backpack at ang bigat ng isang tanong na ilang buwan na niyang tinatakasan. Sa isang maliit at maaliwalas na bahay-panuluyan siya tumuloy, ang Balay Talia, na pinamamahalaan ng matandang si Mang Tomas."],
+ [51.4,74.2,'tomas',"Tuloy ka, iho. Malayo ang biyahe mo galing Maynila, sigurado akong pagod ka na. Dito ka na sa ikalawang palapag. Tahimik diyan, kita mo pa ang Mayon tuwing umaga. Kung kailangan mo ng mag-iikot sa'yo sa bayan, nandiyan ang pamangkin kong si Talia. Mabait 'yon... pero medyo pasaway minsan, kaya huwag mo na lang pansinin kung makulit."],
+ [74.2,82.6,'talia',"Oh, ikaw ba 'yung bagong bisita ni Tito? Mukhang pagod na pagod ka ah. Gusto mo ng kape o malamig na tubig muna?"],
+ [82.6,88.2,'miguel',"Salamat, Talia. Tubig na lang siguro. Medyo mahaba rin kasi 'yung biyahe."],
+ [88.2,95,'talia',"Alam mo, para kang may dalang mabigat na problema. Hulaan ko, nag-unwind ka kasi brokenhearted ka 'no?"],
+ [95,103.7,'miguel',"Hindi ah. Tahimik lang talaga ako. Gusto ko lang munang magpahinga... at mag-isip-isip."],
+ [103.7,112.2,'talia',"Ah, mag-isip-isip. Don't worry, dito sa Albay, hindi ka mauubusan ng view para diyan. Bukas na bukas, ako na ang bahala sa tour mo."],
+ [112.2,128.7,null,"Pagkatapos ng gabing iyon, hindi mapigilan ni Talia ang ngumiti habang kausap ang matalik niyang kaibigan na si Bea. May kakaiba raw sa bisita nilang galing Maynila—tahimik, pero may init sa bawat salita."],
+ [128.7,135.1,'bea',"Girl, nakita ko 'yung bago niyong guest kanina sa gate! Naku, iba ang aura niya ha. Parang mabait na misteryoso."],
+ [135.1,139.7,'talia',"Uy, huwag ka ngang maingay diyan, Bea. Baka marinig ka ni Tito Tomas."],
+ [139.7,147.9,'bea',"Eh totoo naman! Ang amo ng mukha, tapos ang hinhin magsalita. Seryoso, kailan mo huling nakitang ganyan ka-gentleman ang turista dito?"],
+ [147.9,151.7,'talia',"Ewan ko sa'yo. Tour guide lang ako, okay? Trabaho lang."],
+ [151.7,160,'bea',"Trabaho raw! Pero tingnan mo nga 'yang ngiti mo ngayon, hindi na mabura. Ingat ka lang, bes, baka ikaw ang unang mahulog."],
+ [160,181.8,null,"Kinaumagahan, dinala ni Talia si Miguel sa burol kung saan buong-buong natatanaw ang bulkang Mayon. Malamig ang hangin, tahimik ang paligid, at sa unang pagkakataon mula nang dumating siya, parang gumaan ang loob ni Miguel."],
+ [181.8,189.1,'miguel',"Ang ganda pala talaga dito, Talia. Parang biglang humihinto ang oras kapag nakaharap ka sa Mayon."],
+ [189.1,199.5,'talia',"Alam mo, sabi nila, kapag nagpakita raw nang buo ang Mayon sa'yo, ibig sabihin welcome ka dito... o may kailangan kang marinig."],
+ [199.5,202.1,'miguel',"May kailangan akong marinig?"],
+ [202.1,213.1,'talia',"Oo. Baka may tinataguan ka sa Maynila. Ako kasi, kapag magulo na ang isip ko, dito ako umaakyat. Dito lang ako nakakahinga."],
+ [213.1,218.3,'miguel',"Salamat, Talia. Ngayon lang ulit ako naging ganito kakampante sa isang tao."],
+ [218.3,236.3,null,"Pagbalik nila sa Balay Talia nang dapit-hapon, hindi nakaligtas sa mata ni Mang Tomas ang kakaibang katahimikan sa pagitan ng dalawa. May ngiting hindi na maitago, at may lihim na dahan-dahang lumalaki."],
+ [236.3,256.2,'talia',"Ang weird lang... kahapon lang kami nagkakilala, pero parang matagal ko na siyang kilala. Kapag kasama ko si Miguel, hindi ko kailangang magpanggap na malakas ako. Hindi ko kailangang uminom para makalimot. Bakit kaya ang gaan-gaan niya sa puso?"],
+ [256.2,281,'tomas',"Talia, anak, sandali lang. Napapansin ko, iba ang tingin mo diyan sa bisita natin. Hindi ko sinasabing masama siyang tao. Mabait si Miguel, kita ko naman. Pero ang mga bisitang galing sa malayo, pansamantala lang 'yan. Ingatan mo ang puso mo... huwag mong ibigay agad sa taong hindi mo pa alam kung saan papunta."],
+ [281,313.3,null,"May tama si Mang Tomas. Dahil sa gabing iyon, sa loob ng tahimik na silid sa itaas, muling tiningnan ni Miguel ang maliit niyang krusipiho at ang sulat mula sa seminaryo. Isang lihim na hindi pa niya masabi kay Talia... at isang desisyong susubok sa kanilang dalawa sa susunod na kabanata."]];
+    [['talia','#24150f','base'],['bea','#4a2a18','blackHoodie'],['miguel','#1c1512','greenHoodie'],['tomas','#b9b5ae','creamButtonPants']].forEach(([w,h,o]) => { setCharacterHairColor(w, h); setCharacterOutfit(w, o); });
+    setCharacterHair('talia', 'longBangs'); setCharacterHair('bea', 'softBob'); setCharacterHair('tomas', 'cropModern');
+    setCharacterBodyBuild('tomas', 'lee');
+    const CAPTIONS = [];
+    for (const [a0, a1, speaker, text] of LINES) { const w = text.split(' '), per = (a1 - a0) / text.length; let c = a0;
+      for (let i = 0; i < w.length; i += 3) { const part = w.slice(i, i + 3).join(' '), end = i + 3 >= w.length ? a1 : c + (part.length + 1) * per; CAPTIONS.push({ start:c, end, text:part, speaker }); c = end; } }
 
-    if (window.setCharacterBodyBuild) {
-      window.setCharacterBodyBuild('marco', 'lee');
-      window.setCharacterBodyBuild('clara', 'naomi');
-      window.setCharacterBodyBuild('gino', 'lee');
-      window.setCharacterBodyBuild('mia', 'naomi');
-    }
-    if (window.setCharacterOutfit) {
-      window.setCharacterOutfit('marco', 'blackHoodie');
-      window.setCharacterOutfit('clara', 'pinkCardigan');
-      window.setCharacterOutfit('gino', 'creamButtonPants');
-      window.setCharacterOutfit('mia', 'yellowGraphic');
-    }
-    if (window.setCharacterHair) {
-      window.setCharacterHair('marco', 'sidePartModern', '#1c1716');
-      window.setCharacterHair('clara', 'lobCurtain', '#2b1c16');
-      window.setCharacterHair('mia', 'wavesModern', '#261a16');
-    }
+    // ---- Burol na tanaw ang Mayon (realistic) ----
+    const burol = new THREE.Scene();
+    const rnd = i => { const x = Math.sin(i * 127.1 + 0.7) * 43758.5453; return x - Math.floor(x); };
+    const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), f = v => v * v * (3 - 2 * v), u = f(x - xi), v = f(y - yi), h = (p, q) => rnd(p * 57 + q * 131);
+      return lerp(lerp(h(xi, yi), h(xi + 1, yi), u), lerp(h(xi, yi + 1), h(xi + 1, yi + 1), u), v); };
+    const fbm = (x, y) => vn(x, y) * 0.55 + vn(x * 2.3, y * 2.3) * 0.3 + vn(x * 5.7, y * 5.7) * 0.15;
+    const C = h => new THREE.Color(h);
+    burol.fog = new THREE.Fog('#c9d6df', 18, 110);
+    burol.add(new THREE.HemisphereLight('#cfe4ff', '#55602f', 1.15));
+    const sun = new THREE.DirectionalLight('#ffd7a1', 2.3); sun.position.set(-7, 6, 3); sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left:-5, right:5, top:5, bottom:-5 }); burol.add(sun);
+    function paint(geo, fn) { const p = geo.attributes.position, col = []; for (let i = 0; i < p.count; i++) { const c = fn(p.getX(i), p.getY(i), p.getZ(i)); col.push(c.r, c.g, c.b); } geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return geo; }
+    function add(geo, mat, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); burol.add(m); return m; }
+    const vmat = (o) => new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.95, ...o });
+    // langit
+    const sk = document.createElement('canvas'); sk.width = 8; sk.height = 512; const sx = sk.getContext('2d'), sg = sx.createLinearGradient(0, 0, 0, 512);
+    [[0,'#3f78b8'],[0.3,'#8fbbe0'],[0.48,'#f6d9b6'],[1,'#f6d9b6']].forEach(c => sg.addColorStop(c[0], c[1])); sx.fillStyle = sg; sx.fillRect(0, 0, 8, 512);
+    burol.background = new THREE.CanvasTexture(sk); burol.background.colorSpace = THREE.SRGBColorSpace;
+    // Mayon: may mga gully, luntiang paanan, abuhing tuktok
+    const prof = [], P0 = [[22,0],[15,1.8],[10,4],[6.3,6.8],[3.6,9.8],[1.7,12.8],[0.75,14.4],[0.1,14.3]];
+    for (let i = 0; i < P0.length - 1; i++) for (let j = 0; j < 12; j++) prof.push(new THREE.Vector2(lerp(P0[i][0], P0[i+1][0], j / 12), lerp(P0[i][1], P0[i+1][1], j / 12)));
+    prof.push(new THREE.Vector2(0.1, 14.3));
+    const mg = new THREE.LatheGeometry(prof, 256), mp = mg.attributes.position;
+    for (let i = 0; i < mp.count; i++) { const x = mp.getX(i), y = mp.getY(i), z = mp.getZ(i), a = Math.atan2(x, z);
+      const k = 1 + (Math.abs(vn(a * 14 + vn(a * 4, y * 0.3), y * 0.12) - 0.5) * 0.3 + (fbm(a * 30, y * 1.3) - 0.5) * 0.07) * Math.min(1, (14.6 - y) / 6);
+      mp.setXYZ(i, x * k, y, z * k); }
+    mg.computeVertexNormals();
+    paint(mg, (x, y, z) => { const a = Math.atan2(x, z), n = fbm(a * 9, y * 0.7), gul = vn(a * 14 + vn(a * 4, y * 0.3), y * 0.12);
+      const c = C('#3f5f36').lerp(C('#6d5a4a'), clamp01((y + n * 4 - 7) / 3)).lerp(C('#56565c'), clamp01((y + n * 3 - 12) / 2));
+      return c.multiplyScalar(0.7 + gul * 0.45 + (n - 0.5) * 0.35); });
+    add(mg, vmat(), 3, -4, -46);
+    // mga ulap
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const g = cv.getContext('2d');
+    for (let i = 0; i < 160; i++) { const x = 90 + rnd(i) * 332, y = 110 + rnd(i + 300) * 60 - 25 * Math.sin((x - 90) / 332 * Math.PI), r = 18 + rnd(i + 600) * 38;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(255,248,240,0.34)'); gr.addColorStop(1, 'rgba(255,248,240,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    const cm = new THREE.SpriteMaterial({ map:new THREE.CanvasTexture(cv), transparent:true, depthWrite:false, fog:false }); cm.map.colorSpace = THREE.SRGBColorSpace;
+    [[1,7.6,-36,15,4],[9,5.5,-40,13,3.5],[-14,9,-55,20,6],[16,14,-60,24,8],[-8,17,-60,18,6]].forEach(([x,y,z,w,h]) => { const c = new THREE.Sprite(cm); c.position.set(x,y,z); c.scale.set(w,h,1); burol.add(c); });
+    // lupa: burol sa harap at kapatagan sa ibaba
+    const hgt = (x, z) => { const d = Math.max(0, -z - 2.4, Math.abs(x) - 4.5, z - 4); return -Math.min(4, d * d * 0.22 + d * 0.25) + (fbm(x * 0.8, z * 0.8) - 0.5) * 0.14 * Math.min(1, Math.hypot(x, z)); };
+    const tg = new THREE.PlaneGeometry(36, 24, 220, 160); tg.rotateX(-Math.PI / 2);
+    const tp = tg.attributes.position; for (let i = 0; i < tp.count; i++) tp.setY(i, hgt(tp.getX(i), tp.getZ(i))); tg.computeVertexNormals();
+    paint(tg, (x, y, z) => C('#4e6b2a').lerp(C('#8a9c45'), fbm(x * 1.4, z * 1.4)).lerp(C('#8b7048'), clamp01((fbm(x * 2 + 9, z * 2) - 0.6) * 5)).multiplyScalar(0.85 + vn(x * 25, z * 25) * 0.3));
+    add(tg, vmat()).receiveShadow = true;
+    const pg2 = new THREE.PlaneGeometry(260, 160, 200, 140); pg2.rotateX(-Math.PI / 2);
+    paint(pg2, (x, y, z) => { const n = fbm(x * 0.12, z * 0.18); return C('#3f6134').lerp(C('#a3b062'), clamp01((n - 0.4) * 3)).multiplyScalar(0.8 + vn(x * 0.9, z * 0.9) * 0.35); });
+    add(pg2, vmat(), 0, -4.05, -40);
+    // damo: libo-libong nakakurbang talim
+    const blade = new THREE.PlaneGeometry(0.018, 1, 1, 4); blade.translate(0, 0.5, 0);
+    const bp = blade.attributes.position; for (let i = 0; i < bp.count; i++) { const y = bp.getY(i); bp.setX(i, bp.getX(i) * (1 - y * 0.92)); bp.setZ(i, y * y * 0.35); } blade.computeVertexNormals();
+    const N = 12000, grass = new THREE.InstancedMesh(blade, new THREE.MeshStandardMaterial({ side:THREE.DoubleSide, roughness:0.9 }), N), d = new THREE.Object3D();
+    for (let i = 0; i < N; i++) { const x = -6 + rnd(i * 3) * 12, z = -3.4 + rnd(i * 3 + 1) * 8.6, n = fbm(x * 2, z * 2);
+      d.position.set(x, hgt(x, z), z); d.rotation.set((rnd(i + 5) - 0.5) * 0.5, rnd(i + 9) * 6.28, 0); d.scale.set(1, 0.05 + n * n * 0.24 * rnd(i + 13) + 0.02, 1); d.updateMatrix();
+      grass.setMatrixAt(i, d.matrix); grass.setColorAt(i, C('#55762b').lerp(C('#b9b45c'), rnd(i + 17) * n)); }
+    grass.receiveShadow = true; burol.add(grass);
+    // gubat sa ibaba at niyog
+    const leaf = new THREE.IcosahedronGeometry(1, 2), lp = leaf.attributes.position;
+    for (let i = 0; i < lp.count; i++) { const x = lp.getX(i), y = lp.getY(i), z = lp.getZ(i), k = 0.75 + fbm(x * 3 + z * 2, y * 3) * 0.55; lp.setXYZ(i, x * k, y * k, z * k); } leaf.computeVertexNormals();
+    const forest = new THREE.InstancedMesh(leaf, new THREE.MeshStandardMaterial({ roughness:1, flatShading:true }), 1600);
+    for (let i = 0; i < 1600; i++) { const z = -6 - rnd(i + 40) * 32, x = -34 + rnd(i + 80) * 68, r = 0.25 + rnd(i + 120) * 0.35;
+      d.position.set(x + (fbm(x, z) - 0.5) * 3, -4 + r * 0.6, z); d.rotation.set(0, rnd(i) * 6, 0); d.scale.set(r, r * 0.85, r); d.updateMatrix();
+      forest.setMatrixAt(i, d.matrix); forest.setColorAt(i, C('#2f4f2b').lerp(C('#6c8a3c'), rnd(i + 160))); }
+    burol.add(forest);
+    const bark = roughMat('#7a5a3c', { kind:'wood', roughness:0.95 }), frond = new THREE.MeshStandardMaterial({ color:'#3d6b2a', side:THREE.DoubleSide, roughness:0.8 });
+    const fg = new THREE.PlaneGeometry(1.7, 0.42, 30, 2); fg.translate(0.85, 0, 0); const q = fg.attributes.position;
+    for (let i = 0; i < q.count; i++) { const x = q.getX(i), t = x / 1.7; q.setXYZ(i, x, -t * t * 0.9 + 0.3 * t, q.getY(i) * Math.sin(Math.PI * Math.min(0.97, t + 0.03)) * (Math.round(x / 0.0567) % 2 ? 1 : 0.35)); } fg.computeVertexNormals();
+    [[-3.3,-5.5,4.9],[-4.6,-8,5.6],[5,-9,5.2]].forEach(([x,z,h]) => {
+      const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(x,-4,z), new THREE.Vector3(x,-4+h*0.6,z), new THREE.Vector3(x+0.6,-4+h,z));
+      add(new THREE.TubeGeometry(curve, 16, 0.1, 8), bark);
+      for (let i = 0; i < 9; i++) { const f = add(fg, frond, x + 0.6, -4 + h, z); f.rotation.set(0, i * 0.7, (rnd(i + x) - 0.3) * 0.5); } });
+    // bato at bakod
+    const rock = leaf.clone(); const stone = roughMat('#8d877c', { kind:'stone', roughness:0.9, bumpScale:0.05 });
+    [[-1.25,0.5,0.2],[1.3,-0.5,0.27],[0.9,1.3,0.12],[-1.7,-1.4,0.16]].forEach(([x,z,r]) => { const m = add(rock, stone, x, r * 0.3, z); m.scale.set(r * 1.2, r * 0.7, r); m.castShadow = m.receiveShadow = true; });
+    const wood = roughMat('#80603f', { kind:'wood', roughness:0.9, bumpScale:0.04 });
+    function beam(a, b, r) { const v = new THREE.Vector3(...b).sub(new THREE.Vector3(...a)), m = add(new THREE.CylinderGeometry(r * 0.9, r, v.length(), 9), wood);
+      m.position.set((a[0]+b[0])/2, (a[1]+b[1])/2, (a[2]+b[2])/2); m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), v.normalize()); m.castShadow = true; outlinePBR(m, 0.006, INK_COL); }
+    for (let i = 0; i < 7; i++) { const x = -3.3 + i * 1.1, j = (rnd(i + 33) - 0.5) * 0.06; beam([x, -0.15, -2.1], [x + j, 0.68, -2.1], 0.06);
+      if (i < 6) [0.3, 0.55].forEach((y, k) => beam([x, y + j, -2.1], [x + 1.1, y + (rnd(i + k) - 0.5) * 0.07, -2.1], 0.034)); }
 
-    function camSteady(p0, p1, l0, l1, k, fov0, fov1) {
-      const kc = Math.max(0, Math.min(1, k));
-      setCineCam(p0, p1, l0, l1, kc, { fov0, fov1: fov1 ?? fov0, t: _curT, sway: 0.004 });
-    }
-
-    // ===== DETAILED REALISTIC 3D PBR SETS =====
-    // Set 1: Hospital (detailed bed, IV stand, ECG monitor, X-ray lightbox, wheelchair)
-    const scHosp = makeSet('hospital', { mood: 'hospital' });
-    const wmHosp = makeWallWatermark('@kwentonijeng', 1.28, 0.28, '#536270', 0.45, null);
-    wmHosp.position.set(0.0, 2.38, -2.85); scHosp.add(wmHosp);
-    const marcoHosp = addActor(scHosp, 'marco', -0.42, 0.25);
-    const ginoHosp  = addActor(scHosp, 'gino',   0.52, 0.25);
-
-    // Set 2: Kitchen Morning Flashback (cabinets, table, coffee mugs, Edison warm lights, clock)
-    const scKit = makeSet('kitchen', { mood: 'golden' });
-    edisonString(scKit, { from: [-2.4, 2.85, -0.4], to: [2.4, 2.85, -0.4], sag: 0.22, count: 7 });
-    const wmKit = makeWallWatermark('@kwentonijeng', 1.18, 0.26, '#6e4e32', 0.48, null);
-    wmKit.position.set(-1.15, 2.28, -2.55); scKit.add(wmKit);
-    const kitClock = makeRoundClock('06:00');
-    kitClock.position.set(1.15, 2.25, -2.52); scKit.add(kitClock);
-    // Coffee mug + saucer + folded anniversary note prop on counter/table
-    const coffeeTbl = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.06, 0.55), shinyMat('#6d4528', { kind: 'wood', roughness: 0.36 }));
-    coffeeTbl.position.set(0.0, 0.78, 0.35); scKit.add(coffeeTbl); outlinePBR(coffeeTbl, 0.012, INK_COL);
-    const tblLegL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.76, 0.45), shinyMat('#4b2e1b', { kind: 'wood', roughness: 0.42 }));
-    tblLegL.position.set(-0.40, 0.38, 0.35); scKit.add(tblLegL); outlinePBR(tblLegL, 0.01, INK_COL);
-    const tblLegR = tblLegL.clone(); tblLegR.position.x = 0.40; scKit.add(tblLegR);
-    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.11, 16), shinyMat('#f6f1e7', { kind: 'ceramic', roughness: 0.18 }));
-    mug.position.set(-0.18, 0.86, 0.32); scKit.add(mug); outlinePBR(mug, 0.008, INK_COL);
-    const noteCard = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.01, 0.12), roughMat('#ffdf9e', { kind: 'fabric', roughness: 0.88 }));
-    noteCard.position.set(0.15, 0.815, 0.35); noteCard.rotation.y = 0.22; scKit.add(noteCard); outlinePBR(noteCard, 0.006, INK_COL);
-    const marcoKit = addActor(scKit, 'marco', -0.68, -0.15);
-    const claraKit = addActor(scKit, 'clara',  0.48, -0.15);
-
-    // Set 3: Office (detailed classroom-layout PBR interior with laptop desk)
-    const scOff = makeSet('classroom', { mood: 'morning' });
-    const wmOff = makeWallWatermark('@kwentonijeng', 1.24, 0.26, '#5c4b39', 0.45, null);
-    wmOff.position.set(0.0, 2.55, -2.9); scOff.add(wmOff);
-    const marcoOff = addActor(scOff, 'marco', -0.45, 0.15);
-    const miaOff   = addActor(scOff, 'mia',    0.58, 0.15);
-
-    // Set 4: Rainy Night Street (accident call)
-    const scRain = makeSet('street', { mood: 'rainyNight' });
-    const wmRain = makeWallWatermark('@kwentonijeng', 1.32, 0.28, '#f6e7c6', 0.66, null);
-    wmRain.position.set(-1.35, 3.05, -2.02); scRain.add(wmRain);
-    const marcoRain = addActor(scRain, 'marco', -0.25, 0.45);
-
-    // Set 5: Bedroom 6:00 AM (bed + nightstand + glowing 06:00 alarm clock!)
-    const scBed = makeSet('bedroom', { mood: 'morning' });
-    const wmBed = makeWallWatermark('@kwentonijeng', 1.18, 0.26, '#6e4e32', 0.46, null);
-    wmBed.position.set(-0.95, 2.30, -2.55); scBed.add(wmBed);
-    const alarmStand = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.64, 0.36), shinyMat('#6d4528', { kind: 'wood', roughness: 0.42 }));
-    alarmStand.position.set(0.85, 0.32, -1.20); scBed.add(alarmStand); outlinePBR(alarmStand, 0.012, INK_COL);
-    const alarmBox = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.15, 0.12), shinyMat('#22242a', { kind: 'plastic', roughness: 0.25 }));
-    alarmBox.position.set(0.85, 0.715, -1.18); scBed.add(alarmBox); outlinePBR(alarmBox, 0.01, INK_COL);
-    const alarmFace = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.11), new THREE.MeshBasicMaterial({ map: makeClockTex('06:00', '#121012', '#ff4d42') }));
-    alarmFace.position.set(0.85, 0.715, -1.115); scBed.add(alarmFace);
-    const marcoBed = addActor(scBed, 'marco', -0.35, -0.35);
-
-    // Set 6: Detailed Bedroom -> Kitchen Wooden Doorway (6:00 AM Cliffhanger!)
-    const scDoor = new THREE.Scene();
-    scDoor.background = new THREE.Color('#281f18');
-    const dFloorMat = roughMat('#9c7b58', { kind: 'wood', seed: 14, repeat: [3, 3], roughness: 0.58 });
-    const dWallMat = roughMat('#f1e4d0', { kind: 'plaster', seed: 19, repeat: [2, 2], roughness: 0.85 });
-    const dFrameMat = shinyMat('#4b2e1b', { kind: 'wood', seed: 22, roughness: 0.36 });
-    const dLeafMat  = shinyMat('#623c24', { kind: 'wood', seed: 23, roughness: 0.42 });
-    const dFloor = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.2, 6.0), dFloorMat);
-    dFloor.position.set(0, -0.1, 0); scDoor.add(dFloor);
-    // Warm sunlit morning kitchen glow behind doorway
-    const dHall = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.8), new THREE.MeshBasicMaterial({ color: '#ffe4ad' }));
-    dHall.position.set(0, 1.4, -1.75); scDoor.add(dHall);
-    const dWallL = new THREE.Mesh(new THREE.BoxGeometry(2.8, 3.6, 0.22), dWallMat);
-    dWallL.position.set(-2.06, 1.8, -0.65); scDoor.add(dWallL); outlinePBR(dWallL, 0.015, INK_COL);
-    const dWallR = new THREE.Mesh(new THREE.BoxGeometry(2.8, 3.6, 0.22), dWallMat);
-    dWallR.position.set(2.06, 1.8, -0.65); scDoor.add(dWallR); outlinePBR(dWallR, 0.015, INK_COL);
-    const dWallTop = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.15, 0.22), dWallMat);
-    dWallTop.position.set(0, 3.03, -0.65); scDoor.add(dWallTop); outlinePBR(dWallTop, 0.015, INK_COL);
-    const dBaseL = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.16, 0.26), dFrameMat);
-    dBaseL.position.set(-2.06, 0.08, -0.64); scDoor.add(dBaseL);
-    const dBaseR = dBaseL.clone(); dBaseR.position.x = 2.06; scDoor.add(dBaseR);
-    const jambL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.52, 0.30), dFrameMat);
-    jambL.position.set(-0.66, 1.26, -0.65); scDoor.add(jambL); outlinePBR(jambL, 0.014, INK_COL);
-    const jambR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.52, 0.30), dFrameMat);
-    jambR.position.set(0.66, 1.26, -0.65); scDoor.add(jambR); outlinePBR(jambR, 0.014, INK_COL);
-    const lintel = new THREE.Mesh(new THREE.BoxGeometry(1.50, 0.14, 0.30), dFrameMat);
-    lintel.position.set(0, 2.52, -0.65); scDoor.add(lintel); outlinePBR(lintel, 0.014, INK_COL);
-    const dPivot = new THREE.Group(); dPivot.position.set(-0.60, 0, -0.68); dPivot.rotation.y = 1.08;
-    const dLeaf = new THREE.Mesh(new THREE.BoxGeometry(1.16, 2.44, 0.08), dLeafMat);
-    dLeaf.position.set(0.58, 1.22, 0); dPivot.add(dLeaf); outlinePBR(dLeaf, 0.014, INK_COL);
-    const dKnob = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), shinyMat('#dfb854', { kind: 'metal', roughness: 0.2 }));
-    dKnob.position.set(1.02, 1.06, 0.06); dPivot.add(dKnob);
-    scDoor.add(dPivot);
-    const wmDoor = makeWallWatermark('@kwentonijeng', 1.15, 0.26, '#6e4e32', 0.48, null);
-    wmDoor.position.set(-0.88, 2.76, -0.52); scDoor.add(wmDoor);
-    const doorClock = makeRoundClock('06:00');
-    doorClock.position.set(0.88, 2.76, -0.52); scDoor.add(doorClock);
-    scDoor.add(new THREE.HemisphereLight('#ffe9c6', '#4a3525', 1.1));
-    const dKey = new THREE.DirectionalLight('#ffd59a', 1.35); dKey.position.set(1.8, 3.6, 3.5); scDoor.add(dKey);
-    const dBack = new THREE.PointLight('#ffd68e', 1.9, 6.0); dBack.position.set(0, 2.1, -1.25); scDoor.add(dBack);
-    const marcoDoor = addActor(scDoor, 'marco', 0.0, -0.25);
-
-        const ACTS = {"marcoHosp": [[7.2, 9.4, "cry"], [9.4, 15, "think"], [22, 30, "phone"], [30, 36, null], [36, 41.6, "cry"], [41.6, 45.5, "think"], [45.5, 54.15, "phone"], [190.8, 196, "think"], [196, 205, null], [204.3, 219, "cry"], [226.3, 229.6, "wave"], [232, 236, "think"], [240.8, 243, null], [243, 245.7, "point"], [253.5, 257.4, "think"]], "ginoHosp": [[222, 225.4, "point"], [229.7, 234.5, "think"], [234.6, 240, "point"], [245.7, 248.6, "wave"], [248.7, 253.4, "point"], [253.5, 257, "think"]], "claraKit": [[57.9, 63, "think"], [66, 70, "write"], [70, 73.3, null], [80.28, 82.4, "wave"], [82.8, 86.6, "point"], [98.2, 101, "think"], [101, 104, "point"], [111, 115, "drink"], [116.5, 120, null], [300, 302.4, "wave"], [302.6, 306.5, "point"]], "marcoKit": [[80.28, 90.3, "phone"], [90.4, 94, "phone"], [94, 98, "point"], [98.2, 106, "phone"], [106.3, 108.1, "wave"], [108.1, 110.5, "point"], [306.7, 312.6, "think"]], "miaOff": [[125.2, 133.3, "write"], [133.5, 136.2, "point"], [136.3, 139.3, "think"], [139.4, 144.6, "read"]], "marcoOff": [[139.4, 141, "wave"], [142.7, 144.6, "write"]], "marcoRain": [[144.6, 148.3, null], [148.3, 154.9, "think"], [155, 176.7, "phone"], [186.9, 190.8, "cry"]], "marcoBed": [[274.2, 279.3, "phone"], [279.3, 286, "think"]]};
-    for (const [name, a] of Object.entries({marcoHosp, ginoHosp, claraKit, marcoKit, miaOff, marcoOff, marcoRain, marcoBed})) {
-      const base = a.play;
-      a.play = (o = {}) => {
-        if (o.pose !== 'lie' && o.pose !== 'walk') { const hit = (ACTS[name] || []).find(x => o.t >= x[0] && o.t < x[1]); if (hit) o = { ...o, action: hit[2] }; }
-        const r = base(o);
-        const R = a.rigs && a.rigs.front;
-        if (name === 'marcoHosp' && R) {
-          for (const L of [R.legFront, R.legBack]) if (L.knee) L.knee.scale.y = 1;
-          const t = o.t, k = Math.max(0, Math.min(1, (t - 204.3) / 0.8, (219.0 - t) / 1.6));
-          if (k > 0) {
-            for (const L of [R.legFront, R.legBack]) L.knee.scale.y = 1 - 0.85 * k;
-            R.hips.position.y = R.hipY - Parts.SK.FH * 0.85 * k;
-            R.head.rotation.z = 0.14 * k + Math.sin(t * 9) * 0.035 * k;
-          }
-        }
-        return r;
-      };
-    }
-    const _epCapEl = document.getElementById('caption');
-    function updateEpCaption(t) {
-      if (!_epCapEl) return;
-      if (t >= T_END_CARD) { _epCapEl.innerHTML = ''; return; }
-      const c = CAPTIONS.find(x => t >= x.start && t < x.end);
-      if (!c) { _epCapEl.innerHTML = ''; return; }
-      const words = c.text.split(/\s+/);
-      const frac = Math.max(0, Math.min(0.999, (t - c.start) / Math.max(0.05, c.end - c.start)));
-      const idx = c.ws ? Math.max(0, c.ws.filter(x => x <= t).length - 1) : Math.floor(frac * words.length);
-      _epCapEl.innerHTML = words.map((w, i) => `<span class="w${i === idx ? ' on' : ''}">${w}</span>`).join(' ');
-    }
-
-    function crashFx(t) {
-      const el = document.getElementById('crashFx'), g = el.getContext('2d'), W = 720, H = 1280, C0 = 181.5, HIT = 183.2, END = 185.6;
-      g.clearRect(0, 0, W, H); canvas.style.transform = '';
-      if (t < C0 || t >= END) return;
-      if (t < HIT) {
-        const k = (t - C0) / (HIT - C0);
-        const sky = g.createLinearGradient(0,0,0,H); sky.addColorStop(0,'#070b18'); sky.addColorStop(1,'#1a2036'); g.fillStyle = sky; g.fillRect(0,0,W,H);
-        g.fillStyle = '#14151c'; g.beginPath(); g.moveTo(W*.42,H*.42); g.lineTo(W*.58,H*.42); g.lineTo(W*1.2,H); g.lineTo(-W*.2,H); g.fill();
-        const cy = H*(.46+.16*k*k), d = W*(.05+.32*k*k*k), rad = W*(.04+.5*k*k*k);
-        for (const sx of [-1,1]) { const x = W/2+sx*d, gl = g.createRadialGradient(x,cy,0,x,cy,rad);
-          gl.addColorStop(0,'rgba(255,255,240,1)'); gl.addColorStop(.25,'rgba(255,230,150,.8)'); gl.addColorStop(1,'rgba(255,220,120,0)'); g.fillStyle = gl; g.fillRect(0,0,W,H); }
-        g.strokeStyle = 'rgba(180,200,255,.45)'; g.lineWidth = 2;
-        for (let i=0;i<90;i++) { const x=(i*137)%W, y=((i*311)+t*1500)%H; g.beginPath(); g.moveTo(x,y); g.lineTo(x-8,y+36); g.stroke(); }
-      } else {
-        const q = t - HIT, sh = Math.max(0, 1 - q/1.1) * 3;
-        canvas.style.transform = 'translate(' + Math.sin(q*70)*sh + '%,' + Math.cos(q*53)*sh*.6 + '%) scale(1.06)';
-        if (q < .75) { g.fillStyle = '#000'; g.fillRect(0,0,W,H); }
-        g.strokeStyle = 'rgba(235,245,255,' + Math.max(0, 1 - q/2.3) + ')';
-        const cx = W*.55, cy = H*.45;
-        for (let i=0;i<16;i++) { const a=i*.4+(i%3)*.11; let r=0; g.lineWidth=2+(i%3); g.beginPath(); g.moveTo(cx,cy);
-          for (let j=1;j<7;j++) { r+=60+((i*j*29)%70); const an=a+Math.sin(i*7+j*3)*.18; g.lineTo(cx+Math.cos(an)*r, cy+Math.sin(an)*r); } g.stroke(); }
-        if (q < .6) { g.fillStyle = 'rgba(255,255,255,' + (1 - q/.6) + ')'; g.fillRect(0,0,W,H); }
-      }
-    }
-
-    const crashEl=document.createElement('canvas'); crashEl.width=720; crashEl.height=1280;
-    crashEl.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none';
-    document.getElementById('stage-wrap').appendChild(crashEl);
-    function drawCrash(t){
-      const g=crashEl.getContext('2d'),W=720,H=1280,cv=document.getElementById('c');
-      g.clearRect(0,0,W,H); cv.style.transform='';
-   const C0=181.5, HIT=183.2, END=185.6;
-   if(t>=C0&&t<END){
-     g.clearRect(0,0,W,H);
-     g.save();
-     if(t<HIT){
-       const k=(t-C0)/(HIT-C0);
-       const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#070b18');sky.addColorStop(1,'#1a2036');g.fillStyle=sky;g.fillRect(0,0,W,H);
-       g.fillStyle='#14151c';g.beginPath();g.moveTo(W*.42,H*.42);g.lineTo(W*.58,H*.42);g.lineTo(W*1.2,H);g.lineTo(-W*.2,H);g.fill();
-       const cy=H*(.46+.16*k*k), d=W*(.05+.32*k*k*k), rad=W*(.04+.5*k*k*k);
-       for(const sx of [-1,1]){const x=W/2+sx*d;const gl=g.createRadialGradient(x,cy,0,x,cy,rad);
-         gl.addColorStop(0,'rgba(255,255,240,1)');gl.addColorStop(.25,'rgba(255,230,150,.8)');gl.addColorStop(1,'rgba(255,220,120,0)');
-         g.fillStyle=gl;g.fillRect(0,0,W,H);}
-       g.strokeStyle='rgba(180,200,255,.45)';g.lineWidth=2;
-       for(let i=0;i<90;i++){const x=(i*137)%W,y=((i*311)+t*1500)%H;g.beginPath();g.moveTo(x,y);g.lineTo(x-8,y+36);g.stroke();}
-     } else {
-       const q=t-HIT, sh=Math.max(0,1-q/1.1)*38;
-       g.fillStyle='#000';
-       if(q<=.75){g.fillRect(0,0,W,H);} else {g.clearRect(0,0,W,H); cv.style.transform='translate('+Math.sin(q*70)*sh/2+'px,'+Math.cos(q*53)*sh/2+'px)';}
-       g.strokeStyle='rgba(235,245,255,'+Math.max(0,1-q/2.3)+')';
-       const cx=W*.55,cy=H*.45;
-       for(let i=0;i<16;i++){let a=i*.4+(i%3)*.11,r=0,x=cx,y=cy;g.lineWidth=2+(i%3);g.beginPath();g.moveTo(x,y);
-         for(let j=1;j<7;j++){r+=60+((i*j*29)%70);const an=a+Math.sin(i*7+j*3)*.18;g.lineTo(cx+Math.cos(an)*r,cy+Math.sin(an)*r);}g.stroke();}
-       if(q<.6){g.fillStyle='rgba(255,255,255,'+(1-q/.6)+')';g.fillRect(0,0,W,H);}
-     }
-     g.restore();
-   }
-    }
-    let _curT = 0;
+    const sets = { burol,
+      labas: makeSet('resthouse', { mood:'golden' }),
+      sala: makeSet('resthouse', { layer:'interior' }),
+      salaGabi: makeSet('resthouse', { layer:'interior', mood:'golden' }),
+      kwarto: makeSet('bedroom') };
+    const cross = new THREE.Group(), brass = shinyMat('#c9a24a', { kind:'metal', roughness:0.2 });
+    [[0.035,0.24,0],[0.15,0.035,0.04]].forEach(([w,h,y]) => cross.add(new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.03), brass)));
+    const table = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.04, 0.3), roughMat('#7a5134', { kind:'wood' })); table.position.set(0.5, 0.5, 0.45);
+    const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.12), roughMat('#efe6d0', { kind:'fabric' })); paper.rotation.x = -Math.PI / 2; paper.position.set(0.58, 0.525, 0.47);
+    cross.position.set(0.4, 0.65, 0.42); sets.kwarto.add(table, paper, cross);
+    const ALL = {};
+    function actor(set, id) { const k = set + id; return ALL[k] || (ALL[k] = addActor(sets[set], id, 0, 0)); }
+    // [start, end, set, cast{ id: [x, z, play, toX, toZ] }, focus id]
+    const M = 'miguel', T = 'talia';
+    const P = (x, z, o = {}, x2 = x, z2 = z) => [x, z, o, x2, z2];
+    const st = (expr, action, view = 'front') => ({ view, pose:'stand', expr, action });
+    const sit = (expr, action) => ({ view:'front', pose:'sit', expr, action });
+    const walk = (expr, action, dir = 1) => ({ view:'side', pose:'walk', expr, action, dir });
+    const duo = (m, t) => ({ miguel:P(-0.42, 0.6, m), talia:P(0.42, 0.6, t) });
+    const gf = (b, t) => ({ bea:P(-0.62, 0.6, b), talia:P(0.22, 0.6, t) });
+    const hill = (m, t) => ({ miguel:P(-0.42, 0, m), talia:P(0.42, 0, t) });
+    const BEATS = [
+      [0,14,'burol',{ miguel:P(-0.25,0,st('neutral',null,'back')) },M],
+      [14,28.9,'burol',{ miguel:P(-0.25,0,st('worried','think')) },M],
+      [28.9,40,'labas',{ miguel:P(-2.2,2.4,walk('tired','carry'),-0.55,2.4) },M],
+      [40,51.4,'labas',{ miguel:P(-0.55,2.4,st('worried','carry')) },M],
+      [51.4,74.2,'sala',{ tomas:P(-0.42,0.6,st('happy','point')), miguel:P(0.42,0.6,st('tired','carry')) },'tomas'],
+      [74.2,82.6,'sala',duo(st('shy'), st('happy','wave')),T],
+      [82.6,88.2,'sala',duo(st('shy'), st('happy')),M],
+      [88.2,95,'sala',duo(st('surprised'), st('smirk','point')),T],
+      [95,103.7,'sala',duo(st('laugh','think'), st('happy')),M],
+      [103.7,112.2,'sala',duo(st('happy'), st('excited','think')),T],
+      [112.2,128.7,'salaGabi',gf(sit('happy'), sit('shy','phone')),T],
+      [128.7,135.1,'salaGabi',gf(sit('excited','point'), sit('surprised')),'bea'],
+      [135.1,139.7,'salaGabi',gf(sit('smirk'), sit('worried')),T],
+      [139.7,147.9,'salaGabi',gf(sit('laugh','clap'), sit('shy')),'bea'],
+      [147.9,151.7,'salaGabi',gf(sit('smug'), sit('shy')),T],
+      [151.7,160,'salaGabi',gf(st('smug','point'), sit('shy')),'bea'],
+      [160,169,'burol',{ talia:P(-1.0,0,walk('happy'),0.42,0), miguel:P(-1.9,0,walk('neutral'),-0.42,0) },T],
+      [169,181.8,'burol',hill(st('hopeful'), st('happy','point')),M],
+      [181.8,189.1,'burol',hill(st('hopeful',null,'back'), st('happy')),M],
+      [189.1,199.5,'burol',hill(st('neutral'), st('happy','point')),T],
+      [199.5,202.1,'burol',hill(st('confused'), st('smirk')),M],
+      [202.1,213.1,'burol',hill(st('neutral'), sit('neutral','think')),T],
+      [213.1,218.3,'burol',hill(sit('happy'), sit('happy')),M],
+      [218.3,227,'labas',{ miguel:P(-2.4,2.4,walk('shy'),-0.9,2.4), talia:P(-1.6,2.4,walk('shy'),-0.1,2.4) },T],
+      [227,236.3,'labas',{ tomas:P(0.75,2.4,st('worried')), talia:P(-0.1,2.4,st('shy')), miguel:P(-0.9,2.4,st('happy')) },'tomas'],
+      [236.3,247,'salaGabi',{ talia:P(0,0.6,sit('hopeful','think')) },T],
+      [247,256.2,'salaGabi',{ talia:P(0,0.6,sit('hopeful','drink')) },T],
+      [256.2,281,'salaGabi',{ tomas:P(-0.42,0.6,st('worried','point')), talia:P(0.42,0.6,sit('sad')) },'tomas'],
+      [281,298,'kwarto',{ miguel:P(-0.1,0.4,sit('worried','read')) },M],
+      [298,313.3,'kwarto',{ miguel:P(-0.1,0.4,sit('sad','think')) },M]];
+    for (const b of BEATS) for (const id in b[3]) actor(b[2], id);
     function renderAt(t) {
-      crashFx(t);
-      _curT = Math.max(0, Math.min(DURATION, t));
-      updateEpCaption(_curT);
-      drawCrash(_curT);
       hideCast();
-
-      if (_curT >= T_END_CARD) { endCardEl.style.display = 'flex'; return; }
-      endCardEl.style.display = 'none';
-
-      // ===== EKSENA 1: HOSPITAL GRIEF HOOK (0 -> 54.15s) =====
-      if (_curT < T_S2_NAR1) {
-        marcoHosp.root.visible = true;
-        marcoHosp.root.position.set(-0.15, 0, 0.25);
-        if (_curT < 15.0) {
-          marcoHosp.play({ view: 'front', pose: 'stand', expr: 'sad', talking: false, t: _curT });
-          camSteady([0.45, 1.52, 4.95], [0.15, 1.42, 4.15], [-0.15, 1.05, 0.25], [-0.15, 1.08, 0.25], _curT / 15.0, 50, 46);
-        } else if (_curT < 36.0) {
-          marcoHosp.play({ view: 'front', pose: 'stand', action: 'phone', expr: 'sad', talking: false, t: _curT });
-          camSteady([-0.35, 1.42, 3.95], [-0.22, 1.38, 3.35], [-0.15, 1.10, 0.25], [-0.15, 1.10, 0.25], (_curT - 15.0) / 21.0, 46, 42);
-        } else {
-          marcoHosp.play({ view: 'front', pose: 'stand', expr: 'cry', talking: false, t: _curT });
-          camSteady([0.12, 1.38, 3.65], [-0.08, 1.34, 3.10], [-0.15, 1.08, 0.25], [-0.15, 1.08, 0.25], (_curT - 36.0) / (T_S2_NAR1 - 36.0), 45, 41);
-        }
-        renderer.render(scHosp, camera);
-
-      // ===== EKSENA 2: KITCHEN MORNING FLASHBACK (54.15 -> 125.22s) =====
-      } else if (_curT < T_S3_NAR1) {
-        marcoKit.root.visible = true; claraKit.root.visible = true;
-        marcoKit.root.position.set(-0.68, 0, -0.15); claraKit.root.position.set(0.48, 0, -0.15);
-        if (_curT < T_S2_DLG) {
-          // Clara prepares coffee, Marco enters staring at his phone
-          const enterP = Math.max(0, Math.min(1, (_curT - T_S2_NAR1) / 8.0));
-          const enterDone = enterP >= 1.0;
-          marcoKit.root.position.set(-1.65 + 0.97 * enterP, 0, -0.15);
-          marcoKit.play({ view: 'front', pose: enterDone ? 'stand' : 'walk', action: 'phone', expr: 'neutral', talking: false, t: _curT });
-          claraKit.play({ view: 'front', pose: 'stand', action: null, expr: 'neutral', talking: false, t: _curT });
-          camSteady([0.0, 1.54, 4.95], [0.0, 1.48, 4.25], [-0.08, 1.25, -0.15], [-0.08, 1.25, -0.15], (_curT - T_S2_NAR1) / (T_S2_DLG - T_S2_NAR1), 52, 48);
-        } else if (_curT < T_S2_NAR2) {
-          // Exact RMS lip-sync dialogue between Clara and Marco!
-          const mTalk = isSpeaking('marco', _curT);
-          const cTalk = isSpeaking('clara', _curT);
-          marcoKit.play({ view: 'front', pose: 'stand', action: null, expr: 'neutral', talking: mTalk, t: _curT });
-          claraKit.play({ view: 'front', pose: 'stand', action: null, expr: 'neutral', talking: cTalk, t: _curT });
-          const lt = _curT - T_S2_DLG;
-          if (lastSpk(_curT) !== 'marco') {
-            camSteady([0.28, 1.48, 3.85], [0.42, 1.44, 3.25], [0.42, 1.28, -0.15], [0.48, 1.28, -0.15], 0.5, 46, 43);
-          } else {
-            camSteady([-0.48, 1.48, 3.85], [-0.62, 1.44, 3.25], [-0.62, 1.28, -0.15], [-0.68, 1.28, -0.15], 0.5, 46, 43);
-          }
-        } else {
-          // Clara quietly puts her coffee down, soft sad smile (closed mouth)
-          marcoKit.play({ view: 'front', pose: 'stand', action: 'phone', expr: 'neutral', talking: false, t: _curT });
-          claraKit.play({ view: 'front', pose: 'stand', action: null, expr: 'sad', talking: false, t: _curT });
-          camSteady([0.35, 1.48, 3.90], [0.46, 1.44, 3.25], [0.42, 1.26, -0.15], [0.48, 1.26, -0.15], (_curT - T_S2_NAR2) / (T_S3_NAR1 - T_S2_NAR2), 46, 42);
-        }
-        renderer.render(scKit, camera);
-
-      // ===== EKSENA 3A: OFFICE (125.22 -> 144.61s) =====
-      } else if (_curT < T_S3_NAR2) {
-        marcoOff.root.visible = true; miaOff.root.visible = true;
-        marcoOff.root.position.set(-0.45, 0, 0.15); miaOff.root.position.set(0.58, 0, 0.15);
-        const mTalk = isSpeaking('marco', _curT);
-        const miaTalk = isSpeaking('mia', _curT);
-        marcoOff.play({ view: 'front', pose: 'stand', action: 'phone', expr: 'neutral', talking: mTalk, t: _curT });
-        miaOff.play({ view: 'front', pose: 'stand', expr: 'neutral', talking: miaTalk, t: _curT });
-        if (_curT < T_S3_DLG) {
-          camSteady([0.05, 1.54, 4.85], [0.05, 1.48, 4.25], [0.05, 1.26, 0.15], [0.05, 1.26, 0.15], (_curT - T_S3_NAR1) / (T_S3_DLG - T_S3_NAR1), 50, 46);
-        } else if (lastSpk(_curT) === 'mia') {
-          camSteady([0.42, 1.50, 3.95], [0.52, 1.46, 3.35], [0.55, 1.28, 0.15], [0.58, 1.28, 0.15], (_curT - T_S3_DLG) / 5.7, 46, 42);
-        } else {
-          camSteady([-0.32, 1.50, 3.95], [-0.42, 1.46, 3.35], [-0.45, 1.28, 0.15], [-0.45, 1.28, 0.15], (_curT - T_S3_DLG - 5.7) / 5.58, 46, 42);
-        }
-        renderer.render(scOff, camera);
-
-      // ===== EKSENA 3B: RAINY NIGHT STREET & VOICE MESSAGE (144.61 -> 190.78s) =====
-      } else if (_curT < T_S4_NAR1) {
-        marcoRain.root.visible = true;
-        marcoRain.root.position.set(-0.25, 0, 0.45);
-        const alarmed = _curT >= T_S3_NAR3;
-        marcoRain.play({ view: 'front', pose: 'stand', action: 'phone', expr: alarmed ? 'sad' : 'worried', talking: false, t: _curT });
-        camSteady([-0.15, 1.52, 4.65], [-0.22, 1.44, 3.55], [-0.25, 1.26, 0.45], [-0.25, 1.26, 0.45], (_curT - T_S3_NAR2) / (T_S4_NAR1 - T_S3_NAR2), 50, 44);
-        renderer.render(scRain, camera);
-
-      // ===== EKSENA 4: HOSPITAL STRANGER GINO (190.78 -> 261.64s) =====
-      } else if (_curT < T_S5_NAR1) {
-        marcoHosp.root.visible = true; ginoHosp.root.visible = true;
-        marcoHosp.root.position.set(-0.48, 0, 0.25); ginoHosp.root.position.set(0.48, 0, 0.25);
-        const mTalk = isSpeaking('marco', _curT);
-        const gTalk = isSpeaking('gino', _curT);
-        marcoHosp.play({ view: 'front', pose: 'stand', expr: 'sad', talking: mTalk, t: _curT });
-        const gw = Math.max(0, Math.min(1, (_curT - 210.6) / 8.0));
-        ginoHosp.root.position.x = 1.2 - 0.72 * gw;
-        ginoHosp.play({ view: gw < 1 ? 'side' : 'front', pose: gw > 0 && gw < 1 ? 'walk' : 'stand', dir: -1, expr: 'neutral', talking: gTalk, t: _curT });
-        ginoHosp.root.visible = _curT >= 210.6;
-        if (_curT < T_S4_DLG) {
-          camSteady([0.12, 1.46, 4.85], [0.02, 1.40, 4.10], [0.0, 1.08, 0.25], [0.0, 1.08, 0.25], (_curT - T_S4_NAR1) / (T_S4_DLG - T_S4_NAR1), 50, 46);
-        } else if (lastSpk(_curT) === 'gino') {
-          camSteady([0.32, 1.40, 3.65], [0.42, 1.38, 3.20], [0.48, 1.08, 0.25], [0.48, 1.08, 0.25], 0.5, 45, 42);
-        } else if (lastSpk(_curT) === 'marco') {
-          camSteady([-0.32, 1.40, 3.65], [-0.42, 1.38, 3.20], [-0.48, 1.08, 0.25], [-0.48, 1.08, 0.25], 0.5, 45, 42);
-        } else {
-          camSteady([0.05, 1.44, 4.35], [0.0, 1.40, 3.95], [0.0, 1.08, 0.25], [0.0, 1.08, 0.25], 0.5, 48, 45);
-        }
-        renderer.render(scHosp, camera);
-
-      // ===== EKSENA 5A: BEDROOM 6:00 AM WAKE UP (261.64 -> 286.0s) =====
-      } else if (_curT < 286.0) {
-        marcoBed.root.visible = true;
-        marcoBed.root.position.set(-0.35, 0, -0.35);
-        const awake = _curT >= 272.0;
-        marcoBed.play({ view: 'front', pose: awake ? 'stand' : 'lie', action: awake ? null : 'sleep', expr: awake ? 'worried' : 'closed', talking: false, surface: 0.42, t: _curT });
-        camSteady([0.15, 1.52, 4.15], [0.25, 1.40, 3.35], [0.15, 1.05, -0.65], [0.15, 1.05, -0.65], (_curT - T_S5_NAR1) / 24.36, 50, 44);
-        renderer.render(scBed, camera);
-
-      // ===== EKSENA 5B: BEDROOM WOODEN DOORWAY -> SMELLS COFFEE (286.0 -> 299.80s) =====
-      } else if (_curT < T_S5_DLG) {
-        marcoDoor.root.visible = true;
-        const walkP = Math.max(0, Math.min(1, (_curT - 290.1) / 8.0));
-        marcoDoor.root.position.set(0.0, 0, 0.95 - 1.20 * walkP);
-        marcoDoor.play({ view: _curT < 290.1 ? 'front' : 'back', pose: walkP > 0 && walkP < 1.0 ? 'walk' : 'stand', expr: 'worried', talking: false, t: _curT });
-        camSteady([0.08, 1.48, 4.35], [0.02, 1.42, 3.55], [0.0, 1.28, -0.35], [0.0, 1.28, -0.35], (_curT - 286.0) / (T_S5_DLG - 286.0), 50, 44);
-        renderer.render(scDoor, camera);
-
-      // ===== EKSENA 5C: KITCHEN CLIFFHANGER — CLARA ALIVE! (299.80 -> 312.52s) =====
-      } else {
-        marcoKit.root.visible = true; claraKit.root.visible = true;
-        marcoKit.root.position.set(-0.68, 0, -0.15); claraKit.root.position.set(0.48, 0, -0.15);
-        const mTalk = isSpeaking('marco', _curT);
-        const cTalk = isSpeaking('clara', _curT);
-        marcoKit.play({ view: 'front', pose: 'stand', expr: 'sad', talking: mTalk, t: _curT });
-        claraKit.play({ view: 'front', pose: 'stand', action: null, expr: 'neutral', talking: cTalk, t: _curT });
-        if (lastSpk(_curT) !== 'marco') {
-          camSteady([0.28, 1.48, 3.95], [0.42, 1.44, 3.30], [0.42, 1.28, -0.15], [0.48, 1.28, -0.15], (_curT - T_S5_DLG) / 6.0, 47, 43);
-        } else {
-          camSteady([-0.38, 1.48, 3.85], [-0.58, 1.44, 3.15], [-0.62, 1.28, -0.15], [-0.68, 1.28, -0.15], (_curT - T_S5_DLG - 6.0) / 6.72, 46, 41);
-        }
-        renderer.render(scKit, camera);
-      }
+      const [a, e, set, people, focus] = BEATS.find(b => t < b[1]) || BEATS[BEATS.length - 1];
+      const u = clamp01((t - a) / (e - a));
+      let fx = 0, fz = 0, sitting = false, xs = [], walking = false;
+      for (const id in people) { const [x, z, o, x2, z2] = people[id], A = actor(set, id), px = lerp(x, x2, u), pz = lerp(z, z2, u);
+        A.root.visible = true; A.root.position.set(px, 0, pz); A.play({ ...o, t, talking:_activeSpeakerKey === id });
+        xs.push(px); if (o.pose === 'walk') walking = true;
+        if (id === focus) { fx = px; fz = pz; sitting = o.pose === 'sit'; } }
+      // shot na ~4.5s: wide → medium → close-up
+      const n = Math.max(1, Math.round((e - a) / 4.5)), i = Math.min(n - 1, Math.floor(u * n)), k = u * n - i;
+      const mid = (Math.min(...xs) + Math.max(...xs)) / 2, span = Math.max(...xs) - Math.min(...xs);
+      const kind = walking ? 0 : (focus && _activeSpeakerKey === focus && i === 0 ? 1 : [0, 1, 2][i % 3]);
+      const x = kind === 0 ? mid : fx, y = kind === 2 ? (sitting ? 1.02 : 1.38) : (sitting ? 0.85 : 1.0);
+      const dist = [Math.max(4.1, 3.2 + span * 1.3), 2.9, 2.0][kind];
+      if (set === 'burol' && t < 14) setCineCam([0, 1.25, 2.7], [0.15, 1.6, 4.3], [-0.05, 1.05, 0], [0.15, 1.15, -1.5], u, { fov0:46, fov1:52, t });
+      else setCineCam([x + 0.1, y + 0.3, fz + dist], [x, y + 0.2, fz + dist * 0.88], [x, y, fz], [x, y, fz], k, { fov0:46, fov1:44, t, roll0: t > 298 ? 0.1 : 0, roll1: t > 298 ? 0.1 : 0 });
+      renderer.shadowMap.enabled = true;
+      renderer.render(sets[set], camera);
     }
-
-    window.__renderFrameAt = (s) => { document.body.classList.add('capture-clean'); renderAt(s); };
-    window.seek = (s) => { _curT = s; renderAt(s); };
   </script>
 </body>
 </html>
