@@ -118,7 +118,7 @@ jobs:
   render:
     needs: setup
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       max-parallel: 20

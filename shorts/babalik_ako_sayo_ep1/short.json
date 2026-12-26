@@ -10,5 +10,9 @@
   "runners": 16,
   "version": "Mashaket Version",
   "watermark": "@kwentonijeng",
-  "captionStyle": "verbatim_highlight"
+  "captionStyle": "verbatim_highlight",
+  "html_file": "index.html",
+  "total_frames": 9461,
+  "chunks": 64,
+  "output_name": "babalik_ako_sayo_ep1.mp4"
 }

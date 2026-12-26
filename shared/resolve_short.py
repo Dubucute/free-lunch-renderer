@@ -34,18 +34,21 @@ def resolve(short_dir, html_file="", total_frames=0, chunks=0, output_name=""):
     meta_file = d / "short.json"
     meta = json.loads(meta_file.read_text(encoding="utf-8")) if meta_file.exists() else {}
 
-    hf = (html_file or "").strip() or meta.get("html_file") or (name + ".html")
+    hf = (html_file or "").strip() or meta.get("html_file") or meta.get("html") or (name + ".html")
     html_path = (d / hf).resolve()
     if d not in html_path.parents and html_path != d:
         raise ValueError(f"html_file escapes short folder: {hf!r}")
     if not html_path.is_file():
         raise FileNotFoundError(f"HTML file not found: {html_path.relative_to(ROOT)}")
 
+    fps = int(meta.get("fps", 30))
     tf = int(total_frames or 0) or int(meta.get("total_frames", 0))
+    if tf <= 0 and meta.get("duration"):
+        tf = int(math.ceil(float(meta["duration"]) * fps))
     if tf <= 0:
-        raise ValueError("total_frames must be > 0 (pass input total_frames or set short.json total_frames)")
+        raise ValueError("total_frames must be > 0 (pass input total_frames or set short.json total_frames/duration)")
 
-    nc = int(chunks or 0) or int(meta.get("chunks", 16))
+    nc = int(chunks or 0) or int(meta.get("chunks") or 0) or int(meta.get("runners") or 0) or 16
     if nc < 1 or nc > 64:
         raise ValueError(f"chunks must be between 1 and 64 (got {nc})")
 
