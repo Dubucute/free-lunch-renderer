@@ -261,12 +261,11 @@ jobs:
           final_path = os.path.join('final', out_name)
           caps = os.environ.get('CAPTIONS_REL', '').strip()
           cmd = ['ffmpeg', '-y', '-loglevel', 'warning', '-f', 'concat', '-safe', '0', '-i', 'concat_list.txt']
+          base_mp4 = os.path.join('final', '_base_video.mp4')
           if caps and os.path.isfile(caps):
               cmd += ['-vf', f'ass={caps}', '-c:v', 'libx264', '-profile:v', 'main', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p']
-              base_mp4 = os.path.join('final', '_base_video.mp4')
           else:
               cmd += ['-c', 'copy']
-              base_mp4 = final_path
           cmd += ['-movflags', '+faststart', base_mp4]
           print('Concatenating', len(found), 'chunks ->', base_mp4)
           subprocess.check_call(cmd)
