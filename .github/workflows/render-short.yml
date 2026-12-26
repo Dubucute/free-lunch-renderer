@@ -131,11 +131,28 @@ jobs:
           python-version: '3.11'
 
       - name: Install Chromium (Playwright build, no snap) + ffmpeg + websockets
+        timeout-minutes: 10
         run: |
+          cat > /tmp/install_deps.sh <<'EOF'
+          #!/usr/bin/env bash
+          set -e
           python3 -m pip install --quiet --upgrade pip
           python3 -m pip install --quiet websockets playwright
           python3 -m playwright install --with-deps chromium
-          which ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          if ! which ffmpeg >/dev/null 2>&1; then
+            sudo timeout --kill-after=10s 90s apt-get update -qq -o DPkg::Lock::Timeout=60
+            sudo timeout --kill-after=10s 120s apt-get install -y -qq -o DPkg::Lock::Timeout=60 ffmpeg
+          fi
+          EOF
+          ok=0
+          for attempt in 1 2 3; do
+            echo "=== Install attempt ${attempt}/3 ==="
+            if timeout --kill-after=10s 240s bash /tmp/install_deps.sh; then ok=1; break; fi
+            echo "::warning::Install attempt ${attempt} timed out or failed; killing apt/pip and retrying"
+            sudo pkill -9 -f apt-get 2>/dev/null || true
+            sleep 2
+          done
+          if [ "$ok" -ne 1 ]; then echo "::error::Install failed after 3 attempts."; exit 1; fi
           python3 - >> "$GITHUB_ENV" <<'PY'
           from playwright.sync_api import sync_playwright
           with sync_playwright() as p:
