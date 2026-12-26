@@ -1,0 +1,10 @@
+{
+  "html_file": "film_main.html",
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "chunks": 16,
+  "duration": 12,
+  "total_frames": 360,
+  "output_name": "ui_audio_test.mp4"
+}
