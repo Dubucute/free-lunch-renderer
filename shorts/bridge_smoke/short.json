@@ -1,0 +1,8 @@
+{
+  "html_file": "index.html",
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "chunks": 16,
+  "output_name": "bridge_smoke.mp4"
+}
