@@ -1,0 +1,11 @@
+{
+  "title": "Ang Bisita sa Paanan ng Mayon - Ep 2",
+  "html_file": "index.html",
+  "audio": "audio/narrator.mp3",
+  "total_frames": 9153,
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "chunks": 64,
+  "output_name": "bisita_ep2.mp4"
+}
