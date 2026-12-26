@@ -31,3 +31,7 @@ venv/
 node_modules/
 .vscode/
 .DS_Store
+
+# flr.py local token cache (encrypted blob, never belongs in git)
+tools/.flr_auth
+tools/.flr_auth.tmp

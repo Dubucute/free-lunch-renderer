@@ -4,21 +4,24 @@ The goal of the v15 character template is a warmer, fuller Pinoy-animation look
 inspired by Ton Animation's *Boarding House Experience* style — **without** giving
 up the deterministic, fast Three.js + canvas-plane renderer used by `render_chunk.py`.
 
-## Two selectable styles (already shipped)
+## Selectable styles (Rick / Kaya Pala / Mashaket)
 
-`shared/kit/cartoon_kit_v14.html` ships a selectable character preference:
-**Rick Version** (original kit look) and **Ton Version** (v15 direction). Every
-derived short inherits both via `window.setCharacterVersion(name)` and the Actions
-workflow's `version` input.
+The kit selector (top-right) offers **3 character styles**:
+**Rick Version** (original v14 stick-limb base), **Kaya Pala Version** (chibi glossy face, hair, modern hair/outfit library)
+and **Mashaket Version** (long-limbed noodle cartoon proportions with the same modern hair/outfit library).
+
+- Switch in code: `window.setCharacterVersion('Rick Version' | 'Kaya Pala Version' | 'Mashaket Version', false)`
+  (only these 3 styles are selectable).
+- Switching back to **Rick Version** restores the exact base rig (`CSX.restore`, pixel-identical).
+- For **all movement, pose, action, lip-sync, and body/gender rules**, use the clean example template file
+  `character_template.html` and read `CHARACTER_MOTION_GUIDE.md`.
 
 ## v15 Character Template Outline
 
 ### 1. Silhouette & proportions (`applyCharacterStyle(actor, {t, pose})`)
 - **Head:** `1.16x` scale relative to the Rick rig for a fuller rounded appeal.
-- **Torso:** `body.scale.x = 1.08` width so shoulders read softer and less stick-like.
-- **Limbs & hands (tapered cartoon limbs, not thin sticks):** limb pivot groups scale
-  `x = 1.22` and wrist/hand planes scale `1.16`, giving fuller tapered arms/legs and
-  readable hands. Switching back to Rick Version restores `1.0` exactly.
+- **Torso (Kaya/Mash):** modern capsule bodies with straight shoulder line (flat-top caps, no triangle dome).
+- **Limbs & hands:** Kaya Pala and Mashaket render 3D cylindrical limbs + articulated hands with true object grips (cup handle away from palm, bread held from outer side, pen tripod pinch, notepad held). Rick stays stick limbs.
 - Optional next iteration (template extension points):
   - Replace straight capsule limb planes with tapered 2D canvas limb shapes (wider
     shoulder/hip, gentle taper toward elbow/knee, rounded mitten fingers).
@@ -58,6 +61,6 @@ workflow's `version` input.
 ### How to extend toward full v15 rigs
 1. Add new canvas limb/face drawers in `Parts` alongside existing ones (keep old
    drawers for Rick Version compatibility).
-2. Gate new drawers on `window.getCharacterVersion() === 'Ton Version'`.
+2. Gate new drawers on `window.getCharacterVersion()` (e.g. `'Kaya Pala Version'` or `'Mashaket Version'`).
 3. Always restore exact base scales and textures when the version switches back to
    Rick — never let state leak between versions in a single browser session.

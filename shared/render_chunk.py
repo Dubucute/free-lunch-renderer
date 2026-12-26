@@ -182,7 +182,7 @@ def main():
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--width", type=int, default=540)
     ap.add_argument("--height", type=int, default=960)
-    ap.add_argument("--version", default="Rick Version", help="Locked character style: 'Rick Version' or 'Ton Version'")
+    ap.add_argument("--version", default="Rick Version", help="Locked character style: 'Rick Version', 'Kaya Pala Version', or 'Mashaket Version'")
     args = ap.parse_args()
 
     if args.end_frame <= args.start_frame:

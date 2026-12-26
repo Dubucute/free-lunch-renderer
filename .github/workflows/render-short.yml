@@ -37,12 +37,13 @@ on:
         type: string
         default: ""
       version:
-        description: "Character style preference (Rick Version / Ton Version)"
+        description: "Character style preference (Rick Version / Kaya Pala Version / Mashaket Version)"
         required: true
         type: choice
         options:
           - Rick Version
-          - Ton Version
+          - Kaya Pala Version
+          - Mashaket Version
         default: Rick Version
 
 concurrency:

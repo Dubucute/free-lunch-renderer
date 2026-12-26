@@ -5,7 +5,7 @@
   or `'interior'`), `barangay`, 12 outdoor facilities, `walkTo`, `facilityCam`, and
   the `Rick Version` / `Ton Version` selector from the base kit.
 - `next_short.html` — generated file. Regenerate after editing `film.js` (or after
-  editing `shared/kit/cartoon_kit_v14.html`) by running:
+  editing `shared/kit/cartoon_kit_v15.html`) by running:
 
   ```bash
   python3 shared/build_shorts.py

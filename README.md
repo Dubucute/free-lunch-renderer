@@ -11,7 +11,7 @@ free-lunch-renderer/
 │   ├── vendor/three.module.js          # Single Three.js copy used by every short
 │   ├── vendor/THREE_LICENSE
 │   ├── kit/
-│   │   ├── cartoon_kit_v14.html        # Master base kit (Rick/Ton + houses + helpers)
+│   │   ├── cartoon_kit_v15.html        # Master base kit (Rick/Kaya Pala/Mashaket + houses + helpers)
 │   │   └── V15_CHARACTER_TEMPLATE.md   # v15 character template spec / outline
 │   ├── render_chunk.py                 # Deterministic CDP frame capture -> MP4 chunk
 │   ├── build_shorts.py                 # Rebuilds derived shorts from base kit + film.js
@@ -26,6 +26,8 @@ free-lunch-renderer/
 │   └── next_short/                     # Starter short for your next film
 ├── .github/workflows/
 │   └── render-short.yml                # THE ONLY render workflow
+├── tools/
+│   └── flr.py                          # CLI: encrypted PAT -> upload -> render -> download
 └── code/                               # Legacy Remotion experiment (reference only, not used by render-short.yml)
 ```
 
@@ -65,7 +67,7 @@ free-lunch-renderer/
 
 ## 2. Character preference: Rick Version vs Ton Version
 
-Every short derived from `shared/kit/cartoon_kit_v14.html` has a **Character** dropdown
+Every short derived from `shared/kit/cartoon_kit_v15.html` has a **Character** dropdown
 in the top-right corner:
 
 - **Rick Version** — the original v14 cartoon kit proportions and look (default).
@@ -84,7 +86,7 @@ Ways to select it:
 
 ## 3. Baked base-kit patches & helpers
 
-Baked once into `shared/kit/cartoon_kit_v14.html` (inherited by derived shorts):
+Baked once into `shared/kit/cartoon_kit_v15.html` (inherited by derived shorts):
 - Natural downward elbow IK (`fb = 1 / -1`); relaxed resting poses (`think` no longer
   touches the chin like a microphone, plus `rest` pose).
 - `hairFront2` styles: `youth_messy`, `elder_receding`, `priest_comb`, `curly`, `ponytail`.
@@ -108,7 +110,7 @@ Baked once into `shared/kit/cartoon_kit_v14.html` (inherited by derived shorts):
 
 The v15 house/facility modules built earlier in `build/` (`sets_v15.js` +
 `houses_lib.js`, `houses_facilities.js`, `houses_exteriors.js`, `houses_interiors.js`,
-`houses_nav.js`) are embedded directly into `shared/kit/cartoon_kit_v14.html` and
+`houses_nav.js`) are embedded directly into `shared/kit/cartoon_kit_v15.html` and
 every derived short (`simbang_gabi`, `matanda_simbahan`, `next_short`).
 
 - **`makeSet(kind, opts)`** supports:
@@ -232,7 +234,7 @@ edited after lock can never silently slip into the final export.
   `window.seek` down to `</script></body></html>`) in `shorts/<name>/film.js`, or edit
   its generated `.html` Section 9 directly.
 - To propagate an edit to the shared base kit into derived shorts:
-  1. Edit `shared/kit/cartoon_kit_v14.html` (Sections 1–8D).
+  1. Edit `shared/kit/cartoon_kit_v15.html` (Sections 1–8D).
   2. Run `python3 shared/build_shorts.py` — rebuilds every short that has a `film.js`
      file from the shared base prefix + `film.js` (uses the one shared Three.js path).
   - `taho_v6` has no `film.js` (standalone v6 engine) and is never overwritten by
@@ -245,3 +247,69 @@ Every renderable short HTML exposes `window.__renderFrameAt(seconds)` (or
 scripts run (done automatically by `shared/render_chunk.py`), the kit's
 `requestAnimationFrame` loop stops overriding captured frames. Rendered frames are
 pure functions of time: zero `Math.random()`, zero wall-clock drift.
+
+## 8. One-command CLI: upload -> render -> download (`tools/flr.py`)
+
+Full CLI reference: [`tools/README.md`](tools/README.md).
+
+`tools/flr.py` automates the whole loop and keeps your GitHub PAT **encrypted on disk**
+(Windows DPAPI, bound to your Windows user account; Fernet key file elsewhere). The
+token is never written into the repo, `.git/config`, remotes, or workflow files, and is
+never passed on a command line.
+
+```bash
+# 1) one-time: paste the PAT into a hidden prompt (not echoed, not stored in plain text)
+python tools/flr.py login
+python tools/flr.py whoami
+
+# 2) upload local changes: git add -A (gitignore respected) -> commit -> push
+python tools/flr.py upload -m "Add EP1 short"
+
+# 3) dispatch render-short.yml, watch the run, download the final MP4 into out/
+python tools/flr.py render hanggang_dito_lang_talia_ep1 --version "Kaya Pala Version" --chunks 16
+
+# ...or all three in one go
+python tools/flr.py ship hanggang_dito_lang_talia_ep1 --version "Kaya Pala Version" -m "Add EP1 short"
+
+# other helpers
+python tools/flr.py runs                       # recent runs of render-short.yml
+python tools/flr.py download 1234567890        # wait + download a run started elsewhere
+python tools/flr.py download 1234567890 --all  # include chunk-* artifacts too
+python tools/flr.py logout                     # delete the encrypted token
+```
+
+**Fine-grained PAT permissions** (only this repo selected under Repository access):
+
+| Permission | Level | Needed for |
+|---|---|---|
+| Contents | Read and write | `upload` (git push) |
+| Actions | Read and write | `render` (dispatch), `download` (run + artifacts) |
+| Workflows | Read and write | only when pushing `.github/workflows/*` changes |
+| Metadata | Read (automatic) | everything |
+
+- Token store: `%APPDATA%\flr-renderer\token.json` (Windows DPAPI) or
+  `~/.config/flr-renderer/token.json` + `token.key` (Fernet, mode 600). `FLR_CONFIG_DIR`
+  moves the folder; `FLR_TOKEN_STORE` points at an explicit file.
+- `FLR_GH_TOKEN` (or `GITHUB_TOKEN`) in the environment overrides the stored token for
+  that one invocation.
+- `upload` stages all changes (`.gitignore` still blocks audio/video), commits when
+  something is staged, pushes `HEAD` to the current branch over HTTPS, then verifies the
+  remote tip equals local `HEAD` via the API. The PAT is injected only into that single
+  `git push` process through `GIT_CONFIG_COUNT` / `http.https://github.com/.extraHeader`
+  env config with `credential.helper=` disabled, so it never lands in argv, `.git/config`
+  or the Windows credential manager. `--paths`, `--no-commit`, `--branch`, `--dry-run`
+  are available.
+- `render` sends `short_dir`, `version` and any of `--chunks`, `--total-frames`,
+  `--html-file`, `--output-name` to `workflow_dispatch`, finds the new run, prints job
+  progress, then downloads the final `*-mp4` artifact (never `chunk-*` unless `--all`)
+  into `out/` (gitignored). If the wait times out (`--timeout`, default 90 min) the run
+  keeps going; resume with `python tools/flr.py download <run_id>`. `--no-wait` only
+  dispatches. On failure it lists the failed jobs and steps.
+- `--version` is validated against the `version` options in the workflow file **as it
+  exists on the target ref** (read through the API before dispatching), so a mismatch
+  fails with the real option list instead of a 422. Push the local 3-option workflow
+  (`Rick Version` / `Kaya Pala Version` / `Mashaket Version`) with `upload` before
+  asking for the new versions on `main`.
+- `ship` = `upload` + `render`.
+- If the push is rejected because the remote has newer commits, run
+  `git pull --rebase --autostash` and retry.

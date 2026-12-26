@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate derived short HTMLs from shared/kit/cartoon_kit_v14.html.
+"""Regenerate derived short HTMLs from shared/kit/cartoon_kit_v15.html.
 
 Every short with a `shorts/<name>/film.js` file inherits Sections 1..8D of the
 shared base kit (Rick/Ton preference, elbow IK, hairstyles, lighting presets,
@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_FILE = ROOT / "shared/kit/cartoon_kit_v14.html"
+BASE_FILE = ROOT / "shared/kit/cartoon_kit_v15.html"
 BASE_SEC9 = "    // 9. BASE KIT PREVIEW"
 
 
