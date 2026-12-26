@@ -6,7 +6,7 @@ name: Render Short (Universal Chunk Renderer)
 # - Pre-TTS gate verifies verbatim caption locks before any rendering
 # - Dynamic parallel matrix with fail-fast: false
 # - Per-chunk timeout-minutes: 30 + 2 retries with 1200s per-attempt watchdog
-# - Clean video stitch via ffmpeg (copyrighted BGM / mixed_audio_*.m4a are NEVER used in CI)
+# - Clean video stitch via ffmpeg (optional audio/narration mix muxed in if short.json audio exists)
 
 on:
   workflow_dispatch:
@@ -45,6 +45,11 @@ on:
           - Kaya Pala Version
           - Mashaket Version
         default: Rick Version
+      reuse_chunks_run_id:
+        description: "Optional previous run ID with chunk artifacts to stitch directly (0 = render new chunks)"
+        required: false
+        type: number
+        default: 0
 
 concurrency:
   group: render-short-${{ inputs.short_dir }}
@@ -52,6 +57,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   setup:
@@ -117,6 +123,7 @@ jobs:
 
   render:
     needs: setup
+    if: ${{ inputs.reuse_chunks_run_id == 0 }}
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     strategy:
@@ -206,7 +213,7 @@ jobs:
 
   stitch:
     needs: [setup, render]
-    if: ${{ !cancelled() && needs.render.result == 'success' }}
+    if: ${{ !cancelled() && needs.setup.result == 'success' && (inputs.reuse_chunks_run_id != 0 || needs.render.result == 'success') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -221,48 +228,86 @@ jobs:
         with:
           path: downloaded
           pattern: chunk-*
+          run-id: ${{ inputs.reuse_chunks_run_id != 0 && inputs.reuse_chunks_run_id || github.run_id }}
+          github-token: ${{ inputs.reuse_chunks_run_id != 0 && secrets.GITHUB_TOKEN || '' }}
 
-      - name: Concatenate chunks (no BGM / mixed_audio_*.m4a in public CI)
+      - name: Concatenate chunks and mux audio (if present)
         env:
-          MATRIX_JSON: ${{ needs.setup.outputs.matrix }}
+          SHORT_PATH: ${{ needs.setup.outputs.short_path }}
           OUT_NAME: ${{ needs.setup.outputs.output_name }}
           CAPTIONS_REL: ${{ needs.setup.outputs.captions_rel }}
         run: |
           mkdir -p final
           python3 - <<'PY'
-          import json, os, subprocess
-          raw = json.loads(os.environ['MATRIX_JSON'])
-          matrix = json.loads(raw) if isinstance(raw, str) else raw
-          items = sorted(matrix['include'], key=lambda x: x['index'])
-          missing = []
-          lines = []
-          for it in items:
-              i = it['index']
-              p = os.path.join('downloaded', f'chunk-{i}', f'chunk_{i}.mp4')
-              if not (os.path.isfile(p) and os.path.getsize(p) > 0):
-                  missing.append(i)
-              else:
-                  lines.append("file '" + p.replace("'", "'\\''") + "'")
-          if missing:
-              raise SystemExit(f"Missing completed chunk MP4s: {missing}. Download individual chunk artifacts from the run page.")
+          import glob, json, os, re, subprocess
+          from pathlib import Path
+
+          found = []
+          for p in glob.glob('downloaded/chunk-*/chunk_*.mp4'):
+              m = re.search(r'chunk_(\d+)\.mp4$', p.replace('\\', '/'))
+              if m and os.path.getsize(p) > 0:
+                  found.append((int(m.group(1)), p))
+          found.sort(key=lambda x: x[0])
+          indices = [i for i, _ in found]
+          if not found:
+              raise SystemExit('No chunk MP4s downloaded.')
+          if indices != list(range(len(found))):
+              raise SystemExit(f'Non-contiguous chunk indices: {indices}')
+
           with open('concat_list.txt', 'w', encoding='utf-8') as f:
-              f.write('\n'.join(lines) + '\n')
+              f.write('\n'.join("file '" + p.replace("'", "'\\''") + "'" for _, p in found) + '\n')
+
           out_name = os.environ['OUT_NAME']
-          out_path = os.path.join('final', out_name)
+          final_path = os.path.join('final', out_name)
           caps = os.environ.get('CAPTIONS_REL', '').strip()
           cmd = ['ffmpeg', '-y', '-loglevel', 'warning', '-f', 'concat', '-safe', '0', '-i', 'concat_list.txt']
           if caps and os.path.isfile(caps):
-              # ASS caption text is safe to burn in CI; audio/BGM stays local only.
-              cmd += ['-vf', f"ass={caps}", '-c:v', 'libx264', '-profile:v', 'main', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p']
+              cmd += ['-vf', f'ass={caps}', '-c:v', 'libx264', '-profile:v', 'main', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p']
+              base_mp4 = os.path.join('final', '_base_video.mp4')
           else:
               cmd += ['-c', 'copy']
-          cmd += ['-movflags', '+faststart', out_path]
-          print('Stitching', len(lines), 'chunks ->', out_path)
+              base_mp4 = final_path
+          cmd += ['-movflags', '+faststart', base_mp4]
+          print('Concatenating', len(found), 'chunks ->', base_mp4)
           subprocess.check_call(cmd)
-          subprocess.check_call(['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_name,width,height,r_frame_rate,nb_frames', '-of', 'default=noprint_wrappers=1', out_path])
+
+          short_path = Path(os.environ['SHORT_PATH'])
+          audio_file = None
+          sj = short_path / 'short.json'
+          if sj.is_file():
+              meta = json.loads(sj.read_text(encoding='utf-8'))
+              rel = (meta.get('audio') or '').strip()
+              if rel and not rel.startswith('/') and '..' not in rel.split('/'):
+                  cand = short_path / rel
+                  if cand.is_file():
+                      audio_file = cand
+          if audio_file is None:
+              for pat in ('*with_bgm*.mp3', '*full_mix*.mp3', 'mixed_audio*.mp3', '*with_bgm*.m4a'):
+                  hits = list(short_path.glob(pat)) + list((short_path / 'audio').glob(pat))
+                  if hits:
+                      audio_file = hits[0]
+                      break
+
+          if audio_file is not None:
+              print('Muxing audio:', audio_file)
+              mux_cmd = ['ffmpeg', '-y', '-loglevel', 'warning', '-i', base_mp4, '-i', str(audio_file),
+                         '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+                         '-shortest', '-movflags', '+faststart', final_path]
+              subprocess.check_call(mux_cmd)
+              if base_mp4 != final_path and os.path.exists(base_mp4):
+                  os.remove(base_mp4)
+          elif base_mp4 != final_path:
+              os.replace(base_mp4, final_path)
+              print('No audio file found; video-only output.')
+          else:
+              print('No audio file found; video-only output.')
+
+          subprocess.check_call(['ffprobe', '-v', 'error', '-show_entries',
+                                 'format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate',
+                                 '-of', 'default=noprint_wrappers=1', final_path])
           PY
 
-      - name: Upload stitched silent/captioned MP4 (stitch BGM locally)
+      - name: Upload final stitched MP4
         uses: actions/upload-artifact@v4
         with:
           name: ${{ needs.setup.outputs.artifact_name }}
