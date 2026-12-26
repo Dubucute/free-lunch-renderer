@@ -224,14 +224,16 @@ jobs:
 
       - name: Concatenate chunks (no BGM / mixed_audio_*.m4a in public CI)
         env:
-          MATRIX_JSON: ${{ toJson(needs.setup.outputs.matrix) }}
+          MATRIX_JSON: ${{ needs.setup.outputs.matrix }}
           OUT_NAME: ${{ needs.setup.outputs.output_name }}
           CAPTIONS_REL: ${{ needs.setup.outputs.captions_rel }}
         run: |
           mkdir -p final
           python3 - <<'PY'
           import json, os, subprocess
-          items = sorted(json.loads(os.environ['MATRIX_JSON'])['include'], key=lambda x: x['index'])
+          raw = json.loads(os.environ['MATRIX_JSON'])
+          matrix = json.loads(raw) if isinstance(raw, str) else raw
+          items = sorted(matrix['include'], key=lambda x: x['index'])
           missing = []
           lines = []
           for it in items:
