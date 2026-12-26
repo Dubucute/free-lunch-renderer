@@ -1,0 +1,10 @@
+{
+  "html_file": "index.html",
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "chunks": 16,
+  "duration": 2,
+  "total_frames": 60,
+  "output_name": "gemini_sim_short.mp4"
+}
