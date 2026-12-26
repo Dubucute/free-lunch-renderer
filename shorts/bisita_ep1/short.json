@@ -1,0 +1,11 @@
+{
+  "html_file": "index.html",
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "chunks": 16,
+  "duration": 313.3,
+  "total_frames": 9399,
+  "output_name": "bisita_ep1.mp4",
+  "audio": "audio/narration_with_bgm.mp3"
+}
