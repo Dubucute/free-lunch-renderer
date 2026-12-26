@@ -5,7 +5,7 @@ name: Render Short (Universal Chunk Renderer)
 # - Concurrency keyed to short_dir (auto-cancels superseded runs)
 # - Pre-TTS gate verifies verbatim caption locks before any rendering
 # - Dynamic parallel matrix with fail-fast: false
-# - Per-chunk timeout-minutes: 15 + 3 internal retries with per-attempt shell timeout
+# - Per-chunk timeout-minutes: 30 + 2 retries with 1200s per-attempt watchdog
 # - Clean video stitch via ffmpeg (copyrighted BGM / mixed_audio_*.m4a are NEVER used in CI)
 
 on:
@@ -30,7 +30,7 @@ on:
         description: "Parallel chunk runners (0 = short.json chunks; 1-64 allowed)"
         required: false
         type: number
-        default: 16
+        default: 64
       output_name:
         description: "Final MP4 filename (blank = short.json output_name)"
         required: false
@@ -118,10 +118,10 @@ jobs:
   render:
     needs: setup
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 20
       matrix: ${{ fromJson(needs.setup.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
@@ -156,11 +156,11 @@ jobs:
           mkdir -p out
           OUT="out/chunk_${CHUNK_IDX}.mp4"
           ok=0
-          for attempt in 1 2 3; do
-            echo "=== Chunk ${CHUNK_IDX} frames [${START_F},${END_F}) attempt ${attempt}/3 (version: ${CHAR_VERSION}) ==="
+          for attempt in 1 2; do
+            echo "=== Chunk ${CHUNK_IDX} frames [${START_F},${END_F}) attempt ${attempt}/2 (version: ${CHAR_VERSION}) ==="
             rm -f "$OUT"
-            # Per-attempt watchdog: max 270s per attempt (3 attempts + overhead < 15-min job limit).
-            if timeout --kill-after=15s 270s python3 shared/render_chunk.py \
+            # Per-attempt watchdog: max 1200s (20 min) per attempt for full 1080x1920 PBR frames.
+            if timeout --kill-after=15s 1200s python3 shared/render_chunk.py \
                 --html "$HTML_PATH" --out "$OUT" \
                 --start-frame "$START_F" --end-frame "$END_F" \
                 --fps "$FPS" --width "$WIDTH" --height "$HEIGHT" \
@@ -175,7 +175,7 @@ jobs:
             sleep 3
           done
           if [ "$ok" -ne 1 ]; then
-            echo "::error::Chunk ${CHUNK_IDX} failed after 3 attempts (other chunks are NOT cancelled: fail-fast=false)."
+            echo "::error::Chunk ${CHUNK_IDX} failed after 2 attempts (other chunks are NOT cancelled: fail-fast=false)."
             exit 1
           fi
 
