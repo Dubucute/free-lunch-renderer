@@ -1,7 +1,6 @@
 {
   "title": "Babalik Ako Sa'yo - Ep 1: Ang Huling Umaga",
   "slug": "babalik_ako_sayo_ep1",
-  "html": "index.html",
   "audio": "audio/narrator.mp3",
   "duration": 315.37,
   "width": 1080,
@@ -12,7 +11,7 @@
   "watermark": "@kwentonijeng",
   "captionStyle": "verbatim_highlight",
   "html_file": "index.html",
-  "total_frames": 9461,
-  "chunks": 64,
+  "chunks": 16,
+  "total_frames": 9462,
   "output_name": "babalik_ako_sayo_ep1.mp4"
 }
