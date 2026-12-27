@@ -1,0 +1,10 @@
+{
+  "total_frames": 8259,
+  "audio": "ep1_voice_sfx_bgm_mix.mp3",
+  "html_file": "film.html",
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "chunks": 16,
+  "output_name": "kabaong_ep1_full_v3.mp4"
+}
