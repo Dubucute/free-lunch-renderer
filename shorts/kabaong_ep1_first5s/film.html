@@ -16856,23 +16856,28 @@ function applyCharacterStyle(actor, o = {}) {
     hHandle.position.y = 0.14; hammer.add(hHandle);
     const hHead = box(0.16, 0.07, 0.07, shinyMat('#9aa4ae', { kind: 'metal', roughness: 0.28 }));
     hHead.position.y = 0.32; hammer.add(hHead);
-    hammer.visible = false; hammer.scale.setScalar(1.7); sc.add(hammer);
-    function actHammer(actor, t) { // nagpupukpok: raise, strike, recoil
-      const rig = actor.rigs.front, F = rig.armFront, B = rig.armBack;
-      const cyc = (t * 1.35) % 1;
-      const swing = cyc < 0.55 ? Math.sin(cyc / 0.55 * Math.PI * 0.5) : 1 - (cyc - 0.55) / 0.45;
-      F.sh.rotation.z = 0.35 + swing * 1.85;
-      F.el.rotation.z = 0.15 + swing * 1.05;
-      B.sh.rotation.z = -0.95; B.el.rotation.z = 0.25; // other hand holds the coffin edge steady
-      rig.head.rotation.z = -0.2 - swing * 0.14;
-      actor.body.rotation.z = 0.14 + swing * 0.13;
-      actor.body.position.y = -0.03 - swing * 0.045; // crouch into each strike
+    hammer.visible = false; hammer.scale.setScalar(1.15); sc.add(hammer);
+    function actHammer(actor, t) { // realistic pukpok, side view: lift slow, strike fast
+      const rig = actor.rigs.side, F = rig.armFront, B = rig.armBack;
+      const cyc = (t * 1.15) % 1;
+      let raise;
+      if (cyc < 0.45) { const u = cyc / 0.45; raise = u * u * (3 - 2 * u); }
+      else if (cyc < 0.62) { const u = (cyc - 0.45) / 0.17; raise = 1 - u * u; }
+      else if (cyc < 0.72) { raise = -0.05 * Math.sin((cyc - 0.62) / 0.1 * Math.PI); }
+      else raise = 0;
+      F.sh.rotation.z = 0.95 + raise * 0.55;
+      F.el.rotation.z = 0.2 + raise * 1.5;
+      if (F.wr) F.wr.rotation.z = raise * 0.5;
+      B.sh.rotation.z = 1.05; B.el.rotation.z = 0.25;
+      rig.head.rotation.z = -0.3 - raise * 0.05;
+      actor.body.rotation.z = -0.08 - (1 - raise) * 0.08;
+      actor.body.position.y = -0.02 - (1 - raise) * 0.025;
       hammer.visible = true;
       const wp = new THREE.Vector3();
       F.wr.getWorldPosition(wp);
       hammer.position.copy(wp);
-      hammer.rotation.z = -0.2 - swing * 2.1;
-      hammer.rotation.y = 0.3;
+      hammer.rotation.z = F.sh.rotation.z + F.el.rotation.z - 1.5 - raise * 0.45;
+      hammer.rotation.y = 0;
     }
     function actCover(actor, t, k) { // hinihila ang banig, tapos nagbabantay
       const rig = actor.rigs.front, F = rig.armFront, B = rig.armBack;
@@ -16903,8 +16908,8 @@ function applyCharacterStyle(actor, o = {}) {
       const k1 = shotK(t, 0.0, 2.5);
       if (k1 >= 0) {
         // BEAT 1: wide silong, Miko kneeling beside the hidden coffin
-        miko.root.position.set(-0.58, 0, 0.5); miko.root.scale.setScalar(1.12);
-        miko.play({ view: 'front', pose: 'stand', expr: 'determined', t, talking: false });
+        miko.root.position.set(-0.78, 0, 0.9); miko.root.scale.setScalar(1.12);
+        miko.play({ view: 'side', dir: 1, pose: 'stand', expr: 'determined', t, talking: false });
         actHammer(miko, t);
         headLid.rotation.z = 1.85; // open sideways, leaning back past vertical
         setBanig(0);
@@ -16923,6 +16928,6 @@ function applyCharacterStyle(actor, o = {}) {
       }
       renderer.render(sc, camera);
     }
-  </script>
+    </script>
 </body>
 </html>
