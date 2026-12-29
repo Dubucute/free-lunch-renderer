@@ -1,0 +1,9 @@
+{
+  "total_frames": 300,
+  "html_file": "film.html",
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "chunks": 16,
+  "output_name": "dubu_sample_sari_v13.mp4"
+}
